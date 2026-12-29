@@ -11,7 +11,7 @@ from logmask_drain.drain_adapter import get_parser
 from logmask_drain.mask_bundle import create_mask_bundle
 from logmask_drain.masking import Masker
 from logmask_drain.metrics import grouping_diagnostics, parsing_accuracy_generic
-from logmask_drain.synthesis_backends.rules import conservative_masks
+from logmask_drain.synthesis_backends.rules import conservative_masks, telemetry_masks
 
 REVISION = "dd61d0952749ee7963bde24220d1be5ede023033"
 DEVELOPMENT = "Apache BGL Hadoop HDFS Linux OpenSSH OpenStack Spark".split()
@@ -41,6 +41,10 @@ def evaluate(dataset):
     masked = [item.masked for item in masker.mask_lines(lines)]
     if masker.timeout_count:
         raise RuntimeError("Mask timeout")
+    extra = Masker(create_mask_bundle(telemetry_masks(), lines[:100], backend="rules"))
+    telemetry = [item.masked for item in extra.mask_lines(lines)]
+    if extra.timeout_count:
+        raise RuntimeError("Telemetry mask timeout")
     shuffled = list(range(len(lines)))
     random.Random(42).shuffle(shuffled)
     result = {}
@@ -50,7 +54,7 @@ def evaluate(dataset):
         labels = [dataset.clusters[i] for i in indices]
         truth = [dataset.templates[i] for i in indices]
         for engine in ("simple_drain", "anchored", "drain3"):
-            for mode, batch in (("raw", lines), ("masked", masked)):
+            for mode, batch in (("raw", lines), ("masked", masked), ("telemetry", telemetry)):
                 parsed = get_parser(engine).parse_all([batch[i] for i in indices])
                 templates = [row.template for row in parsed]
                 counts = grouping_diagnostics([row.template_hash for row in parsed], labels)

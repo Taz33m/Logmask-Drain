@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from importlib import metadata
 from typing import Any
@@ -125,11 +126,18 @@ class SimpleDrain:
         return assignments
 
 
+_PUNCTUATION = "'[]:.,;()" + '"'
+
+
+_CODE = re.compile(r"[A-Z]{3,}[0-9]*")
+_CAMEL = re.compile(r"[a-zA-Z]+[a-z][A-Z][a-zA-Z]*")
+
+
 class AnchoredDrain(SimpleDrain):
     """Require positive literal evidence, even after a cluster generalizes."""
 
     engine = "anchored"
-    engine_version = "1"
+    engine_version = "2"
 
     def __init__(self, *, similarity_threshold: float = 0.4):
         if not 0 < similarity_threshold <= 1:
@@ -152,10 +160,16 @@ class AnchoredDrain(SimpleDrain):
                 continue
             # A single name can vary. Keep conflicting message heads, uppercase
             # actions and consecutive words apart. Do not interpret IDs as words.
-            if left.strip("\"'[]:.,;()").isalpha() and right.strip("\"'[]:.,;()").isalpha():
-                if pos == 0 or previous_word_changed or (
-                    left.isupper() and right.isupper() and min(len(left), len(right)) >= 3
-                ):
+            labels = left.endswith(":") and right.endswith(":")
+            left, right = left.strip(_PUNCTUATION), right.strip(_PUNCTUATION)
+            # Preserve codes such as HTTP2 and camelCase keys, but allow short
+            # units (KB, MB) and opaque identifiers with interior digits to vary.
+            if (_CODE.fullmatch(left) or _CAMEL.fullmatch(left)) and (
+                _CODE.fullmatch(right) or _CAMEL.fullmatch(right)
+            ):
+                return 0.0
+            if left.isalpha() and right.isalpha():
+                if labels or pos == 0 or previous_word_changed:
                     return 0.0
                 previous_word_changed = True
             else:

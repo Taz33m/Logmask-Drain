@@ -181,6 +181,36 @@ def conservative_masks() -> list[MaskSpec]:
     ]
 
 
+def telemetry_masks() -> list[MaskSpec]:
+    """Normalize variable-width measurements without masking standalone status codes."""
+    return conservative_masks() + [
+        MaskSpec(
+            name="byte_count",
+            type="BYTES",
+            pattern=r"(?<![\w.])\d+ bytes?\b(?:[ \t]+\(\d+(?:\.\d+)?[ \t]+[KMGTPE]i?B\))?",
+            replacement="<VAR:BYTES>",
+            priority=99,
+            flags=["IGNORECASE"],
+        ),
+        MaskSpec(
+            name="numeric_series",
+            type="SERIES",
+            pattern=r"\b[A-Za-z_][\w.-]*=(\d+(?:(?:##|\||,)\d+){2,})(?=\s|$)",
+            value_group=1,
+            replacement="<VAR:SERIES>",
+            priority=96,
+        ),
+        MaskSpec(
+            name="timestamped_vector",
+            type="SERIES",
+            pattern=r"\b[A-Za-z_][\w.-]*:(\d{13}(?:[ \t]+-?\d+){2,})(?=\s*$)",
+            value_group=1,
+            replacement="<VAR:SERIES>",
+            priority=96,
+        ),
+    ]
+
+
 def aggressive_masks() -> list[MaskSpec]:
     return conservative_masks() + [
         MaskSpec(
@@ -234,6 +264,8 @@ def aggressive_masks() -> list[MaskSpec]:
 def get_rule_masks(rule_mode: str = "conservative") -> list[MaskSpec]:
     if rule_mode == "conservative":
         return conservative_masks()
+    if rule_mode == "telemetry":
+        return telemetry_masks()
     if rule_mode == "aggressive":
         return aggressive_masks()
-    raise ValueError("rule_mode must be 'conservative' or 'aggressive'")
+    raise ValueError("rule_mode must be 'conservative', 'telemetry' or 'aggressive'")

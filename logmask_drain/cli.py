@@ -262,7 +262,7 @@ def _exit_if_requested_for_skips(run: BenchmarkRun, *, fail_on_skip: bool) -> No
 def synthesize(
     sample: Path = typer.Argument(..., help="Plain-text sample log file."),
     backend: str = typer.Option("rules", "--backend", help="rules, api-llm, or local-llm."),
-    rule_mode: str = typer.Option("conservative", "--rule-mode", help="conservative or aggressive."),
+    rule_mode: str = typer.Option("conservative", "--rule-mode", help="conservative, telemetry or aggressive."),
     provider: str = typer.Option("openai", "--provider", help="API LLM provider for --backend api-llm."),
     model: str = typer.Option("gpt-4.1-mini", "--model", help="API LLM model for --backend api-llm."),
     local_provider: str = typer.Option("llama-cpp", "--local-provider", help="Local provider for --backend local-llm."),
