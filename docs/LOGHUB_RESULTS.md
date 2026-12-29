@@ -1,5 +1,7 @@
 # When one wildcard eats a whole event
 
+> **Historical results for anchored v2 and structured v1.** See the [latest rerun and Spark analysis](SPARK.md). The commands below compare output with the JSON in your checkout. To reproduce the tables on this page, use [revision 92c4749](https://github.com/Taz33m/Logmask-Drain/tree/92c4749bc10439e6e3f247465cc514143fd7e1fc).
+
 On Hadoop, one seven-token template made entirely of wildcards swallowed 844 of 2,000 messages. SimpleDrain gives a wildcard the same vote as an exact match. As a cluster loses words it can become easier to join, eventually absorbing unrelated messages of the same length.
 
 `--engine anchored` requires matching literal tokens or matching typed masks. A free wildcard contributes zero. The engine also rejects conflicting leading words, pairs of changed words, field labels and distinct codes such as HTTPS and SOCKS5. Existing `--preserve-field` constraints still apply. A single changed value such as `status=500` can otherwise disappear. Keep the [status check](STATUS.md) for that requirement.
@@ -8,7 +10,7 @@ On Hadoop, one seven-token template made entirely of wildcards swallowed 844 of 
 
 ## Larger test after freezing the parser
 
-[LogPAI's LogHub 2.0](https://zenodo.org/records/8275861) · [Aggregate results](../benchmarks/extended-results.json) · [Archive digests](../benchmarks/extended-sha256.json)
+[LogPAI's LogHub 2.0](https://zenodo.org/records/8275861) · [Aggregate results](https://github.com/Taz33m/Logmask-Drain/blob/92c4749bc10439e6e3f247465cc514143fd7e1fc/benchmarks/extended-results.json) · [Archive digests](../benchmarks/extended-sha256.json)
 
 From each of the ten archives under 9 MB, we skipped any Content string seen anywhere in the 16 small CSVs, then took the first 10,000 eligible rows in file order. Proxifier had 9,221. We kept duplicates within each new batch. The systems overlap the original collection. This tests unseen message text within familiar systems. It cannot establish generalization to new services, long-running production streams or the complete LogHub 2.0 corpus.
 
@@ -37,7 +39,7 @@ In the first three columns, all engines received the same conservative masks val
 
 ## First pass and tuning
 
-[First-pass results before tuning on the remaining systems](https://github.com/Taz33m/Logmask-Drain/blob/d50f0e353b4c52f7601dd83210185489754ad40a/benchmarks/loghub-results.json) · [Final 2k results](../benchmarks/loghub-results.json)
+[First-pass results before tuning on the remaining systems](https://github.com/Taz33m/Logmask-Drain/blob/d50f0e353b4c52f7601dd83210185489754ad40a/benchmarks/loghub-results.json) · [Final 2k results](https://github.com/Taz33m/Logmask-Drain/blob/92c4749bc10439e6e3f247465cc514143fd7e1fc/benchmarks/loghub-results.json)
 
 The eight development systems were Apache, BGL, Hadoop, HDFS, Linux, OpenSSH, OpenStack and Spark. The first anchored version raised mean exact grouping on the other eight systems from 42.96% to 67.51% with conservative masks. The second pass used failures from those systems to revise code and label matching and add optional measurement masks. The `split` field records the **first** pass assignment only. All numbers below are development results.
 

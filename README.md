@@ -18,7 +18,7 @@ On [1,017 OpenStack requests](docs/STATUS.md), default SimpleDrain grouped every
 
 ## When different events collapse together
 
-In a [99,221-row test across ten LogHub 2.0 systems](docs/LOGHUB_RESULTS.md), the optional anchored parser grouped **88,214 rows** exactly. The default grouped **46,622** with the same masks. Both used previously unseen message text from systems used in development. Exact grouping checks which messages belong together. The next question is what the group should be called.
+In a [99,221-row test across ten LogHub 2.0 systems](docs/SPARK.md#earlier-benchmarks), the optional anchored parser grouped **89,756 rows** exactly. The default grouped **46,622** with the same masks. Exact grouping checks which messages belong together. The next question is what the group should be called.
 
 For example, `collect cpu=31,mem=50` and `collect cpu=83,mem=61` group together either way.
 
@@ -27,9 +27,18 @@ For example, `collect cpu=31,mem=50` and `collect cpu=83,mem=61` group together 
 | `anchored` | `collect <*>` |
 | `structured` | `collect cpu=<*>,mem=<*>` |
 
-On [128,154 additional LogHub rows](docs/EXTRACTION.md), `structured` raised mean normalized template match from **35.26% to 63.93%** across 13 systems. Every group kept the same members. Spark still matched only 5.62% and ZooKeeper regressed.
+### Two operations that used to look identical
 
-To try either engine, add `--engine structured` or `--engine anchored` to **both** parse commands below. Keep the status flag when response codes must stay distinct. Changing engines can change template hashes.
+A Spark job can store a block as bytes or as values. The old parser replaced that distinction with a wildcard. The structured engine now produces two templates.
+
+```text
+Block <*> stored as bytes in memory (estimated size <*>, free <*>)
+Block <*> stored as values in memory (estimated size <*>, free <*>)
+```
+
+On a fresh sample of 10,000 Spark messages, normalized template accuracy rose from **84.13% to 96.59%**. Giving each event type equal weight brings that result down to **50.98%**. [See the rarer failures and the 12-system comparison](docs/SPARK.md).
+
+To try either engine, add `--engine structured` or `--engine anchored` to **both** parse commands below. Keep the status flag when response codes must stay distinct. Reparse both sides after switching engines or upgrading. Template hashes can change.
 
 ## Compare your logs locally
 
@@ -253,6 +262,8 @@ logmask sample logs.txt --mode spread --k 100 --out sample.txt
 logmask synthesize sample.txt --backend rules --rule-mode series --out series.json
 logmask parse logs.txt --engine anchored --masks series.json --strict-runtime --out events.jsonl
 ```
+
+For explicit state changes, `anchored` and `structured` keep the endpoints separate. Use [`--rule-mode transitions`](docs/SPARK.md#when-states-are-parameters) during synthesis if the endpoints should become parameters.
 
 Drain3 is optional:
 

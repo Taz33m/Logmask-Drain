@@ -1,0 +1,254 @@
+{
+  "Hadoop_2k": {
+    "conservative_original": {
+      "rows": 2000,
+      "state_rows": 0,
+      "exact_rows": 1974,
+      "matched": 312,
+      "other_rows": 1198,
+      "other_matched": 312
+    },
+    "conservative_reverse": {
+      "rows": 2000,
+      "state_rows": 0,
+      "exact_rows": 1974,
+      "matched": 312,
+      "other_rows": 1198,
+      "other_matched": 312
+    },
+    "conservative_shuffle42": {
+      "rows": 2000,
+      "state_rows": 0,
+      "exact_rows": 1974,
+      "matched": 312,
+      "other_rows": 1198,
+      "other_matched": 312
+    },
+    "transitions_original": {
+      "rows": 2000,
+      "state_rows": 67,
+      "exact_rows": 1907,
+      "matched": 312,
+      "other_rows": 1198,
+      "other_matched": 312
+    },
+    "transitions_reverse": {
+      "rows": 2000,
+      "state_rows": 67,
+      "exact_rows": 1907,
+      "matched": 312,
+      "other_rows": 1198,
+      "other_matched": 312
+    },
+    "transitions_shuffle42": {
+      "rows": 2000,
+      "state_rows": 67,
+      "exact_rows": 1907,
+      "matched": 312,
+      "other_rows": 1198,
+      "other_matched": 312
+    }
+  },
+  "Hadoop_extended": {
+    "conservative_original": {
+      "rows": 10000,
+      "state_rows": 0,
+      "exact_rows": 9096,
+      "matched": 8019,
+      "other_rows": 5867,
+      "other_matched": 3886
+    },
+    "conservative_reverse": {
+      "rows": 10000,
+      "state_rows": 0,
+      "exact_rows": 9096,
+      "matched": 8019,
+      "other_rows": 5867,
+      "other_matched": 3886
+    },
+    "conservative_shuffle42": {
+      "rows": 10000,
+      "state_rows": 0,
+      "exact_rows": 9100,
+      "matched": 8023,
+      "other_rows": 5867,
+      "other_matched": 3890
+    },
+    "transitions_original": {
+      "rows": 10000,
+      "state_rows": 500,
+      "exact_rows": 9596,
+      "matched": 8519,
+      "other_rows": 5867,
+      "other_matched": 4386
+    },
+    "transitions_reverse": {
+      "rows": 10000,
+      "state_rows": 500,
+      "exact_rows": 9596,
+      "matched": 8519,
+      "other_rows": 5867,
+      "other_matched": 4386
+    },
+    "transitions_shuffle42": {
+      "rows": 10000,
+      "state_rows": 500,
+      "exact_rows": 9600,
+      "matched": 8523,
+      "other_rows": 5867,
+      "other_matched": 4390
+    }
+  },
+  "Hadoop_earlier": {
+    "conservative_original": {
+      "rows": 10000,
+      "state_rows": 0,
+      "exact_rows": 8947,
+      "matched": 6816,
+      "other_rows": 4966,
+      "other_matched": 3173
+    },
+    "conservative_reverse": {
+      "rows": 10000,
+      "state_rows": 0,
+      "exact_rows": 8947,
+      "matched": 6816,
+      "other_rows": 4966,
+      "other_matched": 3173
+    },
+    "conservative_shuffle42": {
+      "rows": 10000,
+      "state_rows": 0,
+      "exact_rows": 8957,
+      "matched": 6826,
+      "other_rows": 4966,
+      "other_matched": 3183
+    },
+    "transitions_original": {
+      "rows": 10000,
+      "state_rows": 666,
+      "exact_rows": 9613,
+      "matched": 7482,
+      "other_rows": 4966,
+      "other_matched": 3839
+    },
+    "transitions_reverse": {
+      "rows": 10000,
+      "state_rows": 666,
+      "exact_rows": 9613,
+      "matched": 7482,
+      "other_rows": 4966,
+      "other_matched": 3839
+    },
+    "transitions_shuffle42": {
+      "rows": 10000,
+      "state_rows": 666,
+      "exact_rows": 9623,
+      "matched": 7492,
+      "other_rows": 4966,
+      "other_matched": 3849
+    }
+  },
+  "Hadoop_transfer": {
+    "conservative_original": {
+      "rows": 10000,
+      "state_rows": 0,
+      "exact_rows": 9013,
+      "matched": 7828,
+      "other_rows": 3903,
+      "other_matched": 1731
+    },
+    "conservative_reverse": {
+      "rows": 10000,
+      "state_rows": 0,
+      "exact_rows": 9013,
+      "matched": 7828,
+      "other_rows": 3903,
+      "other_matched": 1731
+    },
+    "conservative_shuffle42": {
+      "rows": 10000,
+      "state_rows": 0,
+      "exact_rows": 9013,
+      "matched": 7828,
+      "other_rows": 3903,
+      "other_matched": 1731
+    },
+    "transitions_original": {
+      "rows": 10000,
+      "state_rows": 627,
+      "exact_rows": 9640,
+      "matched": 8455,
+      "other_rows": 3903,
+      "other_matched": 2358
+    },
+    "transitions_reverse": {
+      "rows": 10000,
+      "state_rows": 627,
+      "exact_rows": 9640,
+      "matched": 8455,
+      "other_rows": 3903,
+      "other_matched": 2358
+    },
+    "transitions_shuffle42": {
+      "rows": 10000,
+      "state_rows": 627,
+      "exact_rows": 9640,
+      "matched": 8455,
+      "other_rows": 3903,
+      "other_matched": 2358
+    }
+  },
+  "Spark_earlier": {
+    "conservative_original": {
+      "rows": 10000,
+      "state_rows": 0,
+      "exact_rows": 10000,
+      "matched": 9635,
+      "other_rows": 1014,
+      "other_matched": 729
+    },
+    "conservative_reverse": {
+      "rows": 10000,
+      "state_rows": 0,
+      "exact_rows": 10000,
+      "matched": 9635,
+      "other_rows": 1014,
+      "other_matched": 729
+    },
+    "conservative_shuffle42": {
+      "rows": 10000,
+      "state_rows": 0,
+      "exact_rows": 10000,
+      "matched": 9635,
+      "other_rows": 1014,
+      "other_matched": 729
+    }
+  },
+  "Spark_transfer": {
+    "conservative_original": {
+      "rows": 10000,
+      "state_rows": 0,
+      "exact_rows": 10000,
+      "matched": 9659,
+      "other_rows": 7129,
+      "other_matched": 6788
+    },
+    "conservative_reverse": {
+      "rows": 10000,
+      "state_rows": 0,
+      "exact_rows": 10000,
+      "matched": 9659,
+      "other_rows": 7129,
+      "other_matched": 6788
+    },
+    "conservative_shuffle42": {
+      "rows": 10000,
+      "state_rows": 0,
+      "exact_rows": 10000,
+      "matched": 9659,
+      "other_rows": 7129,
+      "other_matched": 6788
+    }
+  }
+}

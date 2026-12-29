@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Anchored v3 and structured v2 distinguish action words, representation modes and named versus numeric arguments. Structured folds scaled measurements into single slots. Reparse both batches when upgrading. SimpleDrain remains the default.
+- Add opt-in `--rule-mode transitions` for logs where state endpoints should be parameters. [Spark, Hadoop and cross-system results](docs/SPARK.md).
+
 - Add opt-in `--engine structured` and corresponding raw, built-in and bundle matrix methods. This engine refines anchored templates without changing group membership within a batch. Reparse both sides of a drift comparison when switching. [Results and limitations](docs/EXTRACTION.md).
 
 - Add the opt-in `anchored` clustering engine and matrix methods, numeric series and telemetry rules, and evenly spaced sampling. Keep SimpleDrain and conservative masks as defaults.

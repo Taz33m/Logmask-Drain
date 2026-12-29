@@ -1,5 +1,7 @@
 # What belongs inside a wildcard?
 
+> **Historical results for anchored v2 and structured v1.** See the [latest rerun and Spark analysis](SPARK.md). The commands below compare output with the JSON in your checkout. To reproduce the tables on this page, use [revision 92c4749](https://github.com/Taz33m/Logmask-Drain/tree/92c4749bc10439e6e3f247465cc514143fd7e1fc).
+
 Two messages can be grouped perfectly and still produce a useless template. Try this from a checkout with Logmask installed.
 
 ```sh
@@ -29,7 +31,7 @@ Each percentage below averages the 13 systems equally. A match requires the enti
 
 The gain survives both checks for overrepresented events. With equal weight per event type, every system improved. In Linux, though, 85.26% by row becomes just 27.62% by event type. Rare events still matter when the goal is incident detection.
 
-[Aggregate results](../benchmarks/unseen-results.json) · [Comparison code](../benchmarks/extraction.py) · [Archive checksums](../benchmarks/unseen-sha256.json)
+[Aggregate results](https://github.com/Taz33m/Logmask-Drain/blob/92c4749bc10439e6e3f247465cc514143fd7e1fc/benchmarks/unseen-results.json) · [Comparison code](../benchmarks/extraction.py) · [Archive checksums](../benchmarks/unseen-sha256.json)
 
 | System | Rows | Anchored | Structured | Newly correct | Regressed | Misses in exact groups |
 |---|---:|---:|---:|---:|---:|---:|
@@ -70,10 +72,10 @@ These sets informed development. The 2k orders reuse the same messages and mask 
 
 | Sample | Anchored | Structured |
 |---|---:|---:|
-| [32,000 rows](../benchmarks/loghub-results.json) in file order | 27.99% | 38.94% |
+| [32,000 rows](https://github.com/Taz33m/Logmask-Drain/blob/92c4749bc10439e6e3f247465cc514143fd7e1fc/benchmarks/loghub-results.json) in file order | 27.99% | 38.94% |
 | Reversed | 28.00% | 38.95% |
 | Shuffled with seed 42 | 27.99% | 38.94% |
-| [99,221 rows](../benchmarks/extended-results.json) across ten systems | 33.29% | 78.22% |
+| [99,221 rows](https://github.com/Taz33m/Logmask-Drain/blob/92c4749bc10439e6e3f247465cc514143fd7e1fc/benchmarks/extended-results.json) across ten systems | 33.29% | 78.22% |
 
 ## Reproduce the additional test
 

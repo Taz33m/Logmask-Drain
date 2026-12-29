@@ -43,7 +43,7 @@ Raw parser baselines:
 - `structured_raw`
 - `drain3_raw`
 
-Built-in masks (`conservative`, `series`, `telemetry` or `aggressive`):
+Built-in masks (`conservative`, [`transitions`](SPARK.md#when-states-are-parameters), `series`, `telemetry` or `aggressive`):
 
 - `builtin_simple`
 - `builtin_anchored`
