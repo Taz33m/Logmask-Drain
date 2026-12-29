@@ -89,3 +89,33 @@ def test_third_sample_removes_second_round_globally():
     assert eligible == 1
     assert [r["Content"] for r in rows] == ["new"]
     assert previous == {"small", "first"}
+
+
+def test_window_scores_restart_and_include_short_tail():
+    from benchmarks.challenges import window_scores
+
+    rows = [dict(Content="reading=" + v, EventId="one", EventTemplate="reading=<*>")
+            for v in ("1|2|3", "2|3|4", "3|4|5")]
+    assert window_scores(rows, 2) == dict(rows=3, matched=3, exact_rows=3,
+                                          batches=2, batches_with_misses=0)
+    with pytest.raises(ValueError, match="positive"):
+        window_scores(rows, 0)
+
+
+def test_confirmation_uses_all_prior_exclusions(monkeypatch):
+    from benchmarks import challenges
+
+    def exclude(paths, earlier, select):
+        return earlier | {select.__name__}
+
+    def sample(path, excluded, *, limit, seed):
+        assert excluded == {"prior", "sample", "boundary_sample", "literal_sample", "field_sample"}
+        assert (limit, seed) == (10000, 92843)
+        return [dict(Content="ok", EventId="one", EventTemplate="ok")], 1, path
+
+    monkeypatch.setattr(challenges, "exclude_transfer", exclude)
+    monkeypatch.setattr(challenges, "sample", sample)
+    paths = {"OpenSSH": "a", "Thunderbird": "b"}
+    for name, result in challenges.confirmation_checks(paths, {"prior"}).items():
+        assert result["positions_sha256"] == paths[name]
+        assert all(w["matched"] == 1 for w in result["windows"].values())

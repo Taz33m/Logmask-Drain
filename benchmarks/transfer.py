@@ -76,6 +76,10 @@ def literal_sample(path, excluded):
     return sample(path, excluded, limit=20000, seed=7411)
 
 
+def field_sample(path, excluded):
+    return sample(path, excluded, limit=20000, seed=31013)
+
+
 def exclude_transfer(paths, excluded, select=None):
     """Remove every message seen in a previous file-wide sample, across systems."""
     if select is None:
@@ -101,6 +105,8 @@ def main():
     parser.add_argument("extra", type=Path)
     parser.add_argument("--out", type=Path, required=True)
     cohorts = parser.add_mutually_exclusive_group()
+    cohorts.add_argument("--fields", action="store_true",
+                         help="Exclude all three previous file-wide samples.")
     cohorts.add_argument("--literals", action="store_true",
                          help="Exclude both previous file-wide samples before selecting new messages.")
     cohorts.add_argument("--boundaries", action="store_true",
@@ -108,12 +114,15 @@ def main():
     args = parser.parse_args()
     paths, _, _, excluded = sources(args.small, args.archives, args.extra)
     select = sample
-    if args.boundaries or args.literals:
+    if args.boundaries or args.literals or args.fields:
         excluded = exclude_transfer(paths, excluded)
         select = boundary_sample
-    if args.literals:
+    if args.literals or args.fields:
         excluded = exclude_transfer(paths, excluded, boundary_sample)
         select = literal_sample
+    if args.fields:
+        excluded = exclude_transfer(paths, excluded, literal_sample)
+        select = field_sample
     results = {"versions": {name: get_parser(name).engine_version for name in ("anchored", "structured")},
                "systems": {}}
     for name, path in paths.items():

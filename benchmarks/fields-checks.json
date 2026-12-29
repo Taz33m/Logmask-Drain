@@ -1,0 +1,208 @@
+{
+  "HealthApp": {
+    "positions_sha256": "46d743b2172dc4d75debb0c44876321d8c03c3036bc15807930e48511f817cde",
+    "head": {
+      "conservative_original": {
+        "rows": 20000,
+        "state_rows": 0,
+        "exact_rows": 19927,
+        "matched": 19725,
+        "other_rows": 11105,
+        "other_matched": 10830
+      },
+      "conservative_reverse": {
+        "rows": 20000,
+        "state_rows": 0,
+        "exact_rows": 19927,
+        "matched": 19725,
+        "other_rows": 11105,
+        "other_matched": 10830
+      },
+      "conservative_shuffle42": {
+        "rows": 20000,
+        "state_rows": 0,
+        "exact_rows": 19927,
+        "matched": 19725,
+        "other_rows": 11105,
+        "other_matched": 10830
+      }
+    },
+    "windows": {
+      "100": {
+        "rows": 20000,
+        "matched": 19535,
+        "exact_rows": 19964,
+        "batches": 200,
+        "batches_with_misses": 149
+      },
+      "500": {
+        "rows": 20000,
+        "matched": 19662,
+        "exact_rows": 19945,
+        "batches": 40,
+        "batches_with_misses": 39
+      },
+      "1000": {
+        "rows": 20000,
+        "matched": 19693,
+        "exact_rows": 19935,
+        "batches": 20,
+        "batches_with_misses": 20
+      }
+    },
+    "spread": {
+      "conservative_original": {
+        "rows": 20000,
+        "state_rows": 0,
+        "exact_rows": 19927,
+        "matched": 19725,
+        "other_rows": 11105,
+        "other_matched": 10830
+      },
+      "conservative_reverse": {
+        "rows": 20000,
+        "state_rows": 0,
+        "exact_rows": 19927,
+        "matched": 19725,
+        "other_rows": 11105,
+        "other_matched": 10830
+      },
+      "conservative_shuffle42": {
+        "rows": 20000,
+        "state_rows": 0,
+        "exact_rows": 19927,
+        "matched": 19725,
+        "other_rows": 11105,
+        "other_matched": 10830
+      },
+      "series_original": {
+        "rows": 20000,
+        "state_rows": 0,
+        "exact_rows": 19927,
+        "matched": 19725,
+        "other_rows": 11105,
+        "other_matched": 10830
+      },
+      "series_reverse": {
+        "rows": 20000,
+        "state_rows": 0,
+        "exact_rows": 19927,
+        "matched": 19725,
+        "other_rows": 11105,
+        "other_matched": 10830
+      },
+      "series_shuffle42": {
+        "rows": 20000,
+        "state_rows": 0,
+        "exact_rows": 19927,
+        "matched": 19725,
+        "other_rows": 11105,
+        "other_matched": 10830
+      }
+    }
+  },
+  "OpenSSH": {
+    "positions_sha256": "5a4631e36a14400b79d062c28a43c1dba9c6b75a094c6853462ad57fbfb38a6a",
+    "head": {
+      "conservative_original": {
+        "rows": 20000,
+        "state_rows": 0,
+        "exact_rows": 20000,
+        "matched": 19994,
+        "other_rows": 2568,
+        "other_matched": 2562
+      },
+      "conservative_reverse": {
+        "rows": 20000,
+        "state_rows": 0,
+        "exact_rows": 20000,
+        "matched": 19994,
+        "other_rows": 2568,
+        "other_matched": 2562
+      },
+      "conservative_shuffle42": {
+        "rows": 20000,
+        "state_rows": 0,
+        "exact_rows": 20000,
+        "matched": 19994,
+        "other_rows": 2568,
+        "other_matched": 2562
+      }
+    },
+    "windows": {
+      "100": {
+        "rows": 20000,
+        "matched": 19814,
+        "exact_rows": 20000,
+        "batches": 200,
+        "batches_with_misses": 96
+      },
+      "500": {
+        "rows": 20000,
+        "matched": 19912,
+        "exact_rows": 20000,
+        "batches": 40,
+        "batches_with_misses": 35
+      },
+      "1000": {
+        "rows": 20000,
+        "matched": 19936,
+        "exact_rows": 20000,
+        "batches": 20,
+        "batches_with_misses": 19
+      }
+    }
+  },
+  "Thunderbird": {
+    "positions_sha256": "082fbfb0d1ddcd81a2343dc8735a68e8ffe71d230b15fb2e944a6bcc558f8e75",
+    "head": {
+      "conservative_original": {
+        "rows": 20000,
+        "state_rows": 0,
+        "exact_rows": 19192,
+        "matched": 15387,
+        "other_rows": 7052,
+        "other_matched": 2439
+      },
+      "conservative_reverse": {
+        "rows": 20000,
+        "state_rows": 0,
+        "exact_rows": 19192,
+        "matched": 15387,
+        "other_rows": 7052,
+        "other_matched": 2439
+      },
+      "conservative_shuffle42": {
+        "rows": 20000,
+        "state_rows": 0,
+        "exact_rows": 19192,
+        "matched": 15387,
+        "other_rows": 7052,
+        "other_matched": 2439
+      }
+    },
+    "windows": {
+      "100": {
+        "rows": 20000,
+        "matched": 15238,
+        "exact_rows": 19675,
+        "batches": 200,
+        "batches_with_misses": 145
+      },
+      "500": {
+        "rows": 20000,
+        "matched": 15302,
+        "exact_rows": 19554,
+        "batches": 40,
+        "batches_with_misses": 38
+      },
+      "1000": {
+        "rows": 20000,
+        "matched": 15317,
+        "exact_rows": 19533,
+        "batches": 20,
+        "batches_with_misses": 19
+      }
+    }
+  }
+}

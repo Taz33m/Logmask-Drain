@@ -82,7 +82,7 @@
       "rows": 20000,
       "state_rows": 0,
       "exact_rows": 19996,
-      "matched": 16179,
+      "matched": 19984,
       "other_rows": 2921,
       "other_matched": 2905
     },
@@ -90,7 +90,7 @@
       "rows": 20000,
       "state_rows": 0,
       "exact_rows": 19996,
-      "matched": 16179,
+      "matched": 19984,
       "other_rows": 2921,
       "other_matched": 2905
     },
@@ -98,7 +98,7 @@
       "rows": 20000,
       "state_rows": 0,
       "exact_rows": 19996,
-      "matched": 16179,
+      "matched": 19984,
       "other_rows": 2921,
       "other_matched": 2905
     }
@@ -107,76 +107,76 @@
     "conservative_original": {
       "rows": 20000,
       "state_rows": 0,
-      "exact_rows": 12066,
-      "matched": 10948,
+      "exact_rows": 19933,
+      "matched": 19728,
       "other_rows": 11180,
-      "other_matched": 6534
+      "other_matched": 10908
     },
     "conservative_reverse": {
       "rows": 20000,
       "state_rows": 0,
-      "exact_rows": 12066,
-      "matched": 10948,
+      "exact_rows": 19933,
+      "matched": 19728,
       "other_rows": 11180,
-      "other_matched": 6534
+      "other_matched": 10908
     },
     "conservative_shuffle42": {
       "rows": 20000,
       "state_rows": 0,
-      "exact_rows": 12066,
-      "matched": 10948,
+      "exact_rows": 19933,
+      "matched": 19728,
       "other_rows": 11180,
-      "other_matched": 6534
+      "other_matched": 10908
     }
   },
   "HealthApp_series": {
     "conservative_original": {
       "rows": 20000,
       "state_rows": 0,
-      "exact_rows": 12066,
-      "matched": 10948,
+      "exact_rows": 19933,
+      "matched": 19728,
       "other_rows": 11180,
-      "other_matched": 6534
+      "other_matched": 10908
     },
     "conservative_reverse": {
       "rows": 20000,
       "state_rows": 0,
-      "exact_rows": 12066,
-      "matched": 10948,
+      "exact_rows": 19933,
+      "matched": 19728,
       "other_rows": 11180,
-      "other_matched": 6534
+      "other_matched": 10908
     },
     "conservative_shuffle42": {
       "rows": 20000,
       "state_rows": 0,
-      "exact_rows": 12066,
-      "matched": 10948,
+      "exact_rows": 19933,
+      "matched": 19728,
       "other_rows": 11180,
-      "other_matched": 6534
+      "other_matched": 10908
     },
     "series_original": {
       "rows": 20000,
       "state_rows": 0,
-      "exact_rows": 16472,
-      "matched": 15354,
+      "exact_rows": 19933,
+      "matched": 19728,
       "other_rows": 11180,
-      "other_matched": 6534
+      "other_matched": 10908
     },
     "series_reverse": {
       "rows": 20000,
       "state_rows": 0,
-      "exact_rows": 16472,
-      "matched": 15354,
+      "exact_rows": 19933,
+      "matched": 19728,
       "other_rows": 11180,
-      "other_matched": 6534
+      "other_matched": 10908
     },
     "series_shuffle42": {
       "rows": 20000,
       "state_rows": 0,
-      "exact_rows": 16472,
-      "matched": 15354,
+      "exact_rows": 19933,
+      "matched": 19728,
       "other_rows": 11180,
-      "other_matched": 6534
+      "other_matched": 10908
     }
   }
 }

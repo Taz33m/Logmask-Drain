@@ -1,0 +1,70 @@
+{
+  "OpenSSH": {
+    "eligible": 114952,
+    "positions_sha256": "522677bfa4cd5f3f4d2b499e7518a962da544707d7f48768a787c0396964c002",
+    "windows": {
+      "100": {
+        "rows": 10000,
+        "matched": 9912,
+        "exact_rows": 9868,
+        "batches": 100,
+        "batches_with_misses": 50
+      },
+      "500": {
+        "rows": 10000,
+        "matched": 9956,
+        "exact_rows": 9181,
+        "batches": 20,
+        "batches_with_misses": 16
+      },
+      "1000": {
+        "rows": 10000,
+        "matched": 9966,
+        "exact_rows": 9181,
+        "batches": 10,
+        "batches_with_misses": 10
+      },
+      "10000": {
+        "rows": 10000,
+        "matched": 9994,
+        "exact_rows": 3204,
+        "batches": 1,
+        "batches_with_misses": 1
+      }
+    }
+  },
+  "Thunderbird": {
+    "eligible": 1633313,
+    "positions_sha256": "849886e5b3a2992142f6e9c6d2fc85a0297c7bd2b70920e7363b09069998dcd9",
+    "windows": {
+      "100": {
+        "rows": 10000,
+        "matched": 7758,
+        "exact_rows": 9841,
+        "batches": 100,
+        "batches_with_misses": 81
+      },
+      "500": {
+        "rows": 10000,
+        "matched": 7779,
+        "exact_rows": 9786,
+        "batches": 20,
+        "batches_with_misses": 20
+      },
+      "1000": {
+        "rows": 10000,
+        "matched": 7799,
+        "exact_rows": 9770,
+        "batches": 10,
+        "batches_with_misses": 10
+      },
+      "10000": {
+        "rows": 10000,
+        "matched": 7762,
+        "exact_rows": 9585,
+        "batches": 1,
+        "batches_with_misses": 1
+      }
+    }
+  }
+}

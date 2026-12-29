@@ -46,7 +46,7 @@ A match requires the entire template to agree after whitespace and placeholder n
 - **OpenStack** gained 1,168 matches, from 81.015% to 86.855%. Four operations kept the word `seconds` after elapsed times. All four gains survive excluding the two most common labels.
 - **BGL, Hadoop, HDFS, HealthApp, OpenSSH and Spark** had unchanged template and grouping scores. The template match counts for Thunderbird and OpenStack also held under reversal and a seeded shuffle.
 
-[Previous parser](../benchmarks/literals-before.json) · [Current parser](../benchmarks/literals-results.json) · [Ordering and follow-up tests](../benchmarks/literals-checks.json)
+[Previous parser](https://github.com/Taz33m/Logmask-Drain/blob/6b933eeb4cae9ac08b3f80080442441464b39dec/benchmarks/literals-before.json) · [Current parser](https://github.com/Taz33m/Logmask-Drain/blob/6b933eeb4cae9ac08b3f80080442441464b39dec/benchmarks/literals-results.json) · [Ordering and follow-up tests](https://github.com/Taz33m/Logmask-Drain/blob/6b933eeb4cae9ac08b3f80080442441464b39dec/benchmarks/literals-checks.json)
 
 ## Earlier samples
 
@@ -54,11 +54,11 @@ These samples informed development. The table uses file order and conservative m
 
 | Rows | Mean v3 | Mean v4 | Mac v3 → v4 | Thunderbird v3 → v4 |
 | --- | ---: | ---: | ---: | ---: |
-| [32,000](../benchmarks/loghub-results.json) | 42.42% | 45.38% | 23.85 → 28.35% | 19.65 → 60.60% |
-| [99,221](../benchmarks/extended-results.json) | 79.15% | 82.40% | 17.70 → 44.51% | — |
-| [128,154](../benchmarks/unseen-results.json) | 79.39% | 81.59% | 18.90 → 39.54% | 33.16 → 35.04% |
-| [113,884](../benchmarks/transfer-results.json) | 77.48% | 81.96% | 11.69 → 47.54% | 32.36 → 45.00% |
-| [182,554](../benchmarks/boundaries-results.json) | 73.95% | 80.02% | 12.41 → 50.37% | 48.175 → 71.26% |
+| [32,000](https://github.com/Taz33m/Logmask-Drain/blob/6b933eeb4cae9ac08b3f80080442441464b39dec/benchmarks/loghub-results.json) | 42.42% | 45.38% | 23.85 → 28.35% | 19.65 → 60.60% |
+| [99,221](https://github.com/Taz33m/Logmask-Drain/blob/6b933eeb4cae9ac08b3f80080442441464b39dec/benchmarks/extended-results.json) | 79.15% | 82.40% | 17.70 → 44.51% | — |
+| [128,154](https://github.com/Taz33m/Logmask-Drain/blob/6b933eeb4cae9ac08b3f80080442441464b39dec/benchmarks/unseen-results.json) | 79.39% | 81.59% | 18.90 → 39.54% | 33.16 → 35.04% |
+| [113,884](https://github.com/Taz33m/Logmask-Drain/blob/6b933eeb4cae9ac08b3f80080442441464b39dec/benchmarks/transfer-results.json) | 77.48% | 81.96% | 11.69 → 47.54% | 32.36 → 45.00% |
+| [182,554](https://github.com/Taz33m/Logmask-Drain/blob/6b933eeb4cae9ac08b3f80080442441464b39dec/benchmarks/boundaries-results.json) | 73.95% | 80.02% | 12.41 → 50.37% | 48.175 → 71.26% |
 
 On the last **14,005 Mac rows**, 2,346 matches came from restoring quotes and 1,614 from retaining seconds. The other 1,356 gains occurred outside those two dominant labels. Reversing and shuffling preserved 7,054 matches, though shuffling changed exact grouping from 12,681 to 12,699 rows. Mac labels sometimes treat a dated filename as one value and sometimes separate the date. Keeping the date boundary still misses 461 rows of one event.
 
@@ -73,6 +73,8 @@ Of 28,018 fresh template misses, 15,201 already had exactly the right group.
 3. **OpenSSH** grouped 19,996 rows correctly. A repeated authentication message retained a fixed username where the reference expects a parameter, accounting for 3,805 of 3,821 misses. A correct group does not guarantee that sensitive values have been removed.
 
 ## Reproduce
+
+Use commit `6b933ee` for the historical v4 results. The same commands on main reproduce the [v5 regression runs](FIELDS.md#regression-runs).
 
 Use Python 3.12 and Drain3 0.9.11. Follow the [dataset setup](LOGHUB_RESULTS.md#reproduce) and [additional archive instructions](EXTRACTION.md#reproduce-the-additional-test). Run from the repository root with Git history available.
 
@@ -89,4 +91,4 @@ PYTHONPATH="$baseline:$PWD" python benchmarks/transfer.py "$@" --literals --out 
 diff benchmarks/literals-before.json ../previous.json
 ```
 
-The [sampler](../benchmarks/transfer.py) checks file hashes, rebuilds the two earlier file-wide samples with seeds 42 and 9173, then samples with seed 7411 without replacement and restores file order. Both versions must agree on eligible counts and position digests. Each run verifies identical group membership between anchored and structured. Only aggregates from filtered subsets of [LogPAI LogHub 2.0](https://zenodo.org/records/8275861), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), are included.
+The [sampler](https://github.com/Taz33m/Logmask-Drain/blob/6b933eeb4cae9ac08b3f80080442441464b39dec/benchmarks/transfer.py) checks file hashes, rebuilds the two earlier file-wide samples with seeds 42 and 9173, then samples with seed 7411 without replacement and restores file order. Both versions must agree on eligible counts and position digests. Each run verifies identical group membership between anchored and structured. Only aggregates from filtered subsets of [LogPAI LogHub 2.0](https://zenodo.org/records/8275861), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), are included.

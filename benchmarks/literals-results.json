@@ -1,7 +1,7 @@
 {
   "versions": {
-    "anchored": "4",
-    "structured": "4"
+    "anchored": "5",
+    "structured": "5"
   },
   "systems": {
     "Apache": {
@@ -88,36 +88,36 @@
       "extraction": {
         "gained": 3616,
         "lost": 9,
-        "both_correct": 7332,
-        "both_wrong": 9043,
-        "wrong_in_exact_groups": 1118,
-        "changed_rows": 4541
+        "both_correct": 16112,
+        "both_wrong": 263,
+        "wrong_in_exact_groups": 205,
+        "changed_rows": 3628
       },
       "anchored": {
-        "exact_rows": 12066,
+        "exact_rows": 19933,
         "merged_rows": 0,
-        "split_rows": 7934,
+        "split_rows": 67,
         "both_rows": 0,
-        "exact_groups": 30,
-        "predicted_groups": 4529,
+        "exact_groups": 32,
+        "predicted_groups": 99,
         "true_groups": 35,
-        "GA": 0.6033,
-        "PA": 0.36705,
-        "PA_event": 0.22857142857142856,
-        "PA_message": 0.3642690236716448
+        "GA": 0.99665,
+        "PA": 0.80605,
+        "PA_event": 0.3142857142857143,
+        "PA_message": 0.8068170273290663
       },
       "structured": {
-        "exact_rows": 12066,
+        "exact_rows": 19933,
         "merged_rows": 0,
-        "split_rows": 7934,
+        "split_rows": 67,
         "both_rows": 0,
-        "exact_groups": 30,
-        "predicted_groups": 4529,
+        "exact_groups": 32,
+        "predicted_groups": 99,
         "true_groups": 35,
-        "GA": 0.6033,
-        "PA": 0.5474,
-        "PA_event": 0.34285714285714286,
-        "PA_message": 0.544143045819364
+        "GA": 0.99665,
+        "PA": 0.9864,
+        "PA_event": 0.42857142857142855,
+        "PA_message": 0.9866910494767855
       },
       "simple_drain": {
         "exact_rows": 4571,
@@ -164,9 +164,9 @@
       "extraction": {
         "gained": 177,
         "lost": 11,
-        "both_correct": 16002,
-        "both_wrong": 3810,
-        "wrong_in_exact_groups": 3817,
+        "both_correct": 19807,
+        "both_wrong": 5,
+        "wrong_in_exact_groups": 12,
         "changed_rows": 189
       },
       "anchored": {
@@ -178,9 +178,9 @@
         "predicted_groups": 23,
         "true_groups": 22,
         "GA": 0.9998,
-        "PA": 0.80065,
-        "PA_event": 0.48863636363636365,
-        "PA_message": 0.7991107931316435
+        "PA": 0.9909,
+        "PA_event": 0.5340909090909091,
+        "PA_message": 0.991772281275552
       },
       "structured": {
         "exact_rows": 19996,
@@ -191,9 +191,9 @@
         "predicted_groups": 23,
         "true_groups": 22,
         "GA": 0.9998,
-        "PA": 0.80895,
-        "PA_event": 0.7727272727272727,
-        "PA_message": 0.8066741618969746
+        "PA": 0.9992,
+        "PA_event": 0.8181818181818182,
+        "PA_message": 0.9993356500408831
       },
       "simple_drain": {
         "exact_rows": 6671,

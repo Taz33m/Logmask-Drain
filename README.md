@@ -16,6 +16,20 @@ Yesterday the orders service returned 200 and 404. Today it returns 200 and 500.
 
 On [1,017 OpenStack requests](docs/STATUS.md), default SimpleDrain grouped every 404 with successful responses. Adding `--preserve-field status` separated all 41 while keeping four templates. This benchmark measures whether response codes stay distinct.
 
+## How many logs does the parser need?
+
+In one OpenSSH sample, the old and new structured parsers both matched 99.97% of templates. Restarting the parser every 100 messages changed the result. The old parser often saw only one username and treated it as part of the event.
+
+| Test | Structured v4 | Structured v5 |
+| --- | ---: | ---: |
+| OpenSSH, 100-row batches | 23.04% | **99.07%** |
+| Thunderbird, 100-row batches | 33.655% | **76.19%** |
+| HealthApp, 100-row batches | 53.625% | **97.675%** |
+
+Each row measures 20,000 sampled messages. The new parser recognizes accounts by their role in an authentication event and numeric series by their structure. Across eight systems in full batches, mean template accuracy reached 89.95%. Giving each event type equal weight lowered it to 57.28%.
+
+[Try the six-line example, inspect the separate confirmation sample and see where grouping still fails](docs/FIELDS.md).
+
 ## When different events collapse together
 
 In a [99,221-row test across ten LogHub 2.0 systems](docs/SPARK.md#earlier-benchmarks), the optional anchored parser grouped **89,756 rows** exactly. The default grouped **46,622** with the same masks. Exact grouping checks which messages belong together. The next question is what the group should be called.

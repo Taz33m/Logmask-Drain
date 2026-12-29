@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Anchored and structured v5 recognize named numeric series, variable numeric reports and authentication fields. Structured handles IPv4-mapped peers as one slot. Reparse both batches before comparing historical hashes. SimpleDrain remains the default. [Batch size, independent confirmation and known limits](docs/FIELDS.md).
+
 - Anchored and structured v4 separate service names in lifecycle messages with a process ID. Structured restores consistent quote marks, duration units, path punctuation and bracketed fields. Reparse both batches after upgrading. [Mac, Thunderbird and the eight-system comparison](docs/LITERALS.md).
 
 - Structured v3 recovers shared decimal suffix boundaries and treats a socket address as one slot. Reparse both sides of a comparison after upgrading.

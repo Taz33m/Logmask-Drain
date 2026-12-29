@@ -205,36 +205,36 @@
     "extraction": {
       "gained": 3217,
       "lost": 0,
-      "both_correct": 3209,
-      "both_wrong": 3574,
-      "wrong_in_exact_groups": 458,
-      "changed_rows": 3610
+      "both_correct": 6697,
+      "both_wrong": 86,
+      "wrong_in_exact_groups": 65,
+      "changed_rows": 3217
     },
     "anchored": {
-      "exact_rows": 6884,
+      "exact_rows": 9979,
       "merged_rows": 0,
-      "split_rows": 3116,
+      "split_rows": 21,
       "both_rows": 0,
-      "exact_groups": 14,
-      "predicted_groups": 1625,
+      "exact_groups": 16,
+      "predicted_groups": 34,
       "true_groups": 17,
-      "GA": 0.6884,
-      "PA": 0.3209,
-      "PA_event": 0.23529411764705882,
-      "PA_message": 0.3854362837413685
+      "GA": 0.9979,
+      "PA": 0.6697,
+      "PA_event": 0.4117647058823529,
+      "PA_message": 0.8081607030759573
     },
     "structured": {
-      "exact_rows": 6884,
+      "exact_rows": 9979,
       "merged_rows": 0,
-      "split_rows": 3116,
+      "split_rows": 21,
       "both_rows": 0,
-      "exact_groups": 14,
-      "predicted_groups": 1625,
+      "exact_groups": 16,
+      "predicted_groups": 34,
       "true_groups": 17,
-      "GA": 0.6884,
-      "PA": 0.6426,
-      "PA_event": 0.5294117647058824,
-      "PA_message": 0.5681104833647207
+      "GA": 0.9979,
+      "PA": 0.9914,
+      "PA_event": 0.7058823529411765,
+      "PA_message": 0.9908349026993095
     },
     "simple_drain": {
       "exact_rows": 3572,
@@ -403,9 +403,9 @@
     "extraction": {
       "gained": 1475,
       "lost": 10,
-      "both_correct": 8478,
-      "both_wrong": 37,
-      "wrong_in_exact_groups": 47,
+      "both_correct": 8490,
+      "both_wrong": 25,
+      "wrong_in_exact_groups": 35,
       "changed_rows": 1501
     },
     "anchored": {
@@ -417,9 +417,9 @@
       "predicted_groups": 22,
       "true_groups": 22,
       "GA": 1.0,
-      "PA": 0.8488,
-      "PA_event": 0.5454545454545454,
-      "PA_message": 0.9900777688388308
+      "PA": 0.85,
+      "PA_event": 0.5909090909090909,
+      "PA_message": 0.9916867792973988
     },
     "structured": {
       "exact_rows": 10000,
@@ -430,9 +430,9 @@
       "predicted_groups": 22,
       "true_groups": 22,
       "GA": 1.0,
-      "PA": 0.9953,
-      "PA_event": 0.7272727272727273,
-      "PA_message": 0.9962456422633413
+      "PA": 0.9965,
+      "PA_event": 0.7727272727272727,
+      "PA_message": 0.9978546527219093
     },
     "simple_drain": {
       "exact_rows": 1681,
