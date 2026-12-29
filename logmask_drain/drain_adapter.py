@@ -7,7 +7,7 @@ from dataclasses import dataclass, field, replace
 from importlib import metadata
 from typing import Any
 
-from .extraction import refine
+from .extraction import CALL_START, SIZE_UNIT, refine
 from .template_id import format_template_id, hash_template_id, normalize_template, template_hash
 
 
@@ -73,6 +73,10 @@ class SimpleDrain:
                 merged.append("<*>")
         return merged
 
+    @staticmethod
+    def _bucket_key(tokens: list[str], partition: tuple) -> tuple:
+        return len(tokens), partition
+
     def _best_cluster(self, tokens: list[str], candidates: list[_Cluster]) -> _Cluster | None:
         best: _Cluster | None = None
         best_score = -1.0
@@ -97,7 +101,7 @@ class SimpleDrain:
         line_to_cluster: list[_Cluster] = []
         for line_index, line in enumerate(lines):
             tokens = tokenize_whitespace_v1(line)
-            key = (len(tokens), partitions[line_index] if partitions is not None else ())
+            key = self._bucket_key(tokens, partitions[line_index] if partitions is not None else ())
             candidates = self._buckets.setdefault(key, [])
             cluster = self._best_cluster(tokens, candidates)
             if cluster is None:
@@ -132,11 +136,63 @@ _CODE = re.compile(r"[A-Z]{3,}[0-9]*")
 _CAMEL = re.compile(r"[a-zA-Z]+[a-z][A-Z][a-zA-Z]*")
 
 
+_ACTION = re.compile(r"[a-z]{2,}(?:ed|ing)", re.IGNORECASE)
+_TRANSITION = re.compile(r"transition(?:ed|ing|s)?", re.IGNORECASE)
+
+
+def _roles(tokens: list[str]) -> tuple:
+    """Keep modes and argument types distinct even after a prior wildcard merge."""
+    roles = []
+    for i, token in enumerate(tokens):
+        if (token == "as" and i and i + 2 < len(tokens)
+                and _ACTION.fullmatch(tokens[i - 1])
+                and tokens[i - 1].lower() not in {"logged", "authenticated", "identified", "running"}
+                and tokens[i + 2] in {"in", "on", "for", "to"}):
+            # "encoded as text in ..." and "encoded as records in ...".
+            mode = tokens[i + 1]
+            if mode.isalpha():
+                roles.append((i + 1, mode))
+        elif (token == "from" and i and i + 3 < len(tokens) and tokens[i + 2] == "to"
+              and _TRANSITION.fullmatch(tokens[i - 1])):
+            # Preserve both states, including underscore-delimited error codes.
+            # The transitions mask replaces them before this step if requested.
+            roles.append((i, tokens[i + 1], tokens[i + 3]))
+        elif "(" in token and (arg := CALL_START.fullmatch(token)):
+            # A named role and a numeric worker ID occupy different slots.
+            roles.append((i, arg[1], arg[2].isdecimal()))
+    return tuple(roles)
+
+
+def _different_roles(template: list[str], tokens: list[str], pos: int, left: str, right: str) -> bool:
+    """Recognize contrasting actions in otherwise identical phrases."""
+    if left == right:
+        return False
+    prev = tokens[pos - 1].lower() if template[pos - 1] == tokens[pos - 1] else ""
+    following = ""
+    if pos + 1 < len(tokens) and template[pos + 1] == tokens[pos + 1]:
+        following = tokens[pos + 1].lower()
+
+    # Names can vary even if both happen to look like verbs.
+    if prev.rstrip(":") in {"user", "username", "account", "host", "node", "by", "for", "from"}:
+        return False
+    if _ACTION.fullmatch(left) and _ACTION.fullmatch(right):
+        return True
+    if prev == "to" and following in {"a", "an", "the"}:
+        return True
+    # Subjects of state transitions, e.g. "worker changed from ... to ...".
+    return bool(_ACTION.fullmatch(following) and pos + 2 < len(tokens)
+                and template[pos + 2] == tokens[pos + 2] and tokens[pos + 2] in {"from", "to"})
+
+
 class AnchoredDrain(SimpleDrain):
     """Require positive literal evidence, even after a cluster generalizes."""
 
     engine = "anchored"
-    engine_version = "2"
+    engine_version = "3"
+
+    @staticmethod
+    def _bucket_key(tokens: list[str], partition: tuple) -> tuple:
+        return len(tokens), partition, _roles(tokens)
 
     def __init__(self, *, similarity_threshold: float = 0.4):
         if not 0 < similarity_threshold <= 1:
@@ -157,6 +213,10 @@ class AnchoredDrain(SimpleDrain):
                 matches += left != "<*>"
                 previous_word_changed = False
                 continue
+            # Binary units such as KiB and MiB look like camelCase codes.
+            if SIZE_UNIT.fullmatch(left) and SIZE_UNIT.fullmatch(right):
+                previous_word_changed = False
+                continue
             # A single name can vary. Keep conflicting message heads, uppercase
             # actions and consecutive words apart. Do not interpret IDs as words.
             labels = left.endswith(":") and right.endswith(":")
@@ -170,6 +230,8 @@ class AnchoredDrain(SimpleDrain):
             if left.isalpha() and right.isalpha():
                 if labels or pos == 0 or previous_word_changed:
                     return 0.0
+                if _different_roles(template_tokens, tokens, pos, left, right):
+                    return 0.0
                 previous_word_changed = True
             else:
                 previous_word_changed = False
@@ -180,7 +242,7 @@ class StructuredDrain(AnchoredDrain):
     """Batch-only refinement. Cluster first, then recover variable boundaries."""
 
     engine = "structured"
-    engine_version = "1"
+    engine_version = "2"
 
     def parse_all(
         self, lines: list[str], *, template_id_mode: str = "sequential",

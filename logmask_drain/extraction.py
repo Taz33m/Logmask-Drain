@@ -7,6 +7,8 @@ from collections import Counter, defaultdict
 from .template_id import normalize_template
 
 WILD = "<*>"
+CALL_START = re.compile(r"([A-Z][a-zA-Z0-9_]*\()([a-zA-Z]+|\d+),")
+_OBJECT = re.compile(r"((?:[a-zA-Z_]\w*\.)*[A-Z]\w*\{)[^{}]+\}")
 _KEY = re.compile(r"([A-Za-z_][A-Za-z0-9_.-]*=)")
 _FIELD_LIST = re.compile(r"(?:[A-Za-z_][A-Za-z0-9_.-]*=[^,]*,)+[A-Za-z_][A-Za-z0-9_.-]*=[^,]*")
 _TRAILING = """)]}>.,;:"'"""
@@ -15,13 +17,17 @@ _PAIR = re.compile(r"[^()\s]+\([^()]*\)[.,;]?")
 _VERSION = re.compile(r'[A-Z]+/\d+(?:\.\d+)+(["\']?)')
 _ENDPOINT = re.compile(r"(?:[\w-]+(?:\.[\w-]+)+|<VAR:IP>):\d+")
 _COLON_VALUE = re.compile(r"([a-zA-Z_][a-zA-Z0-9_]*:)-?\d+(?:\.\d+)?([,;>]?)")
-_QUANTITY = re.compile(r"\([+-]?\d+(?:\.\d+)?")
-_UNIT = re.compile(r"[KMGTPE]?i?[bB]\)")
+_QUANTITY = re.compile(r"(\(?)[+-]?\d+(?:\.\d+)?")
+SIZE_UNIT = re.compile(r"(?:[kKMGTPE]i?)?[bB]([),.;:]*)")
 _NUMBER = re.compile(r"-?\d+([,;:)]+)?")
 
 
 def _shape(value: str) -> str:
     """Only emit recognized field names and delimiters, never a shared value prefix."""
+    if arg := CALL_START.fullmatch(value):
+        return arg[1] + WILD + ","
+    if obj := _OBJECT.fullmatch(value):
+        return obj[1] + WILD + "}"
     if _FIELD_LIST.fullmatch(value):
         return ",".join(field.partition("=")[0] + "=" + WILD for field in value.split(","))
     colon = _COLON_VALUE.fullmatch(value)
@@ -51,6 +57,8 @@ def _column(original: str, values: set[str], in_record: bool) -> str:
     if original == WILD:
         shapes = {_shape(v) for v in values}
         return next(iter(shapes)) if len(shapes) == 1 else WILD
+    if (arg := CALL_START.fullmatch(original)) and arg[2].isdecimal():
+        return arg[1] + WILD + ","
     if original == "<VAR:PATH>/":
         return WILD
     if _ENDPOINT.fullmatch(original):
@@ -64,6 +72,29 @@ def _column(original: str, values: set[str], in_record: bool) -> str:
     if number and (number[1] or len(original) >= 4):
         return WILD + (number[1] or "")
     return original
+
+
+def _measurement(numbers: set[str], units: set[str], annotation: bool) -> str | None:
+    """Fold a scaled quantity into one slot, retaining shared outer delimiters."""
+    prefixes = set()
+    for value in numbers:
+        match = _QUANTITY.fullmatch(value)
+        if not match:
+            return None
+        prefixes.add(match[1])
+    suffixes = set()
+    for unit in units:
+        match = SIZE_UNIT.fullmatch(unit)
+        if not match:
+            return None
+        suffixes.add(match[1])
+    if len(prefixes) != 1 or len(suffixes) != 1:
+        return None
+    prefix, suffix = prefixes.pop(), suffixes.pop()
+    # Outside a size annotation, a stable unit can be a field label.
+    if not (prefix or annotation or len(units) > 1):
+        return None
+    return prefix + WILD + suffix
 
 
 def _render(template: str, members: list[str], protected: set[int]) -> str:
@@ -83,18 +114,23 @@ def _render(template: str, members: list[str], protected: set[int]) -> str:
             record.update(range(start, i))
         start = i + 1
     result = []
+    depth = 0
     i = 0
     while i < len(columns):
-        if i in protected:
-            result.append(original[i])
-        elif (i + 1 < len(columns) and i + 1 not in protected
-              and all(_QUANTITY.fullmatch(v) for v in columns[i])
-              and all(_UNIT.fullmatch(v) for v in columns[i+1])):
-            result.append("(" + WILD + ")")
-            i += 1
+        measurement = None
+        if i + 1 < len(columns) and i not in protected and i + 1 not in protected:
+            # A size in a parenthesis or prose ("with 1 GB") is a single
+            # measurement. Keep stable field units such as "disk: 10 GB".
+            annotation = depth > 0 or (i > 0 and original[i - 1] in {"with", "capacity", "size"})
+            measurement = _measurement(columns[i], columns[i + 1], annotation)
+        if measurement:
+            token = measurement
+            i += 2
         else:
-            result.append(_column(original[i], columns[i], i in record))
-        i += 1
+            token = original[i] if i in protected else _column(original[i], columns[i], i in record)
+            i += 1
+        result.append(token)
+        depth = max(0, depth + token.count("(") - token.count(")"))
     return normalize_template(" ".join(result))
 
 

@@ -181,6 +181,24 @@ def conservative_masks() -> list[MaskSpec]:
     ]
 
 
+def transition_masks() -> list[MaskSpec]:
+    """Group explicit state transitions while retaining the state values as spans."""
+    pattern = (r"\b(?:transition(?:ed|ing|s)?)\s+from\s+([A-Z][A-Z0-9_]*)"
+               r"\s+to\s+([A-Z][A-Z0-9_]*)(?=$|[\s,;)]|\.(?:\s|$))")
+    return conservative_masks() + [
+        MaskSpec(
+            name=f"transition_{direction}",
+            type="STATE",
+            pattern=pattern,
+            value_group=group,
+            replacement="<VAR:STATE>",
+            priority=97,
+            flags=["IGNORECASE"],
+        )
+        for group, direction in [(1, "from"), (2, "to")]
+    ]
+
+
 def series_masks() -> list[MaskSpec]:
     """Normalize numeric series without removing optional byte annotations."""
     return conservative_masks() + [
@@ -270,10 +288,12 @@ def aggressive_masks() -> list[MaskSpec]:
 def get_rule_masks(rule_mode: str = "conservative") -> list[MaskSpec]:
     if rule_mode == "conservative":
         return conservative_masks()
+    if rule_mode == "transitions":
+        return transition_masks()
     if rule_mode == "series":
         return series_masks()
     if rule_mode == "telemetry":
         return telemetry_masks()
     if rule_mode == "aggressive":
         return aggressive_masks()
-    raise ValueError("rule_mode must be 'conservative', 'series', 'telemetry' or 'aggressive'")
+    raise ValueError("rule_mode must be 'conservative', 'transitions', 'series', 'telemetry' or 'aggressive'")
