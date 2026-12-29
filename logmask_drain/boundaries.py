@@ -12,6 +12,8 @@ _LOCATION = re.compile(
     r"((?:\[[\w.-]+\])*\[)(?:/[^\[\]]*/)?[\w.-]+\.[a-zA-Z]{1,8}:[0-9]+"
     r"(\][A-Za-z_]*[:,;]?)"
 )
+_TAGGED = re.compile(r"([a-zA-Z_][a-zA-Z_0-9|]*)\[[^\[\]]+\]([.,:;]?)")
+_DATED_FILE = re.compile(r"\[\d{4}-\d\d-\d\d[0-9T_:.,+-]*\]-[^/\[\],;]+([,;]?)")
 _HOST_PORT = re.compile(r"([\w-]+(?:\.[\w-]+)+):([0-9]{1,5})")
 # SocketAddress text can have an optional host name before the slash.
 _SOCKET = re.compile(
@@ -25,6 +27,11 @@ _SOCKET = re.compile(
 
 def boundary(value: str, *, varying: bool) -> str | None:
     """Return one proposed shape. Varying columns still need unanimous agreement."""
+    if varying and "[" in value:
+        if tag := _TAGGED.fullmatch(value):
+            return tag[1] + "[<*>]" + tag[2]
+        if filename := _DATED_FILE.fullmatch(value):
+            return "[<*>]-<*>" + filename[1]
     if "." in value:
         serial = _SERIAL.fullmatch(value)
         # A fixed file name such as app.1 may matter. A run of leader dots

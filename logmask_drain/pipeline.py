@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from .drain_adapter import get_parser
+from .drain_adapter import get_parser, parse_masked
 from .masking import Masker
 from .models import MaskBundle, ParsedLine, ParserMetadata
 
@@ -70,7 +70,6 @@ def parse_lines_with_diagnostics(
     if any(not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_.-]*", f) for f in fields):
         raise ValueError("Invalid field name")
     parser = get_parser(engine, similarity_threshold=similarity_threshold)
-    texts = [line.masked for line in masked_lines]
     if fields:
         partitions = []
         for number, row in enumerate(masked_lines, 1):
@@ -80,9 +79,9 @@ def parse_lines_with_diagnostics(
             if any(a[1:] != b[1:] for a, b in zip(raw, masked)):
                 raise ValueError(f"Line {number}: a mask changed a preserved field")
             partitions.append(masked)
-        assignments = parser.parse_all(texts, template_id_mode=template_id_mode, partitions=partitions)
+        assignments = parse_masked(parser, masked_lines, template_id_mode=template_id_mode, partitions=partitions)
     else:
-        assignments = parser.parse_all(texts, template_id_mode=template_id_mode)
+        assignments = parse_masked(parser, masked_lines, template_id_mode=template_id_mode)
     metadata = ParserMetadata(
         engine=parser.engine,
         assignment_policy="batch_final" if engine == "drain3" else None,

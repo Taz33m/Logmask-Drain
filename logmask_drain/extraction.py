@@ -9,6 +9,7 @@ from .template_id import normalize_template
 
 WILD = "<*>"
 CALL_START = re.compile(r"([A-Z][a-zA-Z0-9_]*\()([a-zA-Z]+|\d+),")
+_INSTANCE = re.compile(r"\[([a-zA-Z][a-zA-Z0-9]*)_[a-zA-Z]*[0-9]+\]")
 _OBJECT = re.compile(r"((?:[a-zA-Z_]\w*\.)*[A-Z]\w*\{)[^{}]+\}")
 _KEY = re.compile(r"([A-Za-z_][A-Za-z0-9_.-]*=)")
 _FIELD_LIST = re.compile(r"(?:[A-Za-z_][A-Za-z0-9_.-]*=[^,]*,)+[A-Za-z_][A-Za-z0-9_.-]*=[^,]*")
@@ -50,13 +51,19 @@ def _shape(value: str) -> str:
             value = value[len(opening[0]):]
     # A typed placeholder's closing angle bracket is not a delimiter.
     tail = value[len(value.rstrip(_TRAILING)):]
-    if "<VAR:" in value or WILD in value:
+    if value.startswith("<") or "<VAR:" in value or WILD in value:
         tail = tail.lstrip(">")
     return prefix + WILD + tail
 
 
 def _column(original: str, values: set[str], in_record: bool) -> str:
     if original == WILD:
+        # Require a numbered instance in every row, otherwise let _shape
+        # keep just the enclosing brackets for a changing label.
+        if len(values) > 1 and all(v.startswith("[") for v in values):
+            labels = {m[1] if (m := _INSTANCE.fullmatch(v)) else None for v in values}
+            if len(labels) == 1 and None not in labels:
+                return f"[{labels.pop()}_<*>]"
         shapes = {_shape(v) for v in values}
         return next(iter(shapes)) if len(shapes) == 1 else WILD
     if shape := boundary(original, varying=False):
@@ -99,7 +106,7 @@ def _measurement(numbers: set[str], units: set[str], annotation: bool) -> str | 
     return prefix + WILD + suffix
 
 
-def _render(template: str, members: list[str], protected: set[int]) -> str:
+def _render(template: str, members: list[str], protected: set[int], hints: dict[int, str]) -> str:
     original = template.split()
     columns = [set() for _ in original]
     for member in members:
@@ -129,25 +136,37 @@ def _render(template: str, members: list[str], protected: set[int]) -> str:
             token = measurement
             i += 2
         else:
-            token = original[i] if i in protected else _column(original[i], columns[i], i in record)
+            if i in protected:
+                token = original[i]
+            elif i in hints and original[i] != WILD:
+                token = hints[i]
+            else:
+                token = _column(original[i], columns[i], i in record)
             i += 1
         result.append(token)
         depth = max(0, depth + token.count("(") - token.count(")"))
     return normalize_template(" ".join(result))
 
 
-def refine(lines: list[str], templates: list[str], partitions: list[tuple] | None = None) -> dict[str, str]:
+def refine(lines: list[str], templates: list[str], partitions: list[tuple] | None = None,
+           hints: list[dict[int, str]] | None = None) -> dict[str, str]:
     """One output per original group. Reserve prior names so fallback is always safe."""
+    shared = {}
     members = defaultdict(list)
     protected = defaultdict(set)
     for i, (line, template) in enumerate(zip(lines, templates, strict=True)):
+        current = hints[i] if hints is not None else {}
+        if template not in shared:
+            shared[template] = current.copy()
+        elif shared[template] != current:
+            shared[template] = {k: v for k, v in shared[template].items() if current.get(k) == v}
         members[template].append(line)
         if partitions is not None:
             for pos, token, _ in partitions[i]:
                 protected[template].add(pos)
                 if token.endswith(("=", ":")):
                     protected[template].add(pos + 1)
-    proposed = {key: _render(key, rows, protected[key]) for key, rows in members.items()}
+    proposed = {key: _render(key, rows, protected[key], shared[key]) for key, rows in members.items()}
     counts = Counter(proposed.values())
     return {old: new if new not in members and counts[new] == 1 else old
             for old, new in proposed.items()}

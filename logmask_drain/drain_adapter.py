@@ -8,6 +8,8 @@ from importlib import metadata
 from typing import Any
 
 from .extraction import CALL_START, SIZE_UNIT, refine
+from .models import MaskedLine
+from .syntax import syntax_hints
 from .template_id import format_template_id, hash_template_id, normalize_template, template_hash
 
 
@@ -140,11 +142,22 @@ _ACTION = re.compile(r"[a-z]{2,}(?:ed|ing)", re.IGNORECASE)
 _TRANSITION = re.compile(r"transition(?:ed|ing|s)?", re.IGNORECASE)
 
 
+_SERVICE = re.compile(r"[A-Za-z][A-Za-z0-9_.@-]{0,79}")
+_PROCESS_ID = re.compile(r"pid[=:](?:[0-9]+|<VAR:PID>)[,;]?", re.I)
+_LIFECYCLE = {"start", "stop", "restart", "launch", "exit", "reload", "spawn", "kill"}
+
+
 def _roles(tokens: list[str]) -> tuple:
     """Keep modes and argument types distinct even after a prior wildcard merge."""
     roles = []
     for i, token in enumerate(tokens):
-        if (token == "as" and i and i + 2 < len(tokens)
+        # Keep the program name before a process ID. An arbitrary label
+        # followed by a name (e.g. "USER: alice") is not an event identity.
+        if (i == 1 and len(tokens) > 2 and tokens[0].rstrip(":").lower() in _LIFECYCLE
+                and _PROCESS_ID.fullmatch(tokens[2]) and _SERVICE.fullmatch(token)
+                and not re.search(r"[_.@-][0-9]+$", token)):
+            roles.append((i, token))
+        elif (token == "as" and i and i + 2 < len(tokens)
                 and _ACTION.fullmatch(tokens[i - 1])
                 and tokens[i - 1].lower() not in {"logged", "authenticated", "identified", "running"}
                 and tokens[i + 2] in {"in", "on", "for", "to"}):
@@ -188,7 +201,7 @@ class AnchoredDrain(SimpleDrain):
     """Require positive literal evidence, even after a cluster generalizes."""
 
     engine = "anchored"
-    engine_version = "3"
+    engine_version = "4"
 
     @staticmethod
     def _bucket_key(tokens: list[str], partition: tuple) -> tuple:
@@ -242,14 +255,15 @@ class StructuredDrain(AnchoredDrain):
     """Batch-only refinement. Cluster first, then recover variable boundaries."""
 
     engine = "structured"
-    engine_version = "3"
+    engine_version = "4"
 
     def parse_all(
         self, lines: list[str], *, template_id_mode: str = "sequential",
         partitions: list[tuple] | None = None,
+        hints: list[dict[int, str]] | None = None,
     ) -> list[TemplateAssignment]:
         assignments = super().parse_all(lines, template_id_mode=template_id_mode, partitions=partitions)
-        rendered = refine(lines, [item.template for item in assignments], partitions)
+        rendered = refine(lines, [item.template for item in assignments], partitions, hints)
         for item in assignments:
             template = rendered[item.template]
             if template != item.template:
@@ -258,6 +272,13 @@ class StructuredDrain(AnchoredDrain):
                 if template_id_mode == "hash":
                     item.template_id = hash_template_id(item.template_hash)
         return assignments
+
+
+def parse_masked(parser, rows: list[MaskedLine], **options) -> list[TemplateAssignment]:
+    """All engines cluster the same masked strings. Only rendering uses hints."""
+    if isinstance(parser, StructuredDrain):
+        options["hints"] = [syntax_hints(row) for row in rows]
+    return parser.parse_all([row.masked for row in rows], **options)
 
 
 @dataclass(frozen=True)
