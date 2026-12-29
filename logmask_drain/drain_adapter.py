@@ -242,7 +242,7 @@ class StructuredDrain(AnchoredDrain):
     """Batch-only refinement. Cluster first, then recover variable boundaries."""
 
     engine = "structured"
-    engine_version = "2"
+    engine_version = "3"
 
     def parse_all(
         self, lines: list[str], *, template_id_mode: str = "sequential",

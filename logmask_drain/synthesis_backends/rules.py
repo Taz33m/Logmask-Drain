@@ -181,6 +181,66 @@ def conservative_masks() -> list[MaskSpec]:
     ]
 
 
+def component_masks() -> list[MaskSpec]:
+    """Expose parts of numbered names and addresses as individual source spans."""
+    masks = conservative_masks()
+    by_name = {mask.name: mask for mask in masks}
+    # Select only the signed number. It must outrank the general hex rule,
+    # which otherwise claims the digits of long negative IDs.
+    block = by_name["block_id"]
+    block.pattern = r"\bblk_?(-?\d+)\b"
+    block.value_group = 1
+    block.priority = 91
+    # Split a numbered basename only when both its directory and its serial
+    # are recognizable. Other paths still use the normal whole-path masks.
+    numbered_path = (r"(?<!\S)/([^\s]+)/[A-Za-z][a-zA-Z0-9]*[_.-](-?[0-9]+)"
+                     r"(?:\.[A-Za-z]+)?(?=[.,;:]?(?:\s|$))")
+    host = by_name["ipv4"].pattern
+    port = r"(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[0-5]?[0-9]{1,4})"
+    return masks + [
+        MaskSpec(
+            name="numbered_directory",
+            type="PATH",
+            pattern=numbered_path,
+            value_group=1,
+            replacement="<VAR:PATH>",
+            priority=97,
+        ),
+        MaskSpec(
+            name="file_serial",
+            type="NUMBER",
+            pattern=numbered_path,
+            value_group=2,
+            replacement="<VAR:NUMBER>",
+            priority=90,
+        ),
+        MaskSpec(
+            name="socket_port",
+            type="PORT",
+            pattern=rf"{host}:{port}(?=$|[\s,;:.)])",
+            value_group=1,
+            replacement="<VAR:PORT>",
+            priority=103,
+        ),
+        MaskSpec(
+            name="numbered_name",
+            type="NUMBER",
+            pattern=r"(?<!\S)[A-Za-z][A-Za-z_-]*\.+([0-9]+)(?=$|[\s,;:)])",
+            value_group=1,
+            replacement="<VAR:NUMBER>",
+            priority=91,
+        ),
+        MaskSpec(
+            name="source_location",
+            type="LOCATION",
+            pattern=r"\[((?:/[^\s\[\]]*/)?[\w.-]+\.[a-zA-Z]{1,8}:[0-9]+)\]",
+            value_group=1,
+            replacement="<VAR:LOCATION>",
+            priority=98,
+        ),
+    ]
+
+
 def transition_masks() -> list[MaskSpec]:
     """Group explicit state transitions while retaining the state values as spans."""
     pattern = (r"\b(?:transition(?:ed|ing|s)?)\s+from\s+([A-Z][A-Z0-9_]*)"
@@ -288,6 +348,8 @@ def aggressive_masks() -> list[MaskSpec]:
 def get_rule_masks(rule_mode: str = "conservative") -> list[MaskSpec]:
     if rule_mode == "conservative":
         return conservative_masks()
+    if rule_mode == "components":
+        return component_masks()
     if rule_mode == "transitions":
         return transition_masks()
     if rule_mode == "series":
@@ -296,4 +358,4 @@ def get_rule_masks(rule_mode: str = "conservative") -> list[MaskSpec]:
         return telemetry_masks()
     if rule_mode == "aggressive":
         return aggressive_masks()
-    raise ValueError("rule_mode must be 'conservative', 'transitions', 'series', 'telemetry' or 'aggressive'")
+    raise ValueError("rule_mode must be 'conservative', 'components', 'transitions', 'series', 'telemetry' or 'aggressive'")

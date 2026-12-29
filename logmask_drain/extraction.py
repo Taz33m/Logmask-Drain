@@ -4,6 +4,7 @@ from __future__ import annotations
 import re
 from collections import Counter, defaultdict
 
+from .boundaries import boundary
 from .template_id import normalize_template
 
 WILD = "<*>"
@@ -15,7 +16,6 @@ _TRAILING = """)]}>.,;:"'"""
 _PREFIX = re.compile(r"""^[('"\[{]+""")
 _PAIR = re.compile(r"[^()\s]+\([^()]*\)[.,;]?")
 _VERSION = re.compile(r'[A-Z]+/\d+(?:\.\d+)+(["\']?)')
-_ENDPOINT = re.compile(r"(?:[\w-]+(?:\.[\w-]+)+|<VAR:IP>):\d+")
 _COLON_VALUE = re.compile(r"([a-zA-Z_][a-zA-Z0-9_]*:)-?\d+(?:\.\d+)?([,;>]?)")
 _QUANTITY = re.compile(r"(\(?)[+-]?\d+(?:\.\d+)?")
 SIZE_UNIT = re.compile(r"(?:[kKMGTPE]i?)?[bB]([),.;:]*)")
@@ -24,6 +24,8 @@ _NUMBER = re.compile(r"-?\d+([,;:)]+)?")
 
 def _shape(value: str) -> str:
     """Only emit recognized field names and delimiters, never a shared value prefix."""
+    if shape := boundary(value, varying=True):
+        return shape
     if arg := CALL_START.fullmatch(value):
         return arg[1] + WILD + ","
     if obj := _OBJECT.fullmatch(value):
@@ -57,11 +59,11 @@ def _column(original: str, values: set[str], in_record: bool) -> str:
     if original == WILD:
         shapes = {_shape(v) for v in values}
         return next(iter(shapes)) if len(shapes) == 1 else WILD
+    if shape := boundary(original, varying=False):
+        return shape
     if (arg := CALL_START.fullmatch(original)) and arg[2].isdecimal():
         return arg[1] + WILD + ","
     if original == "<VAR:PATH>/":
-        return WILD
-    if _ENDPOINT.fullmatch(original):
         return WILD
     version = _VERSION.fullmatch(original)
     if version:
