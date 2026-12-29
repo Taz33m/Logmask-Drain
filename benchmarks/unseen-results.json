@@ -1,0 +1,475 @@
+{
+  "Apache": {
+    "cohort": "later",
+    "excluded_before_cutoff": 18664,
+    "rows": 10000,
+    "unique_messages": 5562,
+    "extraction": {
+      "gained": 597,
+      "lost": 0,
+      "both_correct": 9375,
+      "both_wrong": 28,
+      "wrong_in_exact_groups": 28,
+      "changed_rows": 624
+    },
+    "anchored": {
+      "exact_rows": 10000,
+      "merged_rows": 0,
+      "split_rows": 0,
+      "both_rows": 0,
+      "exact_groups": 9,
+      "predicted_groups": 9,
+      "true_groups": 9,
+      "GA": 1.0,
+      "PA": 0.9375
+    },
+    "structured": {
+      "exact_rows": 10000,
+      "merged_rows": 0,
+      "split_rows": 0,
+      "both_rows": 0,
+      "exact_groups": 9,
+      "predicted_groups": 9,
+      "true_groups": 9,
+      "GA": 1.0,
+      "PA": 0.9972
+    }
+  },
+  "HPC": {
+    "cohort": "later",
+    "excluded_before_cutoff": 10010,
+    "rows": 10000,
+    "unique_messages": 1240,
+    "extraction": {
+      "gained": 10000,
+      "lost": 0,
+      "both_correct": 0,
+      "both_wrong": 0,
+      "wrong_in_exact_groups": 0,
+      "changed_rows": 10000
+    },
+    "anchored": {
+      "exact_rows": 10000,
+      "merged_rows": 0,
+      "split_rows": 0,
+      "both_rows": 0,
+      "exact_groups": 8,
+      "predicted_groups": 8,
+      "true_groups": 8,
+      "GA": 1.0,
+      "PA": 0.0
+    },
+    "structured": {
+      "exact_rows": 10000,
+      "merged_rows": 0,
+      "split_rows": 0,
+      "both_rows": 0,
+      "exact_groups": 8,
+      "predicted_groups": 8,
+      "true_groups": 8,
+      "GA": 1.0,
+      "PA": 1.0
+    }
+  },
+  "Hadoop": {
+    "cohort": "later",
+    "excluded_before_cutoff": 19675,
+    "rows": 10000,
+    "unique_messages": 6666,
+    "extraction": {
+      "gained": 1888,
+      "lost": 5,
+      "both_correct": 5222,
+      "both_wrong": 2885,
+      "wrong_in_exact_groups": 2061,
+      "changed_rows": 2264
+    },
+    "anchored": {
+      "exact_rows": 8947,
+      "merged_rows": 285,
+      "split_rows": 1043,
+      "both_rows": 275,
+      "exact_groups": 104,
+      "predicted_groups": 135,
+      "true_groups": 116,
+      "GA": 0.8947,
+      "PA": 0.5227
+    },
+    "structured": {
+      "exact_rows": 8947,
+      "merged_rows": 285,
+      "split_rows": 1043,
+      "both_rows": 275,
+      "exact_groups": 104,
+      "predicted_groups": 135,
+      "true_groups": 116,
+      "GA": 0.8947,
+      "PA": 0.711
+    }
+  },
+  "HealthApp": {
+    "cohort": "later",
+    "excluded_before_cutoff": 17057,
+    "rows": 10000,
+    "unique_messages": 7965,
+    "extraction": {
+      "gained": 3217,
+      "lost": 0,
+      "both_correct": 3209,
+      "both_wrong": 3574,
+      "wrong_in_exact_groups": 458,
+      "changed_rows": 3610
+    },
+    "anchored": {
+      "exact_rows": 6884,
+      "merged_rows": 0,
+      "split_rows": 3116,
+      "both_rows": 0,
+      "exact_groups": 14,
+      "predicted_groups": 1625,
+      "true_groups": 17,
+      "GA": 0.6884,
+      "PA": 0.3209
+    },
+    "structured": {
+      "exact_rows": 6884,
+      "merged_rows": 0,
+      "split_rows": 3116,
+      "both_rows": 0,
+      "exact_groups": 14,
+      "predicted_groups": 1625,
+      "true_groups": 17,
+      "GA": 0.6884,
+      "PA": 0.6426
+    }
+  },
+  "Linux": {
+    "cohort": "later",
+    "excluded_before_cutoff": 15767,
+    "rows": 8154,
+    "unique_messages": 5851,
+    "extraction": {
+      "gained": 6882,
+      "lost": 0,
+      "both_correct": 70,
+      "both_wrong": 1202,
+      "wrong_in_exact_groups": 71,
+      "changed_rows": 6987
+    },
+    "anchored": {
+      "exact_rows": 7020,
+      "merged_rows": 0,
+      "split_rows": 1134,
+      "both_rows": 0,
+      "exact_groups": 38,
+      "predicted_groups": 64,
+      "true_groups": 45,
+      "GA": 0.8609271523178808,
+      "PA": 0.008584743684081433
+    },
+    "structured": {
+      "exact_rows": 7020,
+      "merged_rows": 0,
+      "split_rows": 1134,
+      "both_rows": 0,
+      "exact_groups": 38,
+      "predicted_groups": 64,
+      "true_groups": 45,
+      "GA": 0.8609271523178808,
+      "PA": 0.8525876870247732
+    }
+  },
+  "Mac": {
+    "cohort": "later",
+    "excluded_before_cutoff": 32919,
+    "rows": 10000,
+    "unique_messages": 8322,
+    "extraction": {
+      "gained": 1562,
+      "lost": 15,
+      "both_correct": 270,
+      "both_wrong": 8153,
+      "wrong_in_exact_groups": 6862,
+      "changed_rows": 8365
+    },
+    "anchored": {
+      "exact_rows": 8694,
+      "merged_rows": 702,
+      "split_rows": 671,
+      "both_rows": 67,
+      "exact_groups": 181,
+      "predicted_groups": 211,
+      "true_groups": 211,
+      "GA": 0.8694,
+      "PA": 0.0285
+    },
+    "structured": {
+      "exact_rows": 8694,
+      "merged_rows": 702,
+      "split_rows": 671,
+      "both_rows": 67,
+      "exact_groups": 181,
+      "predicted_groups": 211,
+      "true_groups": 211,
+      "GA": 0.8694,
+      "PA": 0.1832
+    }
+  },
+  "OpenSSH": {
+    "cohort": "later",
+    "excluded_before_cutoff": 33132,
+    "rows": 10000,
+    "unique_messages": 7458,
+    "extraction": {
+      "gained": 1475,
+      "lost": 10,
+      "both_correct": 8478,
+      "both_wrong": 37,
+      "wrong_in_exact_groups": 47,
+      "changed_rows": 1501
+    },
+    "anchored": {
+      "exact_rows": 10000,
+      "merged_rows": 0,
+      "split_rows": 0,
+      "both_rows": 0,
+      "exact_groups": 22,
+      "predicted_groups": 22,
+      "true_groups": 22,
+      "GA": 1.0,
+      "PA": 0.8488
+    },
+    "structured": {
+      "exact_rows": 10000,
+      "merged_rows": 0,
+      "split_rows": 0,
+      "both_rows": 0,
+      "exact_groups": 22,
+      "predicted_groups": 22,
+      "true_groups": 22,
+      "GA": 1.0,
+      "PA": 0.9953
+    }
+  },
+  "OpenStack": {
+    "cohort": "later",
+    "excluded_before_cutoff": 17547,
+    "rows": 10000,
+    "unique_messages": 9659,
+    "extraction": {
+      "gained": 6312,
+      "lost": 0,
+      "both_correct": 951,
+      "both_wrong": 2737,
+      "wrong_in_exact_groups": 1232,
+      "changed_rows": 6722
+    },
+    "anchored": {
+      "exact_rows": 8495,
+      "merged_rows": 1505,
+      "split_rows": 0,
+      "both_rows": 0,
+      "exact_groups": 18,
+      "predicted_groups": 22,
+      "true_groups": 28,
+      "GA": 0.8495,
+      "PA": 0.0951
+    },
+    "structured": {
+      "exact_rows": 8495,
+      "merged_rows": 1505,
+      "split_rows": 0,
+      "both_rows": 0,
+      "exact_groups": 18,
+      "predicted_groups": 22,
+      "true_groups": 28,
+      "GA": 0.8495,
+      "PA": 0.7263
+    }
+  },
+  "Proxifier": {
+    "cohort": "later",
+    "excluded_before_cutoff": 21320,
+    "rows": 0
+  },
+  "Zookeeper": {
+    "cohort": "later",
+    "excluded_before_cutoff": 57159,
+    "rows": 10000,
+    "unique_messages": 9737,
+    "extraction": {
+      "gained": 629,
+      "lost": 1284,
+      "both_correct": 7931,
+      "both_wrong": 156,
+      "wrong_in_exact_groups": 1365,
+      "changed_rows": 1939
+    },
+    "anchored": {
+      "exact_rows": 9925,
+      "merged_rows": 0,
+      "split_rows": 75,
+      "both_rows": 0,
+      "exact_groups": 29,
+      "predicted_groups": 38,
+      "true_groups": 30,
+      "GA": 0.9925,
+      "PA": 0.9215
+    },
+    "structured": {
+      "exact_rows": 9925,
+      "merged_rows": 0,
+      "split_rows": 75,
+      "both_rows": 0,
+      "exact_groups": 29,
+      "predicted_groups": 38,
+      "true_groups": 30,
+      "GA": 0.9925,
+      "PA": 0.856
+    }
+  },
+  "BGL": {
+    "cohort": "additional",
+    "excluded_before_cutoff": 6344,
+    "rows": 10000,
+    "unique_messages": 3521,
+    "extraction": {
+      "gained": 1048,
+      "lost": 0,
+      "both_correct": 3850,
+      "both_wrong": 5102,
+      "wrong_in_exact_groups": 5102,
+      "changed_rows": 1197
+    },
+    "anchored": {
+      "exact_rows": 10000,
+      "merged_rows": 0,
+      "split_rows": 0,
+      "both_rows": 0,
+      "exact_groups": 13,
+      "predicted_groups": 13,
+      "true_groups": 13,
+      "GA": 1.0,
+      "PA": 0.385
+    },
+    "structured": {
+      "exact_rows": 10000,
+      "merged_rows": 0,
+      "split_rows": 0,
+      "both_rows": 0,
+      "exact_groups": 13,
+      "predicted_groups": 13,
+      "true_groups": 13,
+      "GA": 1.0,
+      "PA": 0.4898
+    }
+  },
+  "HDFS": {
+    "cohort": "additional",
+    "excluded_before_cutoff": 1,
+    "rows": 10000,
+    "unique_messages": 9389,
+    "extraction": {
+      "gained": 1830,
+      "lost": 0,
+      "both_correct": 2862,
+      "both_wrong": 5308,
+      "wrong_in_exact_groups": 5304,
+      "changed_rows": 2251
+    },
+    "anchored": {
+      "exact_rows": 9996,
+      "merged_rows": 0,
+      "split_rows": 4,
+      "both_rows": 0,
+      "exact_groups": 11,
+      "predicted_groups": 13,
+      "true_groups": 12,
+      "GA": 0.9996,
+      "PA": 0.2862
+    },
+    "structured": {
+      "exact_rows": 9996,
+      "merged_rows": 0,
+      "split_rows": 4,
+      "both_rows": 0,
+      "exact_groups": 11,
+      "predicted_groups": 13,
+      "true_groups": 12,
+      "GA": 0.9996,
+      "PA": 0.4692
+    }
+  },
+  "Spark": {
+    "cohort": "additional",
+    "excluded_before_cutoff": 404,
+    "rows": 10000,
+    "unique_messages": 8582,
+    "extraction": {
+      "gained": 113,
+      "lost": 0,
+      "both_correct": 449,
+      "both_wrong": 9438,
+      "wrong_in_exact_groups": 455,
+      "changed_rows": 9384
+    },
+    "anchored": {
+      "exact_rows": 1017,
+      "merged_rows": 8983,
+      "split_rows": 0,
+      "both_rows": 0,
+      "exact_groups": 90,
+      "predicted_groups": 92,
+      "true_groups": 94,
+      "GA": 0.1017,
+      "PA": 0.0449
+    },
+    "structured": {
+      "exact_rows": 1017,
+      "merged_rows": 8983,
+      "split_rows": 0,
+      "both_rows": 0,
+      "exact_groups": 90,
+      "predicted_groups": 92,
+      "true_groups": 94,
+      "GA": 0.1017,
+      "PA": 0.0562
+    }
+  },
+  "Thunderbird": {
+    "cohort": "additional",
+    "excluded_before_cutoff": 23083,
+    "rows": 10000,
+    "unique_messages": 1963,
+    "extraction": {
+      "gained": 1503,
+      "lost": 26,
+      "both_correct": 1813,
+      "both_wrong": 6658,
+      "wrong_in_exact_groups": 5208,
+      "changed_rows": 4472
+    },
+    "anchored": {
+      "exact_rows": 8183,
+      "merged_rows": 744,
+      "split_rows": 1140,
+      "both_rows": 67,
+      "exact_groups": 329,
+      "predicted_groups": 399,
+      "true_groups": 367,
+      "GA": 0.8183,
+      "PA": 0.1839
+    },
+    "structured": {
+      "exact_rows": 8183,
+      "merged_rows": 744,
+      "split_rows": 1140,
+      "both_rows": 67,
+      "exact_groups": 329,
+      "predicted_groups": 399,
+      "true_groups": 367,
+      "GA": 0.8183,
+      "PA": 0.3316
+    }
+  }
+}

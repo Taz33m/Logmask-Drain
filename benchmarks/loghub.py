@@ -8,6 +8,7 @@ from urllib.request import urlopen
 
 from logmask_drain.datasets import load_loghub_structured_csv
 from logmask_drain.drain_adapter import get_parser
+from benchmarks.extraction import compare
 from logmask_drain.mask_bundle import create_mask_bundle
 from logmask_drain.masking import Masker
 from logmask_drain.metrics import grouping_diagnostics, parsing_accuracy_generic
@@ -51,9 +52,10 @@ def evaluate(dataset):
     for order, indices in [("original", range(len(lines))), ("reverse", range(len(lines)-1, -1, -1)),
                            ("shuffle42", shuffled)]:
         scores = {}
+        baseline = {}
         labels = [dataset.clusters[i] for i in indices]
         truth = [dataset.templates[i] for i in indices]
-        for engine in ("simple_drain", "anchored", "drain3"):
+        for engine in ("simple_drain", "anchored", "structured", "drain3"):
             for mode, batch in (("raw", lines), ("masked", masked), ("telemetry", telemetry)):
                 parsed = get_parser(engine).parse_all([batch[i] for i in indices])
                 templates = [row.template for row in parsed]
@@ -64,6 +66,10 @@ def evaluate(dataset):
                     "FGA": 2 * counts["exact_groups"] / (counts["true_groups"] + counts["predicted_groups"]),
                     "PA": parsing_accuracy_generic(templates, truth),
                 }
+                if engine == "anchored":
+                    baseline[mode] = parsed
+                elif engine == "structured":
+                    scores[engine + "_" + mode]["extraction"] = compare(baseline[mode], parsed, truth, labels)
         result[order] = scores
     return result
 

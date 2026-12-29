@@ -9,6 +9,7 @@ from pathlib import Path
 
 from benchmarks.loghub import MANIFEST, source
 from logmask_drain.drain_adapter import get_parser
+from benchmarks.extraction import compare
 from logmask_drain.mask_bundle import create_mask_bundle
 from logmask_drain.masking import Masker
 from logmask_drain.metrics import grouping_diagnostics, parsing_accuracy_generic
@@ -50,7 +51,7 @@ def evaluate(path, seen):
         texts = [item.masked for item in masker.mask_lines(lines)]
         if masker.timeout_count:
             raise RuntimeError("Mask timeout")
-        for engine in ("simple_drain", "anchored", "drain3"):
+        for engine in ("simple_drain", "anchored", "structured", "drain3"):
             parsed = get_parser(engine).parse_all(texts)
             counts = grouping_diagnostics([row.template_hash for row in parsed], labels)
             result[engine + "_" + mode] = {
@@ -59,6 +60,10 @@ def evaluate(path, seen):
                 "FGA": 2 * counts["exact_groups"] / (counts["predicted_groups"] + counts["true_groups"]),
                 "PA": parsing_accuracy_generic([row.template for row in parsed], truth),
             }
+            if engine == "anchored":
+                baseline = parsed
+            elif engine == "structured":
+                result[engine + "_" + mode]["extraction"] = compare(baseline, parsed, truth, labels)
     return result
 
 
