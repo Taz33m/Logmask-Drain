@@ -40,6 +40,17 @@ On a fresh sample of 10,000 Spark messages, normalized template accuracy rose fr
 
 To try either engine, add `--engine structured` or `--engine anchored` to **both** parse commands below. Keep the status flag when response codes must stay distinct. Reparse both sides after switching engines or upgrading. Template hashes can change.
 
+### Where does a variable end?
+
+For a batch with changing file numbers and addresses, choose the boundaries that match your task.
+
+| Input | Structured with conservative masks | Anchored with component masks |
+| --- | --- | --- |
+| `writing shard.42` | `writing shard.<*>` | `writing shard.<VAR:NUMBER>` |
+| `peer /192.0.2.3:8080` | `peer <*>` | `peer /<VAR:IP>:<VAR:PORT>` |
+
+Use the first option to count events. Use the second when you need the port or file number in the JSONL `variables` array. [Try both and compare results on 182,554 additional logs](docs/BOUNDARIES.md).
+
 ## Compare your logs locally
 
 Python 3.11 or newer. The default rules run on CPU without a network connection, model or API key. Use two plain-text batches with a status field on every line.

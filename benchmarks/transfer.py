@@ -7,6 +7,7 @@ import io
 import json
 import random
 import zipfile
+from contextlib import contextmanager
 from pathlib import Path
 
 from benchmarks.extended import read_rows
@@ -59,28 +60,47 @@ def reservoir(records, excluded, limit=10000, seed=42):
     return rows, eligible, hashlib.sha256(positions).hexdigest()
 
 
-def sample(path, excluded):
+def sample(path, excluded, *, limit=10000, seed=42):
     member = f"{path.stem}/{path.stem}_full.log_structured.csv"
     with zipfile.ZipFile(path) as archive, archive.open(member) as handle:
         reader = csv.reader(io.TextIOWrapper(handle, encoding="utf-8-sig", newline=""))
         fields = next(reader)
         text, label, template = map(fields.index, ("Content", "EventId", "EventTemplate"))
-        return reservoir(((r[text], r[label], r[template]) for r in reader), excluded)
+        return reservoir(((r[text], r[label], r[template]) for r in reader), excluded, limit, seed)
 
 
-def score(rows):
-    if not rows:
-        return {"rows": 0}
+def boundary_sample(path, excluded):
+    return sample(path, excluded, limit=20000, seed=9173)
+
+
+def exclude_transfer(paths, excluded):
+    """Remove every message seen in the first file-wide sample, across systems."""
+    combined = excluded.copy()
+    for path in paths.values():
+        rows, _, _ = sample(path, excluded)
+        combined.update(row["Content"] for row in rows)
+    return combined
+
+
+@contextmanager
+def timed_batch():
     # After streaming millions of CSV records a cyclic collection inside a
     # regex call can exhaust its 10 ms budget. Keep that budget unchanged.
     enabled = gc.isenabled()
     gc.collect()
     gc.disable()
     try:
-        return evaluate(rows)
+        yield
     finally:
         if enabled:
             gc.enable()
+
+
+def score(rows):
+    if not rows:
+        return {"rows": 0}
+    with timed_batch():
+        return evaluate(rows)
 
 
 def main():
@@ -89,12 +109,18 @@ def main():
     parser.add_argument("archives", type=Path)
     parser.add_argument("extra", type=Path)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--boundaries", action="store_true",
+                        help="Exclude the previous file-wide sample, then take up to 20,000 new rows per archive.")
     args = parser.parse_args()
     paths, _, _, excluded = sources(args.small, args.archives, args.extra)
+    select = sample
+    if args.boundaries:
+        excluded = exclude_transfer(paths, excluded)
+        select = boundary_sample
     results = {"versions": {name: get_parser(name).engine_version for name in ("anchored", "structured")},
                "systems": {}}
     for name, path in paths.items():
-        rows, eligible, positions = sample(path, excluded)
+        rows, eligible, positions = select(path, excluded)
         scores = score(rows)
         results["systems"][name] = dict(eligible=eligible, positions_sha256=positions, **scores)
         print(name, len(rows), flush=True)

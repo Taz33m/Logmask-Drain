@@ -1,6 +1,6 @@
 # What belongs inside a wildcard?
 
-> **Historical results for anchored v2 and structured v1.** See the [latest rerun and Spark analysis](SPARK.md). The commands below compare output with the JSON in your checkout. To reproduce the tables on this page, use [revision 92c4749](https://github.com/Taz33m/Logmask-Drain/tree/92c4749bc10439e6e3f247465cc514143fd7e1fc).
+> **Historical results for anchored v2 and structured v1.** See the [Spark analysis](SPARK.md) and [latest rerun](BOUNDARIES.md). The commands below compare output with the JSON in your checkout. To reproduce the tables on this page, use [revision 92c4749](https://github.com/Taz33m/Logmask-Drain/tree/92c4749bc10439e6e3f247465cc514143fd7e1fc).
 
 Two messages can be grouped perfectly and still produce a useless template. Try this from a checkout with Logmask installed.
 

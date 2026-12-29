@@ -54,49 +54,49 @@
       "rows": 10000,
       "state_rows": 0,
       "exact_rows": 9096,
-      "matched": 8019,
+      "matched": 8025,
       "other_rows": 5867,
-      "other_matched": 3886
+      "other_matched": 3892
     },
     "conservative_reverse": {
       "rows": 10000,
       "state_rows": 0,
       "exact_rows": 9096,
-      "matched": 8019,
+      "matched": 8025,
       "other_rows": 5867,
-      "other_matched": 3886
+      "other_matched": 3892
     },
     "conservative_shuffle42": {
       "rows": 10000,
       "state_rows": 0,
       "exact_rows": 9100,
-      "matched": 8023,
+      "matched": 8029,
       "other_rows": 5867,
-      "other_matched": 3890
+      "other_matched": 3896
     },
     "transitions_original": {
       "rows": 10000,
       "state_rows": 500,
       "exact_rows": 9596,
-      "matched": 8519,
+      "matched": 8525,
       "other_rows": 5867,
-      "other_matched": 4386
+      "other_matched": 4392
     },
     "transitions_reverse": {
       "rows": 10000,
       "state_rows": 500,
       "exact_rows": 9596,
-      "matched": 8519,
+      "matched": 8525,
       "other_rows": 5867,
-      "other_matched": 4386
+      "other_matched": 4392
     },
     "transitions_shuffle42": {
       "rows": 10000,
       "state_rows": 500,
       "exact_rows": 9600,
-      "matched": 8523,
+      "matched": 8529,
       "other_rows": 5867,
-      "other_matched": 4390
+      "other_matched": 4396
     }
   },
   "Hadoop_earlier": {
@@ -104,49 +104,49 @@
       "rows": 10000,
       "state_rows": 0,
       "exact_rows": 8947,
-      "matched": 6816,
+      "matched": 6822,
       "other_rows": 4966,
-      "other_matched": 3173
+      "other_matched": 3179
     },
     "conservative_reverse": {
       "rows": 10000,
       "state_rows": 0,
       "exact_rows": 8947,
-      "matched": 6816,
+      "matched": 6822,
       "other_rows": 4966,
-      "other_matched": 3173
+      "other_matched": 3179
     },
     "conservative_shuffle42": {
       "rows": 10000,
       "state_rows": 0,
       "exact_rows": 8957,
-      "matched": 6826,
+      "matched": 6832,
       "other_rows": 4966,
-      "other_matched": 3183
+      "other_matched": 3189
     },
     "transitions_original": {
       "rows": 10000,
       "state_rows": 666,
       "exact_rows": 9613,
-      "matched": 7482,
+      "matched": 7488,
       "other_rows": 4966,
-      "other_matched": 3839
+      "other_matched": 3845
     },
     "transitions_reverse": {
       "rows": 10000,
       "state_rows": 666,
       "exact_rows": 9613,
-      "matched": 7482,
+      "matched": 7488,
       "other_rows": 4966,
-      "other_matched": 3839
+      "other_matched": 3845
     },
     "transitions_shuffle42": {
       "rows": 10000,
       "state_rows": 666,
       "exact_rows": 9623,
-      "matched": 7492,
+      "matched": 7498,
       "other_rows": 4966,
-      "other_matched": 3849
+      "other_matched": 3855
     }
   },
   "Hadoop_transfer": {
@@ -154,49 +154,49 @@
       "rows": 10000,
       "state_rows": 0,
       "exact_rows": 9013,
-      "matched": 7828,
+      "matched": 7831,
       "other_rows": 3903,
-      "other_matched": 1731
+      "other_matched": 1734
     },
     "conservative_reverse": {
       "rows": 10000,
       "state_rows": 0,
       "exact_rows": 9013,
-      "matched": 7828,
+      "matched": 7831,
       "other_rows": 3903,
-      "other_matched": 1731
+      "other_matched": 1734
     },
     "conservative_shuffle42": {
       "rows": 10000,
       "state_rows": 0,
       "exact_rows": 9013,
-      "matched": 7828,
+      "matched": 7831,
       "other_rows": 3903,
-      "other_matched": 1731
+      "other_matched": 1734
     },
     "transitions_original": {
       "rows": 10000,
       "state_rows": 627,
       "exact_rows": 9640,
-      "matched": 8455,
+      "matched": 8458,
       "other_rows": 3903,
-      "other_matched": 2358
+      "other_matched": 2361
     },
     "transitions_reverse": {
       "rows": 10000,
       "state_rows": 627,
       "exact_rows": 9640,
-      "matched": 8455,
+      "matched": 8458,
       "other_rows": 3903,
-      "other_matched": 2358
+      "other_matched": 2361
     },
     "transitions_shuffle42": {
       "rows": 10000,
       "state_rows": 627,
       "exact_rows": 9640,
-      "matched": 8455,
+      "matched": 8458,
       "other_rows": 3903,
-      "other_matched": 2358
+      "other_matched": 2361
     }
   },
   "Spark_earlier": {
@@ -204,25 +204,25 @@
       "rows": 10000,
       "state_rows": 0,
       "exact_rows": 10000,
-      "matched": 9635,
+      "matched": 9637,
       "other_rows": 1014,
-      "other_matched": 729
+      "other_matched": 731
     },
     "conservative_reverse": {
       "rows": 10000,
       "state_rows": 0,
       "exact_rows": 10000,
-      "matched": 9635,
+      "matched": 9637,
       "other_rows": 1014,
-      "other_matched": 729
+      "other_matched": 731
     },
     "conservative_shuffle42": {
       "rows": 10000,
       "state_rows": 0,
       "exact_rows": 10000,
-      "matched": 9635,
+      "matched": 9637,
       "other_rows": 1014,
-      "other_matched": 729
+      "other_matched": 731
     }
   },
   "Spark_transfer": {
@@ -230,25 +230,25 @@
       "rows": 10000,
       "state_rows": 0,
       "exact_rows": 10000,
-      "matched": 9659,
+      "matched": 9661,
       "other_rows": 7129,
-      "other_matched": 6788
+      "other_matched": 6790
     },
     "conservative_reverse": {
       "rows": 10000,
       "state_rows": 0,
       "exact_rows": 10000,
-      "matched": 9659,
+      "matched": 9661,
       "other_rows": 7129,
-      "other_matched": 6788
+      "other_matched": 6790
     },
     "conservative_shuffle42": {
       "rows": 10000,
       "state_rows": 0,
       "exact_rows": 10000,
-      "matched": 9659,
+      "matched": 9661,
       "other_rows": 7129,
-      "other_matched": 6788
+      "other_matched": 6790
     }
   }
 }

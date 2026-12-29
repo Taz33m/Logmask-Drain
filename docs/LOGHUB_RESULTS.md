@@ -1,6 +1,6 @@
 # When one wildcard eats a whole event
 
-> **Historical results for anchored v2 and structured v1.** See the [latest rerun and Spark analysis](SPARK.md). The commands below compare output with the JSON in your checkout. To reproduce the tables on this page, use [revision 92c4749](https://github.com/Taz33m/Logmask-Drain/tree/92c4749bc10439e6e3f247465cc514143fd7e1fc).
+> **Historical results for anchored v2 and structured v1.** See the [Spark analysis](SPARK.md) and [latest rerun](BOUNDARIES.md). The commands below compare output with the JSON in your checkout. To reproduce the tables on this page, use [revision 92c4749](https://github.com/Taz33m/Logmask-Drain/tree/92c4749bc10439e6e3f247465cc514143fd7e1fc).
 
 On Hadoop, one seven-token template made entirely of wildcards swallowed 844 of 2,000 messages. SimpleDrain gives a wildcard the same vote as an exact match. As a cluster loses words it can become easier to join, eventually absorbing unrelated messages of the same length.
 

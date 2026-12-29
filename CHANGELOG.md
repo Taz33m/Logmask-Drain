@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Structured v3 recovers shared decimal suffix boundaries and treats a socket address as one slot. Reparse both sides of a comparison after upgrading.
+- Add a `components` mask profile for separate numbered names, path parts, source locations and IPv4 ports. [See the BGL and HDFS results and tradeoffs](docs/BOUNDARIES.md).
+
 - Anchored v3 and structured v2 distinguish action words, representation modes and named versus numeric arguments. Structured folds scaled measurements into single slots. Reparse both batches when upgrading. SimpleDrain remains the default.
 - Add opt-in `--rule-mode transitions` for logs where state endpoints should be parameters. [Spark, Hadoop and cross-system results](docs/SPARK.md).
 

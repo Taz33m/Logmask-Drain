@@ -1,7 +1,7 @@
 {
   "versions": {
     "anchored": "3",
-    "structured": "2"
+    "structured": "3"
   },
   "systems": {
     "Apache": {
@@ -142,11 +142,11 @@
       "rows": 10000,
       "unique_messages": 7336,
       "extraction": {
-        "gained": 2180,
+        "gained": 2184,
         "lost": 5,
         "both_correct": 5648,
-        "both_wrong": 2167,
-        "wrong_in_exact_groups": 1185,
+        "both_wrong": 2163,
+        "wrong_in_exact_groups": 1181,
         "changed_rows": 3295
       },
       "anchored": {
@@ -171,9 +171,9 @@
         "predicted_groups": 139,
         "true_groups": 107,
         "GA": 0.9013,
-        "PA": 0.7828,
-        "PA_event": 0.5514018691588785,
-        "PA_message": 0.7348691384950927
+        "PA": 0.7832,
+        "PA_event": 0.5700934579439252,
+        "PA_message": 0.7354143947655398
       },
       "simple_drain": {
         "exact_rows": 7217,
@@ -482,12 +482,12 @@
       "rows": 3884,
       "unique_messages": 3846,
       "extraction": {
-        "gained": 599,
+        "gained": 606,
         "lost": 136,
         "both_correct": 3061,
-        "both_wrong": 88,
-        "wrong_in_exact_groups": 178,
-        "changed_rows": 755
+        "both_wrong": 81,
+        "wrong_in_exact_groups": 171,
+        "changed_rows": 762
       },
       "anchored": {
         "exact_rows": 3838,
@@ -511,9 +511,9 @@
         "predicted_groups": 31,
         "true_groups": 25,
         "GA": 0.9881565396498455,
-        "PA": 0.9423274974253347,
-        "PA_event": 0.68,
-        "PA_message": 0.9492979719188768
+        "PA": 0.944129763130793,
+        "PA_event": 0.72,
+        "PA_message": 0.9511180447217888
       },
       "simple_drain": {
         "exact_rows": 3870,
@@ -548,12 +548,12 @@
       "rows": 10000,
       "unique_messages": 8169,
       "extraction": {
-        "gained": 1489,
+        "gained": 7108,
         "lost": 0,
         "both_correct": 2176,
-        "both_wrong": 6335,
-        "wrong_in_exact_groups": 6234,
-        "changed_rows": 1781
+        "both_wrong": 716,
+        "wrong_in_exact_groups": 615,
+        "changed_rows": 7406
       },
       "anchored": {
         "exact_rows": 9745,
@@ -577,9 +577,9 @@
         "predicted_groups": 128,
         "true_groups": 125,
         "GA": 0.9745,
-        "PA": 0.3665,
-        "PA_event": 0.35803661016949156,
-        "PA_message": 0.32525400905863633
+        "PA": 0.9284,
+        "PA_event": 0.5340366101694914,
+        "PA_message": 0.9439343860937691
       },
       "simple_drain": {
         "exact_rows": 2056,
@@ -614,12 +614,12 @@
       "rows": 10000,
       "unique_messages": 9998,
       "extraction": {
-        "gained": 2838,
+        "gained": 6632,
         "lost": 0,
         "both_correct": 3368,
-        "both_wrong": 3794,
-        "wrong_in_exact_groups": 3794,
-        "changed_rows": 3207
+        "both_wrong": 0,
+        "wrong_in_exact_groups": 0,
+        "changed_rows": 6632
       },
       "anchored": {
         "exact_rows": 10000,
@@ -643,9 +643,9 @@
         "predicted_groups": 17,
         "true_groups": 17,
         "GA": 1.0,
-        "PA": 0.6206,
-        "PA_event": 0.6470588235294118,
-        "PA_message": 0.6207241448289658
+        "PA": 1.0,
+        "PA_event": 1.0,
+        "PA_message": 1.0
       },
       "simple_drain": {
         "exact_rows": 8724,
@@ -680,12 +680,12 @@
       "rows": 10000,
       "unique_messages": 9115,
       "extraction": {
-        "gained": 5833,
+        "gained": 5835,
         "lost": 294,
         "both_correct": 3826,
-        "both_wrong": 47,
-        "wrong_in_exact_groups": 341,
-        "changed_rows": 6150
+        "both_wrong": 45,
+        "wrong_in_exact_groups": 339,
+        "changed_rows": 6152
       },
       "anchored": {
         "exact_rows": 10000,
@@ -709,9 +709,9 @@
         "predicted_groups": 51,
         "true_groups": 51,
         "GA": 1.0,
-        "PA": 0.9659,
-        "PA_event": 0.5098039215686274,
-        "PA_message": 0.9626988480526605
+        "PA": 0.9661,
+        "PA_event": 0.5294117647058824,
+        "PA_message": 0.9628085573230938
       },
       "simple_drain": {
         "exact_rows": 5564,
@@ -751,7 +751,7 @@
         "both_correct": 2539,
         "both_wrong": 6459,
         "wrong_in_exact_groups": 5457,
-        "changed_rows": 3112
+        "changed_rows": 4589
       },
       "anchored": {
         "exact_rows": 8624,

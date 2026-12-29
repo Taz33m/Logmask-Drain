@@ -1110,14 +1110,14 @@
         "true_groups": 120,
         "GA": 0.9735,
         "FGA": 0.8646288209606987,
-        "PA": 0.424,
+        "PA": 0.8065,
         "extraction": {
-          "gained": 166,
+          "gained": 931,
           "lost": 0,
           "both_correct": 682,
-          "both_wrong": 1152,
-          "wrong_in_exact_groups": 1099,
-          "changed_rows": 278
+          "both_wrong": 387,
+          "wrong_in_exact_groups": 334,
+          "changed_rows": 1043
         }
       },
       "structured_masked": {
@@ -1130,14 +1130,14 @@
         "true_groups": 120,
         "GA": 0.9735,
         "FGA": 0.8646288209606987,
-        "PA": 0.424,
+        "PA": 0.8065,
         "extraction": {
-          "gained": 166,
+          "gained": 931,
           "lost": 0,
           "both_correct": 682,
-          "both_wrong": 1152,
-          "wrong_in_exact_groups": 1099,
-          "changed_rows": 278
+          "both_wrong": 387,
+          "wrong_in_exact_groups": 334,
+          "changed_rows": 1043
         }
       },
       "structured_telemetry": {
@@ -1150,14 +1150,14 @@
         "true_groups": 120,
         "GA": 0.9735,
         "FGA": 0.8646288209606987,
-        "PA": 0.424,
+        "PA": 0.8065,
         "extraction": {
-          "gained": 166,
+          "gained": 931,
           "lost": 0,
           "both_correct": 682,
-          "both_wrong": 1152,
-          "wrong_in_exact_groups": 1099,
-          "changed_rows": 278
+          "both_wrong": 387,
+          "wrong_in_exact_groups": 334,
+          "changed_rows": 1043
         }
       },
       "drain3_raw": {
@@ -1280,14 +1280,14 @@
         "true_groups": 120,
         "GA": 0.9735,
         "FGA": 0.8646288209606987,
-        "PA": 0.424,
+        "PA": 0.8065,
         "extraction": {
-          "gained": 166,
+          "gained": 931,
           "lost": 0,
           "both_correct": 682,
-          "both_wrong": 1152,
-          "wrong_in_exact_groups": 1099,
-          "changed_rows": 278
+          "both_wrong": 387,
+          "wrong_in_exact_groups": 334,
+          "changed_rows": 1043
         }
       },
       "structured_masked": {
@@ -1300,14 +1300,14 @@
         "true_groups": 120,
         "GA": 0.9735,
         "FGA": 0.8646288209606987,
-        "PA": 0.424,
+        "PA": 0.8065,
         "extraction": {
-          "gained": 166,
+          "gained": 931,
           "lost": 0,
           "both_correct": 682,
-          "both_wrong": 1152,
-          "wrong_in_exact_groups": 1099,
-          "changed_rows": 278
+          "both_wrong": 387,
+          "wrong_in_exact_groups": 334,
+          "changed_rows": 1043
         }
       },
       "structured_telemetry": {
@@ -1320,14 +1320,14 @@
         "true_groups": 120,
         "GA": 0.9735,
         "FGA": 0.8646288209606987,
-        "PA": 0.424,
+        "PA": 0.8065,
         "extraction": {
-          "gained": 166,
+          "gained": 931,
           "lost": 0,
           "both_correct": 682,
-          "both_wrong": 1152,
-          "wrong_in_exact_groups": 1099,
-          "changed_rows": 278
+          "both_wrong": 387,
+          "wrong_in_exact_groups": 334,
+          "changed_rows": 1043
         }
       },
       "drain3_raw": {
@@ -1450,14 +1450,14 @@
         "true_groups": 120,
         "GA": 0.9735,
         "FGA": 0.8608695652173913,
-        "PA": 0.424,
+        "PA": 0.8065,
         "extraction": {
-          "gained": 166,
+          "gained": 931,
           "lost": 0,
           "both_correct": 682,
-          "both_wrong": 1152,
-          "wrong_in_exact_groups": 1099,
-          "changed_rows": 278
+          "both_wrong": 387,
+          "wrong_in_exact_groups": 334,
+          "changed_rows": 1043
         }
       },
       "structured_masked": {
@@ -1470,14 +1470,14 @@
         "true_groups": 120,
         "GA": 0.9735,
         "FGA": 0.8608695652173913,
-        "PA": 0.424,
+        "PA": 0.8065,
         "extraction": {
-          "gained": 166,
+          "gained": 931,
           "lost": 0,
           "both_correct": 682,
-          "both_wrong": 1152,
-          "wrong_in_exact_groups": 1099,
-          "changed_rows": 278
+          "both_wrong": 387,
+          "wrong_in_exact_groups": 334,
+          "changed_rows": 1043
         }
       },
       "structured_telemetry": {
@@ -1490,14 +1490,14 @@
         "true_groups": 120,
         "GA": 0.9735,
         "FGA": 0.8608695652173913,
-        "PA": 0.424,
+        "PA": 0.8065,
         "extraction": {
-          "gained": 166,
+          "gained": 931,
           "lost": 0,
           "both_correct": 682,
-          "both_wrong": 1152,
-          "wrong_in_exact_groups": 1099,
-          "changed_rows": 278
+          "both_wrong": 387,
+          "wrong_in_exact_groups": 334,
+          "changed_rows": 1043
         }
       },
       "drain3_raw": {
@@ -1650,7 +1650,7 @@
           "both_correct": 0,
           "both_wrong": 2000,
           "wrong_in_exact_groups": 1995,
-          "changed_rows": 627
+          "changed_rows": 1291
         }
       },
       "structured_telemetry": {
@@ -1670,7 +1670,7 @@
           "both_correct": 0,
           "both_wrong": 2000,
           "wrong_in_exact_groups": 1995,
-          "changed_rows": 627
+          "changed_rows": 1291
         }
       },
       "drain3_raw": {
@@ -1820,7 +1820,7 @@
           "both_correct": 0,
           "both_wrong": 2000,
           "wrong_in_exact_groups": 1995,
-          "changed_rows": 627
+          "changed_rows": 1291
         }
       },
       "structured_telemetry": {
@@ -1840,7 +1840,7 @@
           "both_correct": 0,
           "both_wrong": 2000,
           "wrong_in_exact_groups": 1995,
-          "changed_rows": 627
+          "changed_rows": 1291
         }
       },
       "drain3_raw": {
@@ -1990,7 +1990,7 @@
           "both_correct": 0,
           "both_wrong": 2000,
           "wrong_in_exact_groups": 1995,
-          "changed_rows": 627
+          "changed_rows": 1291
         }
       },
       "structured_telemetry": {
@@ -2010,7 +2010,7 @@
           "both_correct": 0,
           "both_wrong": 2000,
           "wrong_in_exact_groups": 1995,
-          "changed_rows": 627
+          "changed_rows": 1291
         }
       },
       "drain3_raw": {
@@ -2656,7 +2656,7 @@
           "both_correct": 217,
           "both_wrong": 1648,
           "wrong_in_exact_groups": 1622,
-          "changed_rows": 195
+          "changed_rows": 199
         }
       },
       "structured_masked": {
@@ -2676,7 +2676,7 @@
           "both_correct": 178,
           "both_wrong": 1688,
           "wrong_in_exact_groups": 1662,
-          "changed_rows": 195
+          "changed_rows": 199
         }
       },
       "structured_telemetry": {
@@ -2696,7 +2696,7 @@
           "both_correct": 178,
           "both_wrong": 1688,
           "wrong_in_exact_groups": 1662,
-          "changed_rows": 195
+          "changed_rows": 199
         }
       },
       "drain3_raw": {
@@ -2826,7 +2826,7 @@
           "both_correct": 217,
           "both_wrong": 1648,
           "wrong_in_exact_groups": 1622,
-          "changed_rows": 194
+          "changed_rows": 198
         }
       },
       "structured_masked": {
@@ -2846,7 +2846,7 @@
           "both_correct": 178,
           "both_wrong": 1688,
           "wrong_in_exact_groups": 1662,
-          "changed_rows": 194
+          "changed_rows": 198
         }
       },
       "structured_telemetry": {
@@ -2866,7 +2866,7 @@
           "both_correct": 178,
           "both_wrong": 1688,
           "wrong_in_exact_groups": 1662,
-          "changed_rows": 194
+          "changed_rows": 198
         }
       },
       "drain3_raw": {
@@ -2996,7 +2996,7 @@
           "both_correct": 217,
           "both_wrong": 1648,
           "wrong_in_exact_groups": 1622,
-          "changed_rows": 194
+          "changed_rows": 198
         }
       },
       "structured_masked": {
@@ -3016,7 +3016,7 @@
           "both_correct": 178,
           "both_wrong": 1688,
           "wrong_in_exact_groups": 1662,
-          "changed_rows": 194
+          "changed_rows": 198
         }
       },
       "structured_telemetry": {
@@ -3036,7 +3036,7 @@
           "both_correct": 178,
           "both_wrong": 1688,
           "wrong_in_exact_groups": 1662,
-          "changed_rows": 194
+          "changed_rows": 198
         }
       },
       "drain3_raw": {
@@ -7786,7 +7786,7 @@
           "both_correct": 999,
           "both_wrong": 710,
           "wrong_in_exact_groups": 691,
-          "changed_rows": 372
+          "changed_rows": 373
         }
       },
       "structured_masked": {
@@ -7806,7 +7806,7 @@
           "both_correct": 1000,
           "both_wrong": 709,
           "wrong_in_exact_groups": 690,
-          "changed_rows": 372
+          "changed_rows": 459
         }
       },
       "structured_telemetry": {
@@ -7826,7 +7826,7 @@
           "both_correct": 1000,
           "both_wrong": 709,
           "wrong_in_exact_groups": 690,
-          "changed_rows": 372
+          "changed_rows": 459
         }
       },
       "drain3_raw": {
@@ -7956,7 +7956,7 @@
           "both_correct": 999,
           "both_wrong": 710,
           "wrong_in_exact_groups": 691,
-          "changed_rows": 372
+          "changed_rows": 373
         }
       },
       "structured_masked": {
@@ -7976,7 +7976,7 @@
           "both_correct": 1000,
           "both_wrong": 709,
           "wrong_in_exact_groups": 690,
-          "changed_rows": 372
+          "changed_rows": 459
         }
       },
       "structured_telemetry": {
@@ -7996,7 +7996,7 @@
           "both_correct": 1000,
           "both_wrong": 709,
           "wrong_in_exact_groups": 690,
-          "changed_rows": 372
+          "changed_rows": 459
         }
       },
       "drain3_raw": {
@@ -8126,7 +8126,7 @@
           "both_correct": 999,
           "both_wrong": 710,
           "wrong_in_exact_groups": 691,
-          "changed_rows": 372
+          "changed_rows": 373
         }
       },
       "structured_masked": {
@@ -8146,7 +8146,7 @@
           "both_correct": 1000,
           "both_wrong": 709,
           "wrong_in_exact_groups": 690,
-          "changed_rows": 372
+          "changed_rows": 459
         }
       },
       "structured_telemetry": {
@@ -8166,7 +8166,7 @@
           "both_correct": 1000,
           "both_wrong": 709,
           "wrong_in_exact_groups": 690,
-          "changed_rows": 372
+          "changed_rows": 459
         }
       },
       "drain3_raw": {

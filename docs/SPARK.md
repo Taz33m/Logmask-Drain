@@ -1,5 +1,7 @@
 # When one word changes the event
 
+> **Historical results for structured v2.** See the [latest tests of numbered names and network addresses](BOUNDARIES.md). Use [revision 02380e1](https://github.com/Taz33m/Logmask-Drain/tree/02380e1b320ac3ef72f8e87217c25f817dd297b5) to reproduce these tables. The commands below compare against your checkout.
+
 The first Spark sample had 8,906 blocks stored as **bytes** and 63 stored as **values**. One wildcard erased that difference. Two more pairs of wildcards split each measurement into a number and a unit.
 
 ```text
@@ -52,7 +54,7 @@ Each score averages systems equally. The row score requires the full EventTempla
 
 The other nine systems had unchanged scores. Excluding Spark, mean template match rose from 66.23% to 67.16%. The gains concentrate in a few systems. These are familiar services with new message text. They do not establish performance on an unfamiliar service or a production stream.
 
-[Baseline aggregates](../benchmarks/transfer-before.json) · [Current aggregates](../benchmarks/transfer-results.json) · [Order and mask checks](../benchmarks/challenges-results.json)
+[Baseline aggregates](https://github.com/Taz33m/Logmask-Drain/blob/02380e1b320ac3ef72f8e87217c25f817dd297b5/benchmarks/transfer-before.json) · [Current aggregates](https://github.com/Taz33m/Logmask-Drain/blob/02380e1b320ac3ef72f8e87217c25f817dd297b5/benchmarks/transfer-results.json) · [Order and mask checks](https://github.com/Taz33m/Logmask-Drain/blob/02380e1b320ac3ef72f8e87217c25f817dd297b5/benchmarks/challenges-results.json)
 
 ## What the headline hides
 
@@ -67,11 +69,11 @@ These are development results. The 2k orders reuse the same messages. Scores com
 
 | Dataset | Mean template match | Mean exact grouping |
 |---|---:|---:|
-| [LogHub 2k, 32,000 rows](../benchmarks/loghub-results.json) | 38.94% → 40.03% | 85.25% → 86.57% |
+| [LogHub 2k, 32,000 rows](https://github.com/Taz33m/Logmask-Drain/blob/02380e1b320ac3ef72f8e87217c25f817dd297b5/benchmarks/loghub-results.json) | 38.94% → 40.03% | 85.25% → 86.57% |
 | Reversed | 38.95% → 40.02% | 85.17% → 86.59% |
 | Shuffled, seed 42 | 38.94% → 40.01% | 85.22% → 86.58% |
-| [99,221 rows](../benchmarks/extended-results.json) | 78.22% → 79.13% | 88.77% → 90.31% |
-| [128,154 rows](../benchmarks/unseen-results.json) | 63.93% → 71.52% | 85.19% → 93.31% |
+| [99,221 rows](https://github.com/Taz33m/Logmask-Drain/blob/02380e1b320ac3ef72f8e87217c25f817dd297b5/benchmarks/extended-results.json) | 78.22% → 79.13% | 88.77% → 90.31% |
+| [128,154 rows](https://github.com/Taz33m/Logmask-Drain/blob/02380e1b320ac3ef72f8e87217c25f817dd297b5/benchmarks/unseen-results.json) | 63.93% → 71.52% | 85.19% → 93.31% |
 
 In the last cohort Spark improved from 5.62% to 96.35% template match, with 100% exact grouping. The earlier 2k Spark sample reached only 74.00% template match and 99.45% grouping. The change also separated OpenStack lifecycle actions. Hadoop regressed from 71.10% to 68.86% on the 128,154-row cohort and from 83.31% to 80.99% on the 99,221-row cohort.
 
@@ -114,4 +116,4 @@ PYTHONPATH="$baseline" python benchmarks/transfer.py ../loghub-2k ../loghub-exte
 diff benchmarks/transfer-before.json ../previous.json
 ```
 
-The [sampler](../benchmarks/transfer.py) uses reservoir sampling without replacement, restarts seed 42 per archive and restores file order. Compare the position checksums and archive digests to verify sample identity. The harness schedules cyclic garbage collection between batches to keep it outside the timed regex calls. A timeout still fails the run. Only aggregate measurements from filtered subsets are committed. Data by LogPAI under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The [sampler](https://github.com/Taz33m/Logmask-Drain/blob/02380e1b320ac3ef72f8e87217c25f817dd297b5/benchmarks/transfer.py) uses reservoir sampling without replacement, restarts seed 42 per archive and restores file order. Compare the position checksums and archive digests to verify sample identity. The harness schedules cyclic garbage collection between batches to keep it outside the timed regex calls. A timeout still fails the run. Only aggregate measurements from filtered subsets are committed. Data by LogPAI under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

@@ -45,3 +45,31 @@ def test_other_events_score_excludes_the_two_largest_labels():
     for metrics in stress(rows).values():
         assert metrics["other_rows"] == metrics["other_matched"] == 1
         assert metrics["matched"] == metrics["rows"] == 12
+
+
+def test_next_sample_excludes_previous_text_globally_without_order_leakage(monkeypatch):
+    calls = []
+
+    def sample(path, excluded):
+        calls.append((path, excluded.copy()))
+        return [{"Content": path + "-row"}], 1, "test"
+
+    monkeypatch.setattr(transfer, "sample", sample)
+    seen = {"prior"}
+    assert transfer.exclude_transfer({"A": "a", "B": "b"}, seen) == {"prior", "a-row", "b-row"}
+    assert seen == {"prior"}
+    assert calls == [("a", {"prior"}), ("b", {"prior"})]
+
+
+def test_component_comparison_separates_masks_from_engines():
+    from benchmarks.challenges import compare_modes
+
+    rows = [dict(Content=f"copy to /192.0.2.1:{port}", EventId="X",
+                 EventTemplate="copy to /<*>:<*>") for port in [80, 81, 82]]
+    result = compare_modes(rows)
+    assert set(result) == {"anchored", "structured"}
+    for method in result.values():
+        for order in ("original", "reverse", "shuffle42"):
+            assert method["conservative_" + order]["matched"] == 0
+            assert method["components_" + order]["matched"] == 3
+            assert method["components_" + order]["exact_rows"] == 3

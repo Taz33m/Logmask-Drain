@@ -137,12 +137,12 @@
     "rows": 10000,
     "unique_messages": 6666,
     "extraction": {
-      "gained": 1888,
+      "gained": 1894,
       "lost": 5,
       "both_correct": 4998,
-      "both_wrong": 3109,
-      "wrong_in_exact_groups": 2061,
-      "changed_rows": 2264
+      "both_wrong": 3103,
+      "wrong_in_exact_groups": 2055,
+      "changed_rows": 2514
     },
     "anchored": {
       "exact_rows": 8947,
@@ -166,9 +166,9 @@
       "predicted_groups": 148,
       "true_groups": 116,
       "GA": 0.8947,
-      "PA": 0.6886,
-      "PA_event": 0.5517241379310345,
-      "PA_message": 0.5957095709570958
+      "PA": 0.6892,
+      "PA_event": 0.5603448275862069,
+      "PA_message": 0.596009600960096
     },
     "simple_drain": {
       "exact_rows": 1355,
@@ -538,12 +538,12 @@
     "rows": 10000,
     "unique_messages": 9737,
     "extraction": {
-      "gained": 629,
-      "lost": 1284,
-      "both_correct": 7931,
-      "both_wrong": 156,
-      "wrong_in_exact_groups": 1365,
-      "changed_rows": 1939
+      "gained": 635,
+      "lost": 1286,
+      "both_correct": 7929,
+      "both_wrong": 150,
+      "wrong_in_exact_groups": 1361,
+      "changed_rows": 1962
     },
     "anchored": {
       "exact_rows": 9925,
@@ -567,9 +567,9 @@
       "predicted_groups": 38,
       "true_groups": 30,
       "GA": 0.9925,
-      "PA": 0.856,
+      "PA": 0.8564,
       "PA_event": 0.6333333333333333,
-      "PA_message": 0.8600184861867105
+      "PA_message": 0.8604292903358324
     },
     "simple_drain": {
       "exact_rows": 9958,
@@ -604,12 +604,12 @@
     "rows": 10000,
     "unique_messages": 3521,
     "extraction": {
-      "gained": 1048,
+      "gained": 5979,
       "lost": 0,
       "both_correct": 3850,
-      "both_wrong": 5102,
-      "wrong_in_exact_groups": 5102,
-      "changed_rows": 1197
+      "both_wrong": 171,
+      "wrong_in_exact_groups": 171,
+      "changed_rows": 6128
     },
     "anchored": {
       "exact_rows": 10000,
@@ -633,9 +633,9 @@
       "predicted_groups": 13,
       "true_groups": 13,
       "GA": 1.0,
-      "PA": 0.4898,
-      "PA_event": 0.5384615384615384,
-      "PA_message": 0.11928429423459244
+      "PA": 0.9829,
+      "PA_event": 0.6153846153846154,
+      "PA_message": 0.9664867935245669
     },
     "simple_drain": {
       "exact_rows": 10000,
@@ -670,12 +670,12 @@
     "rows": 10000,
     "unique_messages": 9389,
     "extraction": {
-      "gained": 1830,
+      "gained": 7118,
       "lost": 0,
       "both_correct": 2862,
-      "both_wrong": 5308,
-      "wrong_in_exact_groups": 5304,
-      "changed_rows": 2251
+      "both_wrong": 20,
+      "wrong_in_exact_groups": 16,
+      "changed_rows": 7136
     },
     "anchored": {
       "exact_rows": 9996,
@@ -699,9 +699,9 @@
       "predicted_groups": 13,
       "true_groups": 12,
       "GA": 0.9996,
-      "PA": 0.4692,
-      "PA_event": 0.25,
-      "PA_message": 0.49973373096176377
+      "PA": 0.998,
+      "PA_event": 0.5,
+      "PA_message": 0.9978698476941101
     },
     "simple_drain": {
       "exact_rows": 9996,
@@ -736,12 +736,12 @@
     "rows": 10000,
     "unique_messages": 8582,
     "extraction": {
-      "gained": 9186,
+      "gained": 9188,
       "lost": 0,
       "both_correct": 449,
-      "both_wrong": 365,
-      "wrong_in_exact_groups": 365,
-      "changed_rows": 9408
+      "both_wrong": 363,
+      "wrong_in_exact_groups": 363,
+      "changed_rows": 9413
     },
     "anchored": {
       "exact_rows": 10000,
@@ -765,9 +765,9 @@
       "predicted_groups": 94,
       "true_groups": 94,
       "GA": 1.0,
-      "PA": 0.9635,
-      "PA_event": 0.5957446808510638,
-      "PA_message": 0.9669074807737125
+      "PA": 0.9637,
+      "PA_event": 0.6063829787234043,
+      "PA_message": 0.9670240037287345
     },
     "simple_drain": {
       "exact_rows": 825,
@@ -807,7 +807,7 @@
       "both_correct": 1813,
       "both_wrong": 6658,
       "wrong_in_exact_groups": 5300,
-      "changed_rows": 4472
+      "changed_rows": 4473
     },
     "anchored": {
       "exact_rows": 8275,
