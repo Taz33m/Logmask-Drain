@@ -4188,13 +4188,13 @@
         "true_groups": 341,
         "GA": 0.8205,
         "FGA": 0.8403100775193798,
-        "PA": 0.287,
+        "PA": 0.2955,
         "extraction": {
-          "gained": 174,
+          "gained": 191,
           "lost": 0,
           "both_correct": 400,
-          "both_wrong": 1426,
-          "wrong_in_exact_groups": 1069,
+          "both_wrong": 1409,
+          "wrong_in_exact_groups": 1052,
           "changed_rows": 992
         }
       },
@@ -4208,14 +4208,14 @@
         "true_groups": 341,
         "GA": 0.8205,
         "FGA": 0.8403100775193798,
-        "PA": 0.2385,
+        "PA": 0.2835,
         "extraction": {
-          "gained": 78,
+          "gained": 168,
           "lost": 0,
           "both_correct": 399,
-          "both_wrong": 1523,
-          "wrong_in_exact_groups": 1164,
-          "changed_rows": 842
+          "both_wrong": 1433,
+          "wrong_in_exact_groups": 1074,
+          "changed_rows": 926
         }
       },
       "structured_telemetry": {
@@ -4228,14 +4228,14 @@
         "true_groups": 341,
         "GA": 0.8205,
         "FGA": 0.8403100775193798,
-        "PA": 0.2385,
+        "PA": 0.2835,
         "extraction": {
-          "gained": 78,
+          "gained": 168,
           "lost": 0,
           "both_correct": 399,
-          "both_wrong": 1523,
-          "wrong_in_exact_groups": 1164,
-          "changed_rows": 842
+          "both_wrong": 1433,
+          "wrong_in_exact_groups": 1074,
+          "changed_rows": 926
         }
       },
       "drain3_raw": {
@@ -4358,13 +4358,13 @@
         "true_groups": 341,
         "GA": 0.817,
         "FGA": 0.8372093023255814,
-        "PA": 0.2835,
+        "PA": 0.292,
         "extraction": {
-          "gained": 174,
+          "gained": 191,
           "lost": 0,
           "both_correct": 393,
-          "both_wrong": 1433,
-          "wrong_in_exact_groups": 1069,
+          "both_wrong": 1416,
+          "wrong_in_exact_groups": 1052,
           "changed_rows": 991
         }
       },
@@ -4378,14 +4378,14 @@
         "true_groups": 341,
         "GA": 0.817,
         "FGA": 0.8372093023255814,
-        "PA": 0.235,
+        "PA": 0.28,
         "extraction": {
-          "gained": 78,
+          "gained": 168,
           "lost": 0,
           "both_correct": 392,
-          "both_wrong": 1530,
-          "wrong_in_exact_groups": 1164,
-          "changed_rows": 841
+          "both_wrong": 1440,
+          "wrong_in_exact_groups": 1074,
+          "changed_rows": 925
         }
       },
       "structured_telemetry": {
@@ -4398,14 +4398,14 @@
         "true_groups": 341,
         "GA": 0.817,
         "FGA": 0.8372093023255814,
-        "PA": 0.235,
+        "PA": 0.28,
         "extraction": {
-          "gained": 78,
+          "gained": 168,
           "lost": 0,
           "both_correct": 392,
-          "both_wrong": 1530,
-          "wrong_in_exact_groups": 1164,
-          "changed_rows": 841
+          "both_wrong": 1440,
+          "wrong_in_exact_groups": 1074,
+          "changed_rows": 925
         }
       },
       "drain3_raw": {
@@ -4528,13 +4528,13 @@
         "true_groups": 341,
         "GA": 0.818,
         "FGA": 0.8385093167701864,
-        "PA": 0.2845,
+        "PA": 0.293,
         "extraction": {
-          "gained": 174,
+          "gained": 191,
           "lost": 0,
           "both_correct": 395,
-          "both_wrong": 1431,
-          "wrong_in_exact_groups": 1069,
+          "both_wrong": 1414,
+          "wrong_in_exact_groups": 1052,
           "changed_rows": 990
         }
       },
@@ -4548,14 +4548,14 @@
         "true_groups": 341,
         "GA": 0.818,
         "FGA": 0.8385093167701864,
-        "PA": 0.236,
+        "PA": 0.281,
         "extraction": {
-          "gained": 78,
+          "gained": 168,
           "lost": 0,
           "both_correct": 394,
-          "both_wrong": 1528,
-          "wrong_in_exact_groups": 1164,
-          "changed_rows": 840
+          "both_wrong": 1438,
+          "wrong_in_exact_groups": 1074,
+          "changed_rows": 924
         }
       },
       "structured_telemetry": {
@@ -4568,14 +4568,14 @@
         "true_groups": 341,
         "GA": 0.818,
         "FGA": 0.8385093167701864,
-        "PA": 0.236,
+        "PA": 0.281,
         "extraction": {
-          "gained": 78,
+          "gained": 168,
           "lost": 0,
           "both_correct": 394,
-          "both_wrong": 1528,
-          "wrong_in_exact_groups": 1164,
-          "changed_rows": 840
+          "both_wrong": 1438,
+          "wrong_in_exact_groups": 1074,
+          "changed_rows": 924
         }
       },
       "drain3_raw": {
@@ -5241,7 +5241,7 @@
           "both_correct": 495,
           "both_wrong": 1490,
           "wrong_in_exact_groups": 1448,
-          "changed_rows": 1089
+          "changed_rows": 1175
         }
       },
       "structured_telemetry": {
@@ -5261,7 +5261,7 @@
           "both_correct": 495,
           "both_wrong": 1490,
           "wrong_in_exact_groups": 1448,
-          "changed_rows": 1089
+          "changed_rows": 1175
         }
       },
       "drain3_raw": {
@@ -5411,7 +5411,7 @@
           "both_correct": 495,
           "both_wrong": 1490,
           "wrong_in_exact_groups": 1448,
-          "changed_rows": 1089
+          "changed_rows": 1175
         }
       },
       "structured_telemetry": {
@@ -5431,7 +5431,7 @@
           "both_correct": 495,
           "both_wrong": 1490,
           "wrong_in_exact_groups": 1448,
-          "changed_rows": 1089
+          "changed_rows": 1175
         }
       },
       "drain3_raw": {
@@ -5581,7 +5581,7 @@
           "both_correct": 495,
           "both_wrong": 1490,
           "wrong_in_exact_groups": 1448,
-          "changed_rows": 1089
+          "changed_rows": 1175
         }
       },
       "structured_telemetry": {
@@ -5601,7 +5601,7 @@
           "both_correct": 495,
           "both_wrong": 1490,
           "wrong_in_exact_groups": 1448,
-          "changed_rows": 1089
+          "changed_rows": 1175
         }
       },
       "drain3_raw": {
@@ -6260,14 +6260,14 @@
         "true_groups": 36,
         "GA": 0.9945,
         "FGA": 0.8181818181818182,
-        "PA": 0.74,
+        "PA": 0.7585,
         "extraction": {
-          "gained": 1130,
+          "gained": 1167,
           "lost": 0,
           "both_correct": 350,
-          "both_wrong": 520,
-          "wrong_in_exact_groups": 509,
-          "changed_rows": 1163
+          "both_wrong": 483,
+          "wrong_in_exact_groups": 472,
+          "changed_rows": 1200
         }
       },
       "structured_telemetry": {
@@ -6280,14 +6280,14 @@
         "true_groups": 36,
         "GA": 0.9945,
         "FGA": 0.8181818181818182,
-        "PA": 0.59,
+        "PA": 0.6085,
         "extraction": {
-          "gained": 830,
+          "gained": 867,
           "lost": 0,
           "both_correct": 350,
-          "both_wrong": 820,
-          "wrong_in_exact_groups": 809,
-          "changed_rows": 1163
+          "both_wrong": 783,
+          "wrong_in_exact_groups": 772,
+          "changed_rows": 1200
         }
       },
       "drain3_raw": {
@@ -6430,14 +6430,14 @@
         "true_groups": 36,
         "GA": 0.9945,
         "FGA": 0.8181818181818182,
-        "PA": 0.74,
+        "PA": 0.7585,
         "extraction": {
-          "gained": 1130,
+          "gained": 1167,
           "lost": 0,
           "both_correct": 350,
-          "both_wrong": 520,
-          "wrong_in_exact_groups": 509,
-          "changed_rows": 1163
+          "both_wrong": 483,
+          "wrong_in_exact_groups": 472,
+          "changed_rows": 1200
         }
       },
       "structured_telemetry": {
@@ -6450,14 +6450,14 @@
         "true_groups": 36,
         "GA": 0.9945,
         "FGA": 0.8181818181818182,
-        "PA": 0.59,
+        "PA": 0.6085,
         "extraction": {
-          "gained": 830,
+          "gained": 867,
           "lost": 0,
           "both_correct": 350,
-          "both_wrong": 820,
-          "wrong_in_exact_groups": 809,
-          "changed_rows": 1163
+          "both_wrong": 783,
+          "wrong_in_exact_groups": 772,
+          "changed_rows": 1200
         }
       },
       "drain3_raw": {
@@ -6600,14 +6600,14 @@
         "true_groups": 36,
         "GA": 0.9945,
         "FGA": 0.8181818181818182,
-        "PA": 0.74,
+        "PA": 0.7585,
         "extraction": {
-          "gained": 1130,
+          "gained": 1167,
           "lost": 0,
           "both_correct": 350,
-          "both_wrong": 520,
-          "wrong_in_exact_groups": 509,
-          "changed_rows": 1163
+          "both_wrong": 483,
+          "wrong_in_exact_groups": 472,
+          "changed_rows": 1200
         }
       },
       "structured_telemetry": {
@@ -6620,14 +6620,14 @@
         "true_groups": 36,
         "GA": 0.9945,
         "FGA": 0.8181818181818182,
-        "PA": 0.59,
+        "PA": 0.6085,
         "extraction": {
-          "gained": 830,
+          "gained": 867,
           "lost": 0,
           "both_correct": 350,
-          "both_wrong": 820,
-          "wrong_in_exact_groups": 809,
-          "changed_rows": 1163
+          "both_wrong": 783,
+          "wrong_in_exact_groups": 772,
+          "changed_rows": 1200
         }
       },
       "drain3_raw": {
@@ -6753,13 +6753,13 @@
         "true_groups": 149,
         "GA": 0.9495,
         "FGA": 0.7448680351906158,
-        "PA": 0.1795,
+        "PA": 0.589,
         "extraction": {
-          "gained": 50,
+          "gained": 869,
           "lost": 11,
           "both_correct": 309,
-          "both_wrong": 1630,
-          "wrong_in_exact_groups": 1540,
+          "both_wrong": 811,
+          "wrong_in_exact_groups": 721,
           "changed_rows": 952
         }
       },
@@ -6773,14 +6773,14 @@
         "true_groups": 149,
         "GA": 0.947,
         "FGA": 0.7352941176470589,
-        "PA": 0.1965,
+        "PA": 0.606,
         "extraction": {
-          "gained": 50,
+          "gained": 869,
           "lost": 0,
           "both_correct": 343,
-          "both_wrong": 1607,
-          "wrong_in_exact_groups": 1501,
-          "changed_rows": 941
+          "both_wrong": 788,
+          "wrong_in_exact_groups": 682,
+          "changed_rows": 942
         }
       },
       "structured_telemetry": {
@@ -6793,14 +6793,14 @@
         "true_groups": 149,
         "GA": 0.947,
         "FGA": 0.7352941176470589,
-        "PA": 0.1965,
+        "PA": 0.606,
         "extraction": {
-          "gained": 50,
+          "gained": 869,
           "lost": 0,
           "both_correct": 343,
-          "both_wrong": 1607,
-          "wrong_in_exact_groups": 1501,
-          "changed_rows": 941
+          "both_wrong": 788,
+          "wrong_in_exact_groups": 682,
+          "changed_rows": 942
         }
       },
       "drain3_raw": {
@@ -6923,13 +6923,13 @@
         "true_groups": 149,
         "GA": 0.95,
         "FGA": 0.7485380116959064,
-        "PA": 0.18,
+        "PA": 0.5895,
         "extraction": {
-          "gained": 50,
+          "gained": 869,
           "lost": 11,
           "both_correct": 310,
-          "both_wrong": 1629,
-          "wrong_in_exact_groups": 1540,
+          "both_wrong": 810,
+          "wrong_in_exact_groups": 721,
           "changed_rows": 952
         }
       },
@@ -6943,14 +6943,14 @@
         "true_groups": 149,
         "GA": 0.9475,
         "FGA": 0.7390029325513197,
-        "PA": 0.197,
+        "PA": 0.6065,
         "extraction": {
-          "gained": 50,
+          "gained": 869,
           "lost": 0,
           "both_correct": 344,
-          "both_wrong": 1606,
-          "wrong_in_exact_groups": 1501,
-          "changed_rows": 941
+          "both_wrong": 787,
+          "wrong_in_exact_groups": 682,
+          "changed_rows": 942
         }
       },
       "structured_telemetry": {
@@ -6963,14 +6963,14 @@
         "true_groups": 149,
         "GA": 0.9475,
         "FGA": 0.7390029325513197,
-        "PA": 0.197,
+        "PA": 0.6065,
         "extraction": {
-          "gained": 50,
+          "gained": 869,
           "lost": 0,
           "both_correct": 344,
-          "both_wrong": 1606,
-          "wrong_in_exact_groups": 1501,
-          "changed_rows": 941
+          "both_wrong": 787,
+          "wrong_in_exact_groups": 682,
+          "changed_rows": 942
         }
       },
       "drain3_raw": {
@@ -7093,13 +7093,13 @@
         "true_groups": 149,
         "GA": 0.95,
         "FGA": 0.7485380116959064,
-        "PA": 0.18,
+        "PA": 0.5895,
         "extraction": {
-          "gained": 50,
+          "gained": 869,
           "lost": 11,
           "both_correct": 310,
-          "both_wrong": 1629,
-          "wrong_in_exact_groups": 1540,
+          "both_wrong": 810,
+          "wrong_in_exact_groups": 721,
           "changed_rows": 952
         }
       },
@@ -7113,14 +7113,14 @@
         "true_groups": 149,
         "GA": 0.9475,
         "FGA": 0.7390029325513197,
-        "PA": 0.197,
+        "PA": 0.6065,
         "extraction": {
-          "gained": 50,
+          "gained": 869,
           "lost": 0,
           "both_correct": 344,
-          "both_wrong": 1606,
-          "wrong_in_exact_groups": 1501,
-          "changed_rows": 941
+          "both_wrong": 787,
+          "wrong_in_exact_groups": 682,
+          "changed_rows": 942
         }
       },
       "structured_telemetry": {
@@ -7133,14 +7133,14 @@
         "true_groups": 149,
         "GA": 0.9475,
         "FGA": 0.7390029325513197,
-        "PA": 0.197,
+        "PA": 0.6065,
         "extraction": {
-          "gained": 50,
+          "gained": 869,
           "lost": 0,
           "both_correct": 344,
-          "both_wrong": 1606,
-          "wrong_in_exact_groups": 1501,
-          "changed_rows": 941
+          "both_wrong": 787,
+          "wrong_in_exact_groups": 682,
+          "changed_rows": 942
         }
       },
       "drain3_raw": {
@@ -7293,7 +7293,7 @@
           "both_correct": 308,
           "both_wrong": 1126,
           "wrong_in_exact_groups": 1119,
-          "changed_rows": 589
+          "changed_rows": 593
         }
       },
       "structured_telemetry": {
@@ -7313,7 +7313,7 @@
           "both_correct": 308,
           "both_wrong": 1126,
           "wrong_in_exact_groups": 1119,
-          "changed_rows": 589
+          "changed_rows": 593
         }
       },
       "drain3_raw": {
@@ -7463,7 +7463,7 @@
           "both_correct": 308,
           "both_wrong": 1126,
           "wrong_in_exact_groups": 1127,
-          "changed_rows": 594
+          "changed_rows": 598
         }
       },
       "structured_telemetry": {
@@ -7483,7 +7483,7 @@
           "both_correct": 308,
           "both_wrong": 1126,
           "wrong_in_exact_groups": 1127,
-          "changed_rows": 594
+          "changed_rows": 598
         }
       },
       "drain3_raw": {
@@ -7633,7 +7633,7 @@
           "both_correct": 308,
           "both_wrong": 1126,
           "wrong_in_exact_groups": 1127,
-          "changed_rows": 594
+          "changed_rows": 598
         }
       },
       "structured_telemetry": {
@@ -7653,7 +7653,7 @@
           "both_correct": 308,
           "both_wrong": 1126,
           "wrong_in_exact_groups": 1127,
-          "changed_rows": 594
+          "changed_rows": 598
         }
       },
       "drain3_raw": {

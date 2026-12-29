@@ -1,0 +1,566 @@
+{
+  "versions": {
+    "anchored": "4",
+    "structured": "4"
+  },
+  "systems": {
+    "Apache": {
+      "eligible": 0,
+      "positions_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rows": 0
+    },
+    "HPC": {
+      "eligible": 0,
+      "positions_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rows": 0
+    },
+    "Hadoop": {
+      "eligible": 26177,
+      "positions_sha256": "e38a732d1f16df634e5f825153dc9b8774baf7813fb70e1ff4155005ba93eb42",
+      "rows": 20000,
+      "unique_messages": 18884,
+      "extraction": {
+        "gained": 1473,
+        "lost": 1947,
+        "both_correct": 12125,
+        "both_wrong": 4455,
+        "wrong_in_exact_groups": 3048,
+        "changed_rows": 4454
+      },
+      "anchored": {
+        "exact_rows": 16646,
+        "merged_rows": 51,
+        "split_rows": 3303,
+        "both_rows": 0,
+        "exact_groups": 96,
+        "predicted_groups": 163,
+        "true_groups": 106,
+        "GA": 0.8323,
+        "PA": 0.7036,
+        "PA_event": 0.46226415094339623,
+        "PA_message": 0.6982101249735225
+      },
+      "structured": {
+        "exact_rows": 16646,
+        "merged_rows": 51,
+        "split_rows": 3303,
+        "both_rows": 0,
+        "exact_groups": 96,
+        "predicted_groups": 163,
+        "true_groups": 106,
+        "GA": 0.8323,
+        "PA": 0.6799,
+        "PA_event": 0.5283018867924528,
+        "PA_message": 0.6703029019275577
+      },
+      "simple_drain": {
+        "exact_rows": 11761,
+        "merged_rows": 8162,
+        "split_rows": 1150,
+        "both_rows": 1073,
+        "exact_groups": 32,
+        "predicted_groups": 62,
+        "true_groups": 106,
+        "GA": 0.58805,
+        "PA": 0.50085,
+        "PA_event": 0.125711531898456,
+        "PA_message": 0.48945315258066796
+      },
+      "drain3": {
+        "exact_rows": 15762,
+        "merged_rows": 2193,
+        "split_rows": 4187,
+        "both_rows": 2142,
+        "exact_groups": 89,
+        "predicted_groups": 489,
+        "true_groups": 106,
+        "GA": 0.7881,
+        "PA": 0.70175,
+        "PA_event": 0.44339622641509435,
+        "PA_message": 0.6962507943232366
+      }
+    },
+    "HealthApp": {
+      "eligible": 81746,
+      "positions_sha256": "f93247e73d7aedb3fbf72ecf66b59208ceb5eefe0d9a51f0b0a589e316386088",
+      "rows": 20000,
+      "unique_messages": 19686,
+      "extraction": {
+        "gained": 3616,
+        "lost": 9,
+        "both_correct": 7332,
+        "both_wrong": 9043,
+        "wrong_in_exact_groups": 1118,
+        "changed_rows": 4541
+      },
+      "anchored": {
+        "exact_rows": 12066,
+        "merged_rows": 0,
+        "split_rows": 7934,
+        "both_rows": 0,
+        "exact_groups": 30,
+        "predicted_groups": 4529,
+        "true_groups": 35,
+        "GA": 0.6033,
+        "PA": 0.36705,
+        "PA_event": 0.22857142857142856,
+        "PA_message": 0.3642690236716448
+      },
+      "structured": {
+        "exact_rows": 12066,
+        "merged_rows": 0,
+        "split_rows": 7934,
+        "both_rows": 0,
+        "exact_groups": 30,
+        "predicted_groups": 4529,
+        "true_groups": 35,
+        "GA": 0.6033,
+        "PA": 0.5474,
+        "PA_event": 0.34285714285714286,
+        "PA_message": 0.544143045819364
+      },
+      "simple_drain": {
+        "exact_rows": 4571,
+        "merged_rows": 10923,
+        "split_rows": 4548,
+        "both_rows": 42,
+        "exact_groups": 14,
+        "predicted_groups": 4491,
+        "true_groups": 35,
+        "GA": 0.22855,
+        "PA": 0.2251,
+        "PA_event": 0.14285714285714285,
+        "PA_message": 0.22838565478004674
+      },
+      "drain3": {
+        "exact_rows": 12066,
+        "merged_rows": 0,
+        "split_rows": 7934,
+        "both_rows": 0,
+        "exact_groups": 30,
+        "predicted_groups": 4529,
+        "true_groups": 35,
+        "GA": 0.6033,
+        "PA": 0.36705,
+        "PA_event": 0.22857142857142856,
+        "PA_message": 0.3642690236716448
+      }
+    },
+    "Linux": {
+      "eligible": 0,
+      "positions_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rows": 0
+    },
+    "Mac": {
+      "eligible": 0,
+      "positions_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rows": 0
+    },
+    "OpenSSH": {
+      "eligible": 165047,
+      "positions_sha256": "bea9b077b5a6edbd4610b98fa6207ea30018a073a5fe91cff445c67e3d1c443b",
+      "rows": 20000,
+      "unique_messages": 19568,
+      "extraction": {
+        "gained": 177,
+        "lost": 11,
+        "both_correct": 16002,
+        "both_wrong": 3810,
+        "wrong_in_exact_groups": 3817,
+        "changed_rows": 189
+      },
+      "anchored": {
+        "exact_rows": 19996,
+        "merged_rows": 0,
+        "split_rows": 4,
+        "both_rows": 0,
+        "exact_groups": 21,
+        "predicted_groups": 23,
+        "true_groups": 22,
+        "GA": 0.9998,
+        "PA": 0.80065,
+        "PA_event": 0.48863636363636365,
+        "PA_message": 0.7991107931316435
+      },
+      "structured": {
+        "exact_rows": 19996,
+        "merged_rows": 0,
+        "split_rows": 4,
+        "both_rows": 0,
+        "exact_groups": 21,
+        "predicted_groups": 23,
+        "true_groups": 22,
+        "GA": 0.9998,
+        "PA": 0.80895,
+        "PA_event": 0.7727272727272727,
+        "PA_message": 0.8066741618969746
+      },
+      "simple_drain": {
+        "exact_rows": 6671,
+        "merged_rows": 13325,
+        "split_rows": 4,
+        "both_rows": 0,
+        "exact_groups": 15,
+        "predicted_groups": 20,
+        "true_groups": 22,
+        "GA": 0.33355,
+        "PA": 0.1359,
+        "PA_event": 0.3977272727272727,
+        "PA_message": 0.12827064595257565
+      },
+      "drain3": {
+        "exact_rows": 19966,
+        "merged_rows": 30,
+        "split_rows": 4,
+        "both_rows": 0,
+        "exact_groups": 17,
+        "predicted_groups": 21,
+        "true_groups": 22,
+        "GA": 0.9983,
+        "PA": 0.80065,
+        "PA_event": 0.48863636363636365,
+        "PA_message": 0.7991107931316435
+      }
+    },
+    "OpenStack": {
+      "eligible": 94368,
+      "positions_sha256": "40ca0426b6c0cb1eec8ff242abb2ebad9180fbd794d2fbf04013b24ea2ae7b89",
+      "rows": 20000,
+      "unique_messages": 19770,
+      "extraction": {
+        "gained": 13718,
+        "lost": 0,
+        "both_correct": 3653,
+        "both_wrong": 2629,
+        "wrong_in_exact_groups": 2085,
+        "changed_rows": 14607
+      },
+      "anchored": {
+        "exact_rows": 19456,
+        "merged_rows": 544,
+        "split_rows": 0,
+        "both_rows": 0,
+        "exact_groups": 27,
+        "predicted_groups": 28,
+        "true_groups": 29,
+        "GA": 0.9728,
+        "PA": 0.18265,
+        "PA_event": 0.41379310344827586,
+        "PA_message": 0.18113302984319676
+      },
+      "structured": {
+        "exact_rows": 19456,
+        "merged_rows": 544,
+        "split_rows": 0,
+        "both_rows": 0,
+        "exact_groups": 27,
+        "predicted_groups": 28,
+        "true_groups": 29,
+        "GA": 0.9728,
+        "PA": 0.86855,
+        "PA_event": 0.6206896551724138,
+        "PA_message": 0.8670207384926657
+      },
+      "simple_drain": {
+        "exact_rows": 1310,
+        "merged_rows": 18689,
+        "split_rows": 304,
+        "both_rows": 303,
+        "exact_groups": 6,
+        "predicted_groups": 13,
+        "true_groups": 29,
+        "GA": 0.0655,
+        "PA": 0.02015,
+        "PA_event": 0.034482758620689655,
+        "PA_message": 0.018715225088517955
+      },
+      "drain3": {
+        "exact_rows": 2467,
+        "merged_rows": 14675,
+        "split_rows": 11685,
+        "both_rows": 8827,
+        "exact_groups": 10,
+        "predicted_groups": 18,
+        "true_groups": 29,
+        "GA": 0.12335,
+        "PA": 0.0484,
+        "PA_event": 0.10344827586206896,
+        "PA_message": 0.04729387961557916
+      }
+    },
+    "Proxifier": {
+      "eligible": 0,
+      "positions_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rows": 0
+    },
+    "Zookeeper": {
+      "eligible": 0,
+      "positions_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rows": 0
+    },
+    "BGL": {
+      "eligible": 1234609,
+      "positions_sha256": "461ec3aca8818981a9295b3b71c2cbbf34efd498cfe9902647335ec2ffe0443b",
+      "rows": 20000,
+      "unique_messages": 16977,
+      "extraction": {
+        "gained": 14859,
+        "lost": 0,
+        "both_correct": 4112,
+        "both_wrong": 1029,
+        "wrong_in_exact_groups": 744,
+        "changed_rows": 15507
+      },
+      "anchored": {
+        "exact_rows": 19715,
+        "merged_rows": 59,
+        "split_rows": 226,
+        "both_rows": 0,
+        "exact_groups": 92,
+        "predicted_groups": 108,
+        "true_groups": 102,
+        "GA": 0.98575,
+        "PA": 0.2056,
+        "PA_event": 0.13725490196078433,
+        "PA_message": 0.2273075337220946
+      },
+      "structured": {
+        "exact_rows": 19715,
+        "merged_rows": 59,
+        "split_rows": 226,
+        "both_rows": 0,
+        "exact_groups": 92,
+        "predicted_groups": 108,
+        "true_groups": 102,
+        "GA": 0.98575,
+        "PA": 0.94855,
+        "PA_event": 0.5,
+        "PA_message": 0.9452789067561995
+      },
+      "simple_drain": {
+        "exact_rows": 3877,
+        "merged_rows": 16080,
+        "split_rows": 497,
+        "both_rows": 454,
+        "exact_groups": 56,
+        "predicted_groups": 76,
+        "true_groups": 102,
+        "GA": 0.19385,
+        "PA": 0.1138,
+        "PA_event": 0.08823529411764706,
+        "PA_message": 0.1323555398480297
+      },
+      "drain3": {
+        "exact_rows": 16617,
+        "merged_rows": 491,
+        "split_rows": 2892,
+        "both_rows": 0,
+        "exact_groups": 76,
+        "predicted_groups": 530,
+        "true_groups": 102,
+        "GA": 0.83085,
+        "PA": 0.19495,
+        "PA_event": 0.11356736852651018,
+        "PA_message": 0.21517346998880837
+      }
+    },
+    "HDFS": {
+      "eligible": 11120380,
+      "positions_sha256": "e53d0dbd53f86408e3c59e17f4e0b9e7f07a9c26967c5ba5ebafdcd74b946f54",
+      "rows": 20000,
+      "unique_messages": 19996,
+      "extraction": {
+        "gained": 13189,
+        "lost": 0,
+        "both_correct": 6808,
+        "both_wrong": 3,
+        "wrong_in_exact_groups": 2,
+        "changed_rows": 13190
+      },
+      "anchored": {
+        "exact_rows": 19979,
+        "merged_rows": 0,
+        "split_rows": 21,
+        "both_rows": 0,
+        "exact_groups": 17,
+        "predicted_groups": 19,
+        "true_groups": 18,
+        "GA": 0.99895,
+        "PA": 0.3404,
+        "PA_event": 0.2777777777777778,
+        "PA_message": 0.3404180836167233
+      },
+      "structured": {
+        "exact_rows": 19979,
+        "merged_rows": 0,
+        "split_rows": 21,
+        "both_rows": 0,
+        "exact_groups": 17,
+        "predicted_groups": 19,
+        "true_groups": 18,
+        "GA": 0.99895,
+        "PA": 0.99985,
+        "PA_event": 0.8862433862433863,
+        "PA_message": 0.9998499699939988
+      },
+      "simple_drain": {
+        "exact_rows": 17481,
+        "merged_rows": 2498,
+        "split_rows": 21,
+        "both_rows": 0,
+        "exact_groups": 15,
+        "predicted_groups": 18,
+        "true_groups": 18,
+        "GA": 0.87405,
+        "PA": 0.21635,
+        "PA_event": 0.2222222222222222,
+        "PA_message": 0.21634326865373074
+      },
+      "drain3": {
+        "exact_rows": 19979,
+        "merged_rows": 0,
+        "split_rows": 21,
+        "both_rows": 0,
+        "exact_groups": 17,
+        "predicted_groups": 19,
+        "true_groups": 18,
+        "GA": 0.99895,
+        "PA": 0.3404,
+        "PA_event": 0.2777777777777778,
+        "PA_message": 0.3404180836167233
+      }
+    },
+    "Spark": {
+      "eligible": 12274938,
+      "positions_sha256": "f88e0875aa1649f4f3742b3da25cf38cf83742007ea439380034ad47145ba4fd",
+      "rows": 20000,
+      "unique_messages": 19681,
+      "extraction": {
+        "gained": 11763,
+        "lost": 0,
+        "both_correct": 8134,
+        "both_wrong": 103,
+        "wrong_in_exact_groups": 103,
+        "changed_rows": 11830
+      },
+      "anchored": {
+        "exact_rows": 20000,
+        "merged_rows": 0,
+        "split_rows": 0,
+        "both_rows": 0,
+        "exact_groups": 67,
+        "predicted_groups": 67,
+        "true_groups": 67,
+        "GA": 1.0,
+        "PA": 0.4067,
+        "PA_event": 0.2537313432835821,
+        "PA_message": 0.40252019714445403
+      },
+      "structured": {
+        "exact_rows": 20000,
+        "merged_rows": 0,
+        "split_rows": 0,
+        "both_rows": 0,
+        "exact_groups": 67,
+        "predicted_groups": 67,
+        "true_groups": 67,
+        "GA": 1.0,
+        "PA": 0.99485,
+        "PA_event": 0.4925373134328358,
+        "PA_message": 0.9949697677963518
+      },
+      "simple_drain": {
+        "exact_rows": 11161,
+        "merged_rows": 8694,
+        "split_rows": 1162,
+        "both_rows": 1017,
+        "exact_groups": 42,
+        "predicted_groups": 51,
+        "true_groups": 67,
+        "GA": 0.55805,
+        "PA": 0.3809,
+        "PA_event": 0.14925373134328357,
+        "PA_message": 0.3764544484528225
+      },
+      "drain3": {
+        "exact_rows": 17127,
+        "merged_rows": 2224,
+        "split_rows": 649,
+        "both_rows": 0,
+        "exact_groups": 64,
+        "predicted_groups": 165,
+        "true_groups": 67,
+        "GA": 0.85635,
+        "PA": 0.4067,
+        "PA_event": 0.2537313432835821,
+        "PA_message": 0.40252019714445403
+      }
+    },
+    "Thunderbird": {
+      "eligible": 1841021,
+      "positions_sha256": "2ab815c3ffcf708c87717d2cbf8450df945d994b3e237af1df8483ba8d10aceb",
+      "rows": 20000,
+      "unique_messages": 19393,
+      "extraction": {
+        "gained": 5672,
+        "lost": 874,
+        "both_correct": 9349,
+        "both_wrong": 4105,
+        "wrong_in_exact_groups": 4284,
+        "changed_rows": 8344
+      },
+      "anchored": {
+        "exact_rows": 19101,
+        "merged_rows": 198,
+        "split_rows": 701,
+        "both_rows": 0,
+        "exact_groups": 181,
+        "predicted_groups": 272,
+        "true_groups": 195,
+        "GA": 0.95505,
+        "PA": 0.51115,
+        "PA_event": 0.12863247863247862,
+        "PA_message": 0.5131232919094518
+      },
+      "structured": {
+        "exact_rows": 19101,
+        "merged_rows": 198,
+        "split_rows": 701,
+        "both_rows": 0,
+        "exact_groups": 181,
+        "predicted_groups": 272,
+        "true_groups": 195,
+        "GA": 0.95505,
+        "PA": 0.75105,
+        "PA_event": 0.24369438305490204,
+        "PA_message": 0.7635744856391481
+      },
+      "simple_drain": {
+        "exact_rows": 4942,
+        "merged_rows": 6100,
+        "split_rows": 9061,
+        "both_rows": 103,
+        "exact_groups": 108,
+        "predicted_groups": 133,
+        "true_groups": 195,
+        "GA": 0.2471,
+        "PA": 0.0972,
+        "PA_event": 0.07179487179487179,
+        "PA_message": 0.08977466096014025
+      },
+      "drain3": {
+        "exact_rows": 13986,
+        "merged_rows": 4433,
+        "split_rows": 1581,
+        "both_rows": 0,
+        "exact_groups": 167,
+        "predicted_groups": 640,
+        "true_groups": 195,
+        "GA": 0.6993,
+        "PA": 0.51035,
+        "PA_event": 0.11837606837606837,
+        "PA_message": 0.5122982519465786
+      }
+    }
+  }
+}

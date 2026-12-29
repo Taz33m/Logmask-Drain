@@ -7,7 +7,8 @@ from pathlib import Path
 from urllib.request import urlopen
 
 from logmask_drain.datasets import load_loghub_structured_csv
-from logmask_drain.drain_adapter import get_parser
+from benchmarks.timing import timed_batch
+from logmask_drain.drain_adapter import get_parser, parse_masked
 from benchmarks.extraction import compare
 from logmask_drain.mask_bundle import create_mask_bundle
 from logmask_drain.masking import Masker
@@ -39,11 +40,11 @@ def evaluate(dataset):
         raise ValueError("Incomplete LogHub labels")
     bundle = create_mask_bundle(conservative_masks(), lines[:100], backend="rules")
     masker = Masker(bundle)
-    masked = [item.masked for item in masker.mask_lines(lines)]
+    masked = masker.mask_lines(lines)
     if masker.timeout_count:
         raise RuntimeError("Mask timeout")
     extra = Masker(create_mask_bundle(telemetry_masks(), lines[:100], backend="rules"))
-    telemetry = [item.masked for item in extra.mask_lines(lines)]
+    telemetry = extra.mask_lines(lines)
     if extra.timeout_count:
         raise RuntimeError("Telemetry mask timeout")
     shuffled = list(range(len(lines)))
@@ -57,7 +58,9 @@ def evaluate(dataset):
         truth = [dataset.templates[i] for i in indices]
         for engine in ("simple_drain", "anchored", "structured", "drain3"):
             for mode, batch in (("raw", lines), ("masked", masked), ("telemetry", telemetry)):
-                parsed = get_parser(engine).parse_all([batch[i] for i in indices])
+                parser = get_parser(engine)
+                ordered = [batch[i] for i in indices]
+                parsed = parser.parse_all(ordered) if mode == "raw" else parse_masked(parser, ordered)
                 templates = [row.template for row in parsed]
                 counts = grouping_diagnostics([row.template_hash for row in parsed], labels)
                 scores[engine + "_" + mode] = {
@@ -84,7 +87,8 @@ def main():
     for name, digest in json.loads(MANIFEST.read_text()).items():
         dataset = source(args.directory, name, digest, args.download)
         system = Path(name).parts[0]
-        scores = evaluate(dataset)
+        with timed_batch():
+            scores = evaluate(dataset)
         split = "development" if system in DEVELOPMENT else "holdout"
         results[system] = {"split": split, **scores}
         print(system, split, *(round(s["GA"] * 100, 2) for s in scores["original"].values()), flush=True)

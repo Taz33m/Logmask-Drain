@@ -51,7 +51,7 @@ The other eight systems had unchanged scores. Of 20,390 additional matches, **20
 - **HDFS** missed two templates. A long negative block ID was partly masked as hexadecimal. Another message named two replication targets where the label uses a single slot. That second case split an 18-row group into 17 and 1, so exact grouping was 99.91%.
 - Across all systems, giving each distinct message equal weight within its system yielded 62.76% → 71.96%. Giving each event type equal weight yielded 53.25% → 58.13%. The metric compares complete EventTemplate text after [placeholder and whitespace normalization](../logmask_drain/metrics.py). It does not measure redaction or typed span accuracy.
 
-[Previous parser](../benchmarks/boundaries-before.json) · [New parser](../benchmarks/boundaries-results.json) · [Ordering, masks and engines](../benchmarks/boundaries-checks.json)
+[Previous parser](https://github.com/Taz33m/Logmask-Drain/blob/0ad4c46a147c5314f50e4c3af4445de331d73a26/benchmarks/boundaries-before.json) · [New parser](https://github.com/Taz33m/Logmask-Drain/blob/0ad4c46a147c5314f50e4c3af4445de331d73a26/benchmarks/boundaries-results.json) · [Ordering, masks and engines](https://github.com/Taz33m/Logmask-Drain/blob/0ad4c46a147c5314f50e4c3af4445de331d73a26/benchmarks/boundaries-checks.json)
 
 ## Why both modes exist
 
@@ -70,12 +70,12 @@ Use the output shape your workflow needs. Exact text scoring penalizes every ext
 
 | Earlier batch | Mean template match v2 → v3 | BGL v3 | HDFS v3 |
 |---|---:|---:|---:|
-| [32,000 rows](../benchmarks/loghub-results.json) | 40.03% → 42.42% | 80.65% | 0% |
-| [99,221 rows](../benchmarks/extended-results.json) | 79.13% → 79.15% | — | — |
-| [128,154 rows](../benchmarks/unseen-results.json) | 71.52% → 79.39% | 98.29% | 99.80% |
-| [113,884 rows](../benchmarks/transfer-results.json) | 69.62% → 77.48% | 92.84% | 100% |
+| [32,000 rows](https://github.com/Taz33m/Logmask-Drain/blob/0ad4c46a147c5314f50e4c3af4445de331d73a26/benchmarks/loghub-results.json) | 40.03% → 42.42% | 80.65% | 0% |
+| [99,221 rows](https://github.com/Taz33m/Logmask-Drain/blob/0ad4c46a147c5314f50e4c3af4445de331d73a26/benchmarks/extended-results.json) | 79.13% → 79.15% | — | — |
+| [128,154 rows](https://github.com/Taz33m/Logmask-Drain/blob/0ad4c46a147c5314f50e4c3af4445de331d73a26/benchmarks/unseen-results.json) | 71.52% → 79.39% | 98.29% | 99.80% |
+| [113,884 rows](https://github.com/Taz33m/Logmask-Drain/blob/0ad4c46a147c5314f50e4c3af4445de331d73a26/benchmarks/transfer-results.json) | 69.62% → 77.48% | 92.84% | 100% |
 
-The table uses conservative masks, structured rendering and file order. No system's aggregate template score fell in those comparisons. Individual rows can regress. In the 128,154-row batch, retaining the prefix of a numbered log file cost ZooKeeper two matches while address handling gained six. The [Spark and Hadoop checks](../benchmarks/challenges-results.json) and [OpenStack status check](../benchmarks/status.json) were rerun too.
+The table uses conservative masks, structured rendering and file order. No system's aggregate template score fell in those comparisons. Individual rows can regress. In the 128,154-row batch, retaining the prefix of a numbered log file cost ZooKeeper two matches while address handling gained six. The [Spark and Hadoop checks](https://github.com/Taz33m/Logmask-Drain/blob/0ad4c46a147c5314f50e4c3af4445de331d73a26/benchmarks/challenges-results.json) and [OpenStack status check](https://github.com/Taz33m/Logmask-Drain/blob/0ad4c46a147c5314f50e4c3af4445de331d73a26/benchmarks/status.json) were rerun too.
 
 ## What breaks next
 
@@ -85,6 +85,8 @@ The table uses conservative masks, structured rendering and file order. No syste
 - **Mac** scored 12.41% template match despite 90.55% grouping. Quotes and units consumed by masks account for two common failures. Across all systems, 28,924 of 48,440 remaining template misses already have exactly the right group.
 
 ## Reproduce
+
+This page describes v3. Use commit `0ad4c46` to reproduce the historical numbers. The same commands on main compare against [the latest reruns](LITERALS.md#earlier-samples).
 
 Use Python 3.12 with Drain3 0.9.11. Follow the [earlier dataset instructions](LOGHUB_RESULTS.md#reproduce) and [download the four additional archives](EXTRACTION.md#reproduce-the-additional-test). From the repository root, run the [previous file-wide sample](SPARK.md#reproduce) and then the commands below. The baseline command requires Git history.
 
@@ -96,8 +98,8 @@ diff benchmarks/boundaries-checks.json ../checks.json
 
 baseline=$(mktemp -d)
 git archive 02380e1b320ac3ef72f8e87217c25f817dd297b5 logmask_drain benchmarks | tar -x -C "$baseline"
-PYTHONPATH="$baseline" python benchmarks/transfer.py ../loghub-2k ../loghub-extended ../loghub-extra --boundaries --out ../previous.json
+PYTHONPATH="$baseline:$PWD" python benchmarks/transfer.py ../loghub-2k ../loghub-extended ../loghub-extra --boundaries --out ../previous.json
 diff benchmarks/boundaries-before.json ../previous.json
 ```
 
-The [sampler](../benchmarks/transfer.py) verifies archive hashes, reconstructs the previous seed-42 sample, excludes its messages, then uses seed 9173 to sample up to 20,000 rows per archive without replacement. Linux, Proxifier and ZooKeeper had no eligible rows left. We restored file order and checked position digests across versions. Timed batches move cyclic collection outside regex calls and still fail on any runtime timeout. Only aggregates from filtered subsets of LogPAI’s [LogHub 2.0](https://zenodo.org/records/8275861), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), are included.
+The [sampler](https://github.com/Taz33m/Logmask-Drain/blob/0ad4c46a147c5314f50e4c3af4445de331d73a26/benchmarks/transfer.py) verifies archive hashes, reconstructs the previous seed-42 sample, excludes its messages, then uses seed 9173 to sample up to 20,000 rows per archive without replacement. Linux, Proxifier and ZooKeeper had no eligible rows left. We restored file order and checked position digests across versions. Timed batches move cyclic collection outside regex calls and still fail on any runtime timeout. Only aggregates from filtered subsets of LogPAI’s [LogHub 2.0](https://zenodo.org/records/8275861), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), are included.

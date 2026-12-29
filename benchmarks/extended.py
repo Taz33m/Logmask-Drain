@@ -8,7 +8,8 @@ import zipfile
 from pathlib import Path
 
 from benchmarks.loghub import MANIFEST, source
-from logmask_drain.drain_adapter import get_parser
+from benchmarks.timing import timed_batch
+from logmask_drain.drain_adapter import get_parser, parse_masked
 from benchmarks.extraction import compare
 from logmask_drain.mask_bundle import create_mask_bundle
 from logmask_drain.masking import Masker
@@ -48,11 +49,11 @@ def evaluate(path, seen):
         ("series", series_masks, lines[:100]), ("spread", series_masks, spread),
     ]:
         masker = Masker(create_mask_bundle(rules(), sample, backend="rules"))
-        texts = [item.masked for item in masker.mask_lines(lines)]
+        texts = masker.mask_lines(lines)
         if masker.timeout_count:
             raise RuntimeError("Mask timeout")
         for engine in ("simple_drain", "anchored", "structured", "drain3"):
-            parsed = get_parser(engine).parse_all(texts)
+            parsed = parse_masked(get_parser(engine), texts)
             counts = grouping_diagnostics([row.template_hash for row in parsed], labels)
             result[engine + "_" + mode] = {
                 **counts,
@@ -82,7 +83,8 @@ def main():
         path = args.archives / name
         if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
             raise ValueError(f"Unexpected file: {name}")
-        result = evaluate(path, seen)
+        with timed_batch():
+            result = evaluate(path, seen)
         print(path.stem, result["rows"], *(round(v["GA"]*100, 2) for v in result.values() if isinstance(v, dict)), flush=True)
         results[path.stem] = result
     args.out.write_text(json.dumps(results, indent=2) + "\n")

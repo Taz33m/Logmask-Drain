@@ -7,8 +7,8 @@ from pathlib import Path
 
 from benchmarks.extended import read_rows
 from benchmarks.loghub import MANIFEST, source
-from benchmarks.transfer import boundary_sample, exclude_transfer, sample, sources, timed_batch
-from logmask_drain.drain_adapter import get_parser
+from benchmarks.transfer import boundary_sample, exclude_transfer, literal_sample, sample, sources, timed_batch
+from logmask_drain.drain_adapter import get_parser, parse_masked
 from logmask_drain.mask_bundle import create_mask_bundle
 from logmask_drain.masking import Masker
 from logmask_drain.metrics import grouping_diagnostics, normalize_generic_template
@@ -22,7 +22,7 @@ def batches(lines, mode, spread):
     masked = masker.mask_lines(lines)
     if masker.timeout_count:
         raise RuntimeError("Mask timeout")
-    return [r.masked for r in masked], sum(any(v.type == "STATE" for v in r.variables) for r in masked)
+    return masked, sum(any(v.type == "STATE" for v in r.variables) for r in masked)
 
 
 def stress(rows, *, comparison=None, engine="structured"):
@@ -42,7 +42,7 @@ def stress(rows, *, comparison=None, engine="structured"):
         shuffled = order.copy()
         random.Random(42).shuffle(shuffled)
         for key, indices in [("original", order), ("reverse", order[::-1]), ("shuffle42", shuffled)]:
-            parsed = get_parser(engine).parse_all([texts[i] for i in indices])
+            parsed = parse_masked(get_parser(engine), [texts[i] for i in indices])
             counts = grouping_diagnostics([r.template_hash for r in parsed], [events[i] for i in indices])
             matches = [normalize_generic_template(row.template) == truth[i]
                        for i, row in zip(indices, parsed, strict=True)]
@@ -84,18 +84,35 @@ def boundary_checks(root, paths, prior, excluded):
     return results
 
 
+def literal_checks(paths, excluded):
+    previous = exclude_transfer(paths, excluded)
+    # The second file-wide sample exhausted Mac. Keep it separate.
+    results = {"Mac_replay": stress(boundary_sample(paths["Mac"], previous)[0])}
+    fresh = exclude_transfer(paths, previous, boundary_sample)
+    for name in ("Thunderbird", "OpenStack", "OpenSSH", "HealthApp"):
+        batch = literal_sample(paths[name], fresh)[0]
+        results[name + "_fresh"] = stress(batch)
+        if name == "HealthApp":
+            results["HealthApp_series"] = stress(batch, comparison="series")
+    return results
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("small", type=Path)
     parser.add_argument("archives", type=Path)
     parser.add_argument("extra", type=Path)
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--boundaries", action="store_true",
+    options = parser.add_mutually_exclusive_group()
+    options.add_argument("--literals", action="store_true",
+                         help="Test ordering and frequent-event sensitivity on the third file-wide sample.")
+    options.add_argument("--boundaries", action="store_true",
                         help="Compare whole values with component masks and anchored grouping.")
     args = parser.parse_args()
     paths, small, previous, excluded = sources(args.small, args.archives, args.extra)
-    if args.boundaries:
-        results = boundary_checks(args.small, paths, previous, excluded)
+    if args.boundaries or args.literals:
+        results = (literal_checks(paths, excluded) if args.literals else
+                   boundary_checks(args.small, paths, previous, excluded))
         args.out.write_text(json.dumps(results, indent=2) + "\n")
         return
     hadoop = small_rows(args.small, "Hadoop")

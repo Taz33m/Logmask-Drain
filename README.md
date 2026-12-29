@@ -40,6 +40,17 @@ On a fresh sample of 10,000 Spark messages, normalized template accuracy rose fr
 
 To try either engine, add `--engine structured` or `--engine anchored` to **both** parse commands below. Keep the status flag when response codes must stay distinct. Reparse both sides after switching engines or upgrading. Template hashes can change.
 
+### Which service started?
+
+The previous parser grouped 25 starts of one service with 4,205 starts of another. With `--engine structured`, a new service now shows up as a separate event even when the rest of the message looks identical.
+
+```text
+START: proxy pid=<VAR:PID> from=<VAR:IP>
+START: indexer pid=<VAR:PID> from=<VAR:IP>
+```
+
+On 20,000 fresh Thunderbird messages, exact grouping rose from **74.36% to 95.51%**. The renderer also keeps shared punctuation and units such as `ms`. [Run the example and compare Mac, Thunderbird and OpenStack](docs/LITERALS.md).
+
 ### Where does a variable end?
 
 For a batch with changing file numbers and addresses, choose the boundaries that match your task.

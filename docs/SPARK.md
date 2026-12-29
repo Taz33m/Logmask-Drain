@@ -112,7 +112,7 @@ diff benchmarks/challenges-results.json ../challenges.json
 
 baseline=$(mktemp -d)
 git archive 92c4749bc10439e6e3f247465cc514143fd7e1fc logmask_drain benchmarks | tar -x -C "$baseline"
-PYTHONPATH="$baseline" python benchmarks/transfer.py ../loghub-2k ../loghub-extended ../loghub-extra --out ../previous.json
+PYTHONPATH="$baseline:$PWD" python benchmarks/transfer.py ../loghub-2k ../loghub-extended ../loghub-extra --out ../previous.json
 diff benchmarks/transfer-before.json ../previous.json
 ```
 

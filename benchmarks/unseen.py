@@ -7,7 +7,8 @@ from pathlib import Path
 from benchmarks.extended import read_rows
 from benchmarks.extraction import balanced_accuracy, compare
 from benchmarks.loghub import MANIFEST, source
-from logmask_drain.drain_adapter import get_parser
+from benchmarks.timing import timed_batch
+from logmask_drain.drain_adapter import get_parser, parse_masked
 from logmask_drain.mask_bundle import create_mask_bundle
 from logmask_drain.masking import Masker
 from logmask_drain.metrics import grouping_diagnostics, parsing_accuracy_generic
@@ -26,17 +27,17 @@ def evaluate(rows):
     labels = [row["EventId"] for row in rows]
     truth = [row["EventTemplate"] for row in rows]
     masker = Masker(create_mask_bundle(conservative_masks(), lines[:100], backend="rules"))
-    texts = [r.masked for r in masker.mask_lines(lines)]
+    texts = masker.mask_lines(lines)
     if masker.timeout_count:
         raise RuntimeError("Mask timeout")
     result = {"rows": len(rows), "unique_messages": len(set(lines))}
-    before = get_parser("anchored").parse_all(texts)
-    after = get_parser("structured").parse_all(texts)
+    before = parse_masked(get_parser("anchored"), texts)
+    after = parse_masked(get_parser("structured"), texts)
     result["extraction"] = compare(before, after, truth, labels)
     for name, parsed in (
         ("anchored", before), ("structured", after),
-        ("simple_drain", get_parser("simple_drain").parse_all(texts)),
-        ("drain3", get_parser("drain3").parse_all(texts)),
+        ("simple_drain", parse_masked(get_parser("simple_drain"), texts)),
+        ("drain3", parse_masked(get_parser("drain3"), texts)),
     ):
         templates = [row.template for row in parsed]
         counts = grouping_diagnostics([r.template_hash for r in parsed], labels)
@@ -72,7 +73,8 @@ def main():
     results = {}
     for path, cohort in paths:
         rows, skipped = read_rows(path, excluded)
-        result = evaluate(rows) if rows else {"rows": 0}
+        with timed_batch():
+            result = evaluate(rows) if rows else {"rows": 0}
         results[path.stem] = {"cohort": cohort, "excluded_before_cutoff": skipped, **result}
         print(path.stem, len(rows), *(round(result[k]["PA"] * 100, 2) for k in ("anchored", "structured") if rows), flush=True)
     args.out.write_text(json.dumps(results, indent=2) + "\n")

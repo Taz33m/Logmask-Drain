@@ -204,25 +204,25 @@
       "rows": 10000,
       "state_rows": 0,
       "exact_rows": 10000,
-      "matched": 9637,
+      "matched": 9697,
       "other_rows": 1014,
-      "other_matched": 731
+      "other_matched": 791
     },
     "conservative_reverse": {
       "rows": 10000,
       "state_rows": 0,
       "exact_rows": 10000,
-      "matched": 9637,
+      "matched": 9697,
       "other_rows": 1014,
-      "other_matched": 731
+      "other_matched": 791
     },
     "conservative_shuffle42": {
       "rows": 10000,
       "state_rows": 0,
       "exact_rows": 10000,
-      "matched": 9637,
+      "matched": 9697,
       "other_rows": 1014,
-      "other_matched": 731
+      "other_matched": 791
     }
   },
   "Spark_transfer": {

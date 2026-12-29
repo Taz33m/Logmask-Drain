@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Anchored and structured v4 separate service names in lifecycle messages with a process ID. Structured restores consistent quote marks, duration units, path punctuation and bracketed fields. Reparse both batches after upgrading. [Mac, Thunderbird and the eight-system comparison](docs/LITERALS.md).
+
 - Structured v3 recovers shared decimal suffix boundaries and treats a socket address as one slot. Reparse both sides of a comparison after upgrading.
 - Add a `components` mask profile for separate numbered names, path parts, source locations and IPv4 ports. [See the BGL and HDFS results and tradeoffs](docs/BOUNDARIES.md).
 

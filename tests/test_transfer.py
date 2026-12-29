@@ -73,3 +73,19 @@ def test_component_comparison_separates_masks_from_engines():
             assert method["conservative_" + order]["matched"] == 0
             assert method["components_" + order]["matched"] == 3
             assert method["components_" + order]["exact_rows"] == 3
+
+
+def test_third_sample_removes_second_round_globally():
+    previous = {"small", "first"}
+    paths = {"A": "a", "B": "b"}
+
+    def second(path, excluded):
+        assert excluded == previous
+        return [{"Content": path + "-second"}], 1, "test"
+
+    excluded = transfer.exclude_transfer(paths, previous, second)
+    records = [(x, "X", "event") for x in ["first", "b-second", "small", "a-second", "new"]]
+    rows, eligible, _ = transfer.reservoir(records, excluded, seed=7411)
+    assert eligible == 1
+    assert [r["Content"] for r in rows] == ["new"]
+    assert previous == {"small", "first"}

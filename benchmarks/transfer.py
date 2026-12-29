@@ -1,17 +1,16 @@
-"""Measure transfer on a seeded, file-wide sample outside all three prior cohorts."""
+"""Measure transfer on a seeded, file-wide sample outside the selected prior cohorts."""
 import argparse
 import csv
-import gc
 import hashlib
 import io
 import json
 import random
 import zipfile
-from contextlib import contextmanager
 from pathlib import Path
 
 from benchmarks.extended import read_rows
 from benchmarks.loghub import MANIFEST, source
+from benchmarks.timing import timed_batch
 from benchmarks.unseen import checked, evaluate
 from logmask_drain.drain_adapter import get_parser
 
@@ -73,27 +72,19 @@ def boundary_sample(path, excluded):
     return sample(path, excluded, limit=20000, seed=9173)
 
 
-def exclude_transfer(paths, excluded):
-    """Remove every message seen in the first file-wide sample, across systems."""
+def literal_sample(path, excluded):
+    return sample(path, excluded, limit=20000, seed=7411)
+
+
+def exclude_transfer(paths, excluded, select=None):
+    """Remove every message seen in a previous file-wide sample, across systems."""
+    if select is None:
+        select = sample
     combined = excluded.copy()
     for path in paths.values():
-        rows, _, _ = sample(path, excluded)
+        rows, _, _ = select(path, excluded)
         combined.update(row["Content"] for row in rows)
     return combined
-
-
-@contextmanager
-def timed_batch():
-    # After streaming millions of CSV records a cyclic collection inside a
-    # regex call can exhaust its 10 ms budget. Keep that budget unchanged.
-    enabled = gc.isenabled()
-    gc.collect()
-    gc.disable()
-    try:
-        yield
-    finally:
-        if enabled:
-            gc.enable()
 
 
 def score(rows):
@@ -109,14 +100,20 @@ def main():
     parser.add_argument("archives", type=Path)
     parser.add_argument("extra", type=Path)
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--boundaries", action="store_true",
+    cohorts = parser.add_mutually_exclusive_group()
+    cohorts.add_argument("--literals", action="store_true",
+                         help="Exclude both previous file-wide samples before selecting new messages.")
+    cohorts.add_argument("--boundaries", action="store_true",
                         help="Exclude the previous file-wide sample, then take up to 20,000 new rows per archive.")
     args = parser.parse_args()
     paths, _, _, excluded = sources(args.small, args.archives, args.extra)
     select = sample
-    if args.boundaries:
+    if args.boundaries or args.literals:
         excluded = exclude_transfer(paths, excluded)
         select = boundary_sample
+    if args.literals:
+        excluded = exclude_transfer(paths, excluded, boundary_sample)
+        select = literal_sample
     results = {"versions": {name: get_parser(name).engine_version for name in ("anchored", "structured")},
                "systems": {}}
     for name, path in paths.items():

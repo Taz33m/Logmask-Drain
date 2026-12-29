@@ -1,0 +1,182 @@
+{
+  "Mac_replay": {
+    "conservative_original": {
+      "rows": 14005,
+      "state_rows": 0,
+      "exact_rows": 12681,
+      "matched": 7054,
+      "other_rows": 10045,
+      "other_matched": 3094
+    },
+    "conservative_reverse": {
+      "rows": 14005,
+      "state_rows": 0,
+      "exact_rows": 12681,
+      "matched": 7054,
+      "other_rows": 10045,
+      "other_matched": 3094
+    },
+    "conservative_shuffle42": {
+      "rows": 14005,
+      "state_rows": 0,
+      "exact_rows": 12699,
+      "matched": 7054,
+      "other_rows": 10045,
+      "other_matched": 3094
+    }
+  },
+  "Thunderbird_fresh": {
+    "conservative_original": {
+      "rows": 20000,
+      "state_rows": 0,
+      "exact_rows": 19101,
+      "matched": 15021,
+      "other_rows": 7664,
+      "other_matched": 2685
+    },
+    "conservative_reverse": {
+      "rows": 20000,
+      "state_rows": 0,
+      "exact_rows": 19101,
+      "matched": 15021,
+      "other_rows": 7664,
+      "other_matched": 2685
+    },
+    "conservative_shuffle42": {
+      "rows": 20000,
+      "state_rows": 0,
+      "exact_rows": 19101,
+      "matched": 15021,
+      "other_rows": 7664,
+      "other_matched": 2685
+    }
+  },
+  "OpenStack_fresh": {
+    "conservative_original": {
+      "rows": 20000,
+      "state_rows": 0,
+      "exact_rows": 19456,
+      "matched": 17371,
+      "other_rows": 7450,
+      "other_matched": 4821
+    },
+    "conservative_reverse": {
+      "rows": 20000,
+      "state_rows": 0,
+      "exact_rows": 19456,
+      "matched": 17371,
+      "other_rows": 7450,
+      "other_matched": 4821
+    },
+    "conservative_shuffle42": {
+      "rows": 20000,
+      "state_rows": 0,
+      "exact_rows": 19456,
+      "matched": 17371,
+      "other_rows": 7450,
+      "other_matched": 4821
+    }
+  },
+  "OpenSSH_fresh": {
+    "conservative_original": {
+      "rows": 20000,
+      "state_rows": 0,
+      "exact_rows": 19996,
+      "matched": 16179,
+      "other_rows": 2921,
+      "other_matched": 2905
+    },
+    "conservative_reverse": {
+      "rows": 20000,
+      "state_rows": 0,
+      "exact_rows": 19996,
+      "matched": 16179,
+      "other_rows": 2921,
+      "other_matched": 2905
+    },
+    "conservative_shuffle42": {
+      "rows": 20000,
+      "state_rows": 0,
+      "exact_rows": 19996,
+      "matched": 16179,
+      "other_rows": 2921,
+      "other_matched": 2905
+    }
+  },
+  "HealthApp_fresh": {
+    "conservative_original": {
+      "rows": 20000,
+      "state_rows": 0,
+      "exact_rows": 12066,
+      "matched": 10948,
+      "other_rows": 11180,
+      "other_matched": 6534
+    },
+    "conservative_reverse": {
+      "rows": 20000,
+      "state_rows": 0,
+      "exact_rows": 12066,
+      "matched": 10948,
+      "other_rows": 11180,
+      "other_matched": 6534
+    },
+    "conservative_shuffle42": {
+      "rows": 20000,
+      "state_rows": 0,
+      "exact_rows": 12066,
+      "matched": 10948,
+      "other_rows": 11180,
+      "other_matched": 6534
+    }
+  },
+  "HealthApp_series": {
+    "conservative_original": {
+      "rows": 20000,
+      "state_rows": 0,
+      "exact_rows": 12066,
+      "matched": 10948,
+      "other_rows": 11180,
+      "other_matched": 6534
+    },
+    "conservative_reverse": {
+      "rows": 20000,
+      "state_rows": 0,
+      "exact_rows": 12066,
+      "matched": 10948,
+      "other_rows": 11180,
+      "other_matched": 6534
+    },
+    "conservative_shuffle42": {
+      "rows": 20000,
+      "state_rows": 0,
+      "exact_rows": 12066,
+      "matched": 10948,
+      "other_rows": 11180,
+      "other_matched": 6534
+    },
+    "series_original": {
+      "rows": 20000,
+      "state_rows": 0,
+      "exact_rows": 16472,
+      "matched": 15354,
+      "other_rows": 11180,
+      "other_matched": 6534
+    },
+    "series_reverse": {
+      "rows": 20000,
+      "state_rows": 0,
+      "exact_rows": 16472,
+      "matched": 15354,
+      "other_rows": 11180,
+      "other_matched": 6534
+    },
+    "series_shuffle42": {
+      "rows": 20000,
+      "state_rows": 0,
+      "exact_rows": 16472,
+      "matched": 15354,
+      "other_rows": 11180,
+      "other_matched": 6534
+    }
+  }
+}

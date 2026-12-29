@@ -142,7 +142,7 @@
       "both_correct": 4998,
       "both_wrong": 3103,
       "wrong_in_exact_groups": 2055,
-      "changed_rows": 2514
+      "changed_rows": 3905
     },
     "anchored": {
       "exact_rows": 8947,
@@ -335,12 +335,12 @@
     "rows": 10000,
     "unique_messages": 8322,
     "extraction": {
-      "gained": 1562,
+      "gained": 3626,
       "lost": 15,
       "both_correct": 328,
-      "both_wrong": 8095,
-      "wrong_in_exact_groups": 7054,
-      "changed_rows": 8365
+      "both_wrong": 6031,
+      "wrong_in_exact_groups": 4990,
+      "changed_rows": 8492
     },
     "anchored": {
       "exact_rows": 8944,
@@ -364,9 +364,9 @@
       "predicted_groups": 214,
       "true_groups": 211,
       "GA": 0.8944,
-      "PA": 0.189,
-      "PA_event": 0.1943127962085308,
-      "PA_message": 0.1879355924056717
+      "PA": 0.3954,
+      "PA_event": 0.23222748815165878,
+      "PA_message": 0.35712569093967794
     },
     "simple_drain": {
       "exact_rows": 5285,
@@ -467,12 +467,12 @@
     "rows": 10000,
     "unique_messages": 9659,
     "extraction": {
-      "gained": 6312,
+      "gained": 6860,
       "lost": 0,
       "both_correct": 1908,
-      "both_wrong": 1780,
-      "wrong_in_exact_groups": 1506,
-      "changed_rows": 6722
+      "both_wrong": 1232,
+      "wrong_in_exact_groups": 958,
+      "changed_rows": 7270
     },
     "anchored": {
       "exact_rows": 9726,
@@ -496,9 +496,9 @@
       "predicted_groups": 27,
       "true_groups": 28,
       "GA": 0.9726,
-      "PA": 0.822,
-      "PA_event": 0.5,
-      "PA_message": 0.815715912620354
+      "PA": 0.8768,
+      "PA_event": 0.6428571428571429,
+      "PA_message": 0.8724505642406046
     },
     "simple_drain": {
       "exact_rows": 815,
@@ -736,12 +736,12 @@
     "rows": 10000,
     "unique_messages": 8582,
     "extraction": {
-      "gained": 9188,
+      "gained": 9248,
       "lost": 0,
       "both_correct": 449,
-      "both_wrong": 363,
-      "wrong_in_exact_groups": 363,
-      "changed_rows": 9413
+      "both_wrong": 303,
+      "wrong_in_exact_groups": 303,
+      "changed_rows": 9473
     },
     "anchored": {
       "exact_rows": 10000,
@@ -765,9 +765,9 @@
       "predicted_groups": 94,
       "true_groups": 94,
       "GA": 1.0,
-      "PA": 0.9637,
-      "PA_event": 0.6063829787234043,
-      "PA_message": 0.9670240037287345
+      "PA": 0.9697,
+      "PA_event": 0.6170212765957447,
+      "PA_message": 0.9735492892099744
     },
     "simple_drain": {
       "exact_rows": 825,
@@ -802,38 +802,38 @@
     "rows": 10000,
     "unique_messages": 1963,
     "extraction": {
-      "gained": 1503,
+      "gained": 1691,
       "lost": 26,
       "both_correct": 1813,
-      "both_wrong": 6658,
-      "wrong_in_exact_groups": 5300,
+      "both_wrong": 6470,
+      "wrong_in_exact_groups": 5142,
       "changed_rows": 4473
     },
     "anchored": {
-      "exact_rows": 8275,
-      "merged_rows": 652,
-      "split_rows": 1140,
-      "both_rows": 67,
-      "exact_groups": 331,
-      "predicted_groups": 400,
+      "exact_rows": 8319,
+      "merged_rows": 625,
+      "split_rows": 1096,
+      "both_rows": 40,
+      "exact_groups": 333,
+      "predicted_groups": 399,
       "true_groups": 367,
-      "GA": 0.8275,
+      "GA": 0.8319,
       "PA": 0.1839,
       "PA_event": 0.24176593371567087,
       "PA_message": 0.22567498726439122
     },
     "structured": {
-      "exact_rows": 8275,
-      "merged_rows": 652,
-      "split_rows": 1140,
-      "both_rows": 67,
-      "exact_groups": 331,
-      "predicted_groups": 400,
+      "exact_rows": 8319,
+      "merged_rows": 625,
+      "split_rows": 1096,
+      "both_rows": 40,
+      "exact_groups": 333,
+      "predicted_groups": 399,
       "true_groups": 367,
-      "GA": 0.8275,
-      "PA": 0.3316,
-      "PA_event": 0.3214389582388317,
-      "PA_message": 0.31023942944472743
+      "GA": 0.8319,
+      "PA": 0.3504,
+      "PA_event": 0.33043078385191066,
+      "PA_message": 0.37238920020376975
     },
     "simple_drain": {
       "exact_rows": 2369,
