@@ -78,10 +78,10 @@ def test_protected_fields_spans_and_hashes_survive_rendering():
         assert row.template == "fetch page.<*> from <*> status=ok.1"
         assert row.template_id == hash_template_id(template_hash(row.template))
         assert [v.type for v in row.variables] == ["IP"]
-        assert row.parser.engine_version == "4"
+        assert row.parser.engine_version == "5"
     old = [r.model_copy(deep=True) for r in rows]
     for row in old:
-        row.parser.engine_version = "3"
+        row.parser.engine_version = "4"
     assert "parser_or_masks_changed" in drift_report(old, rows)["comparison_warnings"]
 
 

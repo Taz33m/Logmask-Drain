@@ -8,6 +8,7 @@ from importlib import metadata
 from typing import Any
 
 from .extraction import CALL_START, SIZE_UNIT, refine
+from .fields import prepare_fields
 from .models import MaskedLine
 from .syntax import syntax_hints
 from .template_id import format_template_id, hash_template_id, normalize_template, template_hash
@@ -201,7 +202,7 @@ class AnchoredDrain(SimpleDrain):
     """Require positive literal evidence, even after a cluster generalizes."""
 
     engine = "anchored"
-    engine_version = "4"
+    engine_version = "5"
 
     @staticmethod
     def _bucket_key(tokens: list[str], partition: tuple) -> tuple:
@@ -212,11 +213,23 @@ class AnchoredDrain(SimpleDrain):
             raise ValueError("anchored requires a similarity threshold in (0, 1]")
         super().__init__(similarity_threshold=similarity_threshold)
 
+    def _cluster_fields(
+        self, lines: list[str], template_id_mode: str, partitions: list[tuple] | None,
+    ) -> tuple[list[str], list[TemplateAssignment]]:
+        prepared, keys = prepare_fields(lines, partitions)
+        return prepared, super().parse_all(prepared, template_id_mode=template_id_mode, partitions=keys)
+
+    def parse_all(
+        self, lines: list[str], *, template_id_mode: str = "sequential",
+        partitions: list[tuple] | None = None,
+    ) -> list[TemplateAssignment]:
+        return self._cluster_fields(lines, template_id_mode, partitions)[1]
+
     @staticmethod
     def _similarity(template_tokens: list[str], tokens: list[str]) -> float:
         if len(template_tokens) != len(tokens):
             return 0.0
-        if not tokens:
+        if template_tokens == tokens:
             return 1.0
         matches = 0
         previous_word_changed = False
@@ -255,14 +268,14 @@ class StructuredDrain(AnchoredDrain):
     """Batch-only refinement. Cluster first, then recover variable boundaries."""
 
     engine = "structured"
-    engine_version = "4"
+    engine_version = "5"
 
     def parse_all(
         self, lines: list[str], *, template_id_mode: str = "sequential",
         partitions: list[tuple] | None = None,
         hints: list[dict[int, str]] | None = None,
     ) -> list[TemplateAssignment]:
-        assignments = super().parse_all(lines, template_id_mode=template_id_mode, partitions=partitions)
+        lines, assignments = self._cluster_fields(lines, template_id_mode, partitions)
         rendered = refine(lines, [item.template for item in assignments], partitions, hints)
         for item in assignments:
             template = rendered[item.template]
