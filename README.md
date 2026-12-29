@@ -4,37 +4,33 @@
 
 # Logmask-Drain
 
-**CPU-first log parsing with validated regex mask bundles and deterministic Drain-style templates.**
+**Group noisy logs without losing the response code.**
 
-> Use the model once. Parse locally forever.
-
-<p>
-  <a href="https://github.com/Taz33m/Logmask-Drain/actions/workflows/ci.yml">
-    <img alt="CI" src="https://github.com/Taz33m/Logmask-Drain/actions/workflows/ci.yml/badge.svg">
-  </a>
-  <img alt="Python 3.11+" src="https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white">
-  <img alt="Version 0.7.0" src="https://img.shields.io/badge/version-0.7.0-blue">
-  <img alt="License MIT" src="https://img.shields.io/badge/license-MIT-green">
-  <img alt="CPU first" src="https://img.shields.io/badge/CPU--first-success">
-  <img alt="Network free default" src="https://img.shields.io/badge/network--free-default-success">
-  <img alt="LLM optional" src="https://img.shields.io/badge/LLM-optional-7C3AED">
-</p>
-
-<p>
-  <a href="https://youtu.be/2YwAi0M_Jps"><b>Watch the 90-second demo</b></a>
-  ·
-  <a href="https://arxiv.org/abs/2604.20553"><b>DeepParse paper</b></a>
-  ·
-  <a href="docs/BENCHMARK_MATRIX.md"><b>Benchmark matrix</b></a>
-  ·
-  <a href="docs/ROADMAP.md"><b>Roadmap</b></a>
-</p>
+[Try the comparison](https://taz33m.github.io/Logmask-Drain/) · [Reproduce the OpenStack result](docs/STATUS.md) · [Video walkthrough](https://youtu.be/2YwAi0M_Jps) · [Agent workflow](skills/log-template-drift/SKILL.md)
 
 </div>
 
-Logmask-Drain turns unstable values such as request IDs, IPs, paths, UUIDs,
-and timestamps into typed placeholders before Drain-style parsing. The same
-event becomes one stable template instead of many fragmented ones.
+Yesterday the orders service returned 200 and 404. Today it returns 200 and 500. The dashboard still shows two templates. **Which one changed?**
+
+[![Compare two batches of synthetic requests and inspect the first changed response](assets/comparison.png)](https://taz33m.github.io/Logmask-Drain/)
+
+On [1,017 OpenStack requests](docs/STATUS.md), default SimpleDrain grouped every 404 with successful responses. Adding `--preserve-field status` separated all 41 while keeping four templates. This benchmark measures whether response codes stay distinct.
+
+## Compare your logs locally
+
+Python 3.11 or newer. The default rules run on CPU without a network connection, model or API key. Use two plain-text batches with a status field on every line.
+
+```sh
+python -m pip install "git+https://github.com/Taz33m/Logmask-Drain.git"
+logmask synthesize before.log --backend rules --out masks.json
+logmask parse before.log --masks masks.json --preserve-field status --strict-runtime --out before.jsonl
+logmask parse after.log --masks masks.json --preserve-field status --strict-runtime --out after.jsonl
+logmask drift before.jsonl after.jsonl --fail-on-new
+```
+
+The comparison reports new and removed template counts and the first affected row for each top new template. Exit 1 flags a new template. Exit 2 can indicate incompatible inputs. A spike in familiar errors alone will pass. [Field syntax, exit codes and limits](docs/STATUS.md).
+
+**Keep parsed files private.** JSONL includes original lines and extracted values. Masking helps group events. The files still contain sensitive data.
 
 ## 10-Second Example
 
@@ -63,13 +59,7 @@ Deterministic JSONL output:
 Default workflow: **no GPU, no model download, no API key, and no network
 access at runtime.**
 
-## Install
-
-From GitHub:
-
-```bash
-python -m pip install "git+https://github.com/Taz33m/Logmask-Drain.git"
-```
+## Development install
 
 From a local checkout:
 

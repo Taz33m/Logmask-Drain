@@ -225,15 +225,39 @@ def unmasked_high_cardinality_token_rate(lines: list[ParsedLine]) -> float:
 def drift_report(old: list[ParsedLine], new: list[ParsedLine]) -> dict[str, Any]:
     old_summary = summarize_parsed(old)
     new_summary = summarize_parsed(new)
+    def settings(row: ParsedLine) -> tuple:
+        meta = row.parser
+        return (meta.engine, meta.engine_version, meta.tokenizer_version, meta.similarity_threshold,
+                meta.runtime_mask_sha256, tuple(sorted(meta.preserve_fields)))
+
+    reasons = []
+    if not old or not new:
+        reasons.append("empty_batch")
+    if len({settings(r) for batch in (old, new) for r in batch}) > 1:
+        reasons.append("parser_or_masks_changed")
+    if any(r.parser.runtime_timeout_count for batch in (old, new) for r in batch):
+        reasons.append("mask_timeout")
     old_hashes = set(_distribution(old))
     new_hashes = _distribution(new)
     new_template_lines = sum(count for key, count in new_hashes.items() if key not in old_hashes)
+    first = {}
+    for number, row in enumerate(new, 1):
+        if row.template_hash not in old_hashes:
+            first.setdefault(row.template_hash, number)
     variable_keys = set(old_summary["variables_by_type"]) | set(new_summary["variables_by_type"])
     variable_delta = {
         key: new_summary["variables_by_type"].get(key, 0) - old_summary["variables_by_type"].get(key, 0)
         for key in sorted(variable_keys)
     }
     return {
+        "comparison_warnings": reasons,
+        "new_template_count": len(first),
+        "removed_template_count": len(old_hashes - new_hashes.keys()),
+        "new_template_lines": new_template_lines,
+        "top_new_templates": [
+            {"template_hash": key, "count": new_hashes[key], "first_row": first[key]}
+            for key in sorted(first, key=lambda k: (-new_hashes[k], first[k]))[:10]
+        ],
         "new_template_rate": new_template_lines / len(new) if new else 0.0,
         "singleton_template_rate_old": old_summary["singleton_template_count"] / len(old) if old else 0.0,
         "singleton_template_rate_new": new_summary["singleton_template_count"] / len(new) if new else 0.0,

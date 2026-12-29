@@ -513,6 +513,9 @@ def parse(
         "--template-id-mode",
         help="sequential or hash. Hash mode is stable across input order/shards.",
     ),
+    preserve_field: Optional[list[str]] = typer.Option(
+        None, "--preserve-field", help="Keep distinct values of a required field separate. Repeat for more fields.",
+    ),
     strict_runtime: bool = typer.Option(
         False,
         "--strict-runtime",
@@ -530,6 +533,7 @@ def parse(
             similarity_threshold=similarity_threshold,
             template_id_mode=template_id_mode,
             strict_runtime=strict_runtime,
+            preserve_fields=tuple(preserve_field or ()),
         )
     except (RuntimeError, ValueError) as exc:
         raise typer.BadParameter(str(exc)) from exc
@@ -1032,12 +1036,18 @@ def inspect(
 def drift(
     old: Path = typer.Argument(..., help="Older parsed JSONL."),
     new: Path = typer.Argument(..., help="Newer parsed JSONL."),
+    fail_on_new: bool = typer.Option(False, "--fail-on-new", help="Exit 1 for new templates, 2 for unreliable comparisons."),
     out: Optional[Path] = typer.Option(None, "--out"),
 ) -> None:
     report_data = drift_report(load_parsed_jsonl(old), load_parsed_jsonl(new))
     if out is not None:
         save_json(out, report_data)
     console.print_json(json.dumps(report_data))
+    if fail_on_new:
+        if report_data["comparison_warnings"]:
+            raise typer.Exit(code=2)
+        if report_data["new_template_count"]:
+            raise typer.Exit(code=1)
 
 
 @app.command("diff-masks")

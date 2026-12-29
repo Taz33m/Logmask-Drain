@@ -1,0 +1,39 @@
+{
+  "sha256": "ecc88e7909777181824260e9bdacd1469bd24d55131d6fc14e9c8c17edc49ff0",
+  "total": 2000,
+  "included": 1017,
+  "statuses": {
+    "200": 933,
+    "204": 22,
+    "404": 41,
+    "202": 21
+  },
+  "forward": {
+    "default": {
+      "templates": 1,
+      "mixed_templates": 1,
+      "404s_grouped_with_2xx": 41,
+      "lines_with_literal_status": 0
+    },
+    "protected": {
+      "templates": 4,
+      "mixed_templates": 0,
+      "404s_grouped_with_2xx": 0,
+      "lines_with_literal_status": 1017
+    }
+  },
+  "reverse": {
+    "default": {
+      "templates": 1,
+      "mixed_templates": 1,
+      "404s_grouped_with_2xx": 41,
+      "lines_with_literal_status": 0
+    },
+    "protected": {
+      "templates": 4,
+      "mixed_templates": 0,
+      "404s_grouped_with_2xx": 0,
+      "lines_with_literal_status": 1017
+    }
+  }
+}

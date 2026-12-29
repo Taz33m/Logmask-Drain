@@ -44,7 +44,7 @@ class SimpleDrain:
 
     def __init__(self, *, similarity_threshold: float = 0.4):
         self.similarity_threshold = similarity_threshold
-        self._clusters_by_length: dict[int, list[_Cluster]] = {}
+        self._buckets: dict[tuple, list[_Cluster]] = {}
         self._clusters: list[_Cluster] = []
 
     @staticmethod
@@ -71,8 +71,7 @@ class SimpleDrain:
                 merged.append("<*>")
         return merged
 
-    def _best_cluster(self, tokens: list[str]) -> _Cluster | None:
-        candidates = self._clusters_by_length.get(len(tokens), [])
+    def _best_cluster(self, tokens: list[str], candidates: list[_Cluster]) -> _Cluster | None:
         best: _Cluster | None = None
         best_score = -1.0
         for cluster in candidates:
@@ -84,18 +83,25 @@ class SimpleDrain:
             return best
         return None
 
-    def parse_all(self, lines: list[str], *, template_id_mode: str = "sequential") -> list[TemplateAssignment]:
+    def parse_all(
+        self, lines: list[str], *, template_id_mode: str = "sequential",
+        partitions: list[tuple] | None = None,
+    ) -> list[TemplateAssignment]:
+        if partitions is not None and len(partitions) != len(lines):
+            raise ValueError("Each line must have one partition key")
         if template_id_mode not in {"sequential", "hash"}:
             raise ValueError("template_id_mode must be 'sequential' or 'hash'")
 
         line_to_cluster: list[_Cluster] = []
         for line_index, line in enumerate(lines):
             tokens = tokenize_whitespace_v1(line)
-            cluster = self._best_cluster(tokens)
+            key = (len(tokens), partitions[line_index] if partitions is not None else ())
+            candidates = self._buckets.setdefault(key, [])
+            cluster = self._best_cluster(tokens, candidates)
             if cluster is None:
                 cluster = _Cluster(index=len(self._clusters) + 1, template_tokens=tokens)
                 self._clusters.append(cluster)
-                self._clusters_by_length.setdefault(len(tokens), []).append(cluster)
+                candidates.append(cluster)
             else:
                 cluster.template_tokens = self._merge(cluster.template_tokens, tokens)
             cluster.line_indices.append(line_index)

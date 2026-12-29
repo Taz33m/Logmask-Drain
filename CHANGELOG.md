@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- SimpleDrain supports repeated `--preserve-field` options. Old JSONL remains readable. Protected parses add `parser.preserve_fields` to the output.
+- Drift reports identify added and removed templates, expose comparison warnings and support `--fail-on-new`.
+- Newly synthesized conservative bundles recognize plain `user=` and `username=` assignments. Existing saved bundles stay unchanged.
+
 ## v0.7.0 - 2026-04-30
 
 Reproducibility benchmark layer release.

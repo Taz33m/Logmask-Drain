@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
 from .drain_adapter import get_parser
@@ -22,6 +23,26 @@ class ParseDiagnostics:
         return f"{self.runtime_timeout_count} runtime regex timeout(s)" + (f" ({mask_summary})" if mask_summary else "")
 
 
+def _field_key(text: str, fields: tuple[str, ...], line: int) -> tuple:
+    """Keep token positions as well as values so merging cannot erase a moved field."""
+    tokens = text.split()
+    key = []
+    for field in fields:
+        hits = []
+        for pos, token in enumerate(tokens):
+            for prefix in (field + "=", field + ":"):
+                if not token.startswith(prefix):
+                    continue
+                value = token[len(prefix):]
+                if not value and prefix.endswith(":") and pos + 1 < len(tokens):
+                    value = tokens[pos + 1]
+                hits.append((pos, token, value))
+        if len(hits) != 1 or not re.fullmatch(r"[A-Za-z0-9_.+-]+", hits[0][2]):
+            raise ValueError(f"Line {line}: expected exactly one plain, unmasked {field} field")
+        key.append(hits[0])
+    return tuple(key)
+
+
 def parse_lines_with_diagnostics(
     lines: list[str],
     bundle: MaskBundle,
@@ -30,6 +51,7 @@ def parse_lines_with_diagnostics(
     similarity_threshold: float = 0.4,
     template_id_mode: str = "sequential",
     strict_runtime: bool = False,
+    preserve_fields: tuple[str, ...] = (),
 ) -> tuple[list[ParsedLine], ParseDiagnostics]:
     masker = Masker(bundle)
     masked_lines = masker.mask_lines(lines)
@@ -42,10 +64,28 @@ def parse_lines_with_diagnostics(
             f"{diagnostics.timeout_summary()}; re-run without --strict-runtime to allow under-masked lines."
         )
 
+    fields = tuple(sorted(set(preserve_fields)))
+    if fields and engine != "simple_drain":
+        raise ValueError("--preserve-field requires simple_drain")
+    if any(not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_.-]*", f) for f in fields):
+        raise ValueError("Invalid field name")
     parser = get_parser(engine, similarity_threshold=similarity_threshold)
-    assignments = parser.parse_all([line.masked for line in masked_lines], template_id_mode=template_id_mode)
+    texts = [line.masked for line in masked_lines]
+    if fields:
+        partitions = []
+        for number, row in enumerate(masked_lines, 1):
+            raw = _field_key(row.raw, fields, number)
+            masked = _field_key(row.masked, fields, number)
+            # Other masks can collapse several words, shifting token positions.
+            if any(a[1:] != b[1:] for a, b in zip(raw, masked)):
+                raise ValueError(f"Line {number}: a mask changed a preserved field")
+            partitions.append(masked)
+        assignments = parser.parse_all(texts, template_id_mode=template_id_mode, partitions=partitions)
+    else:
+        assignments = parser.parse_all(texts, template_id_mode=template_id_mode)
     metadata = ParserMetadata(
         engine=parser.engine,
+        preserve_fields=list(fields),
         engine_version=parser.engine_version,
         similarity_threshold=similarity_threshold,
         tokenizer_version=parser.tokenizer_version,
@@ -78,11 +118,13 @@ def parse_lines(
     engine: str = "simple_drain",
     similarity_threshold: float = 0.4,
     template_id_mode: str = "sequential",
+    preserve_fields: tuple[str, ...] = (),
 ) -> list[ParsedLine]:
     parsed, _diagnostics = parse_lines_with_diagnostics(
         lines,
         bundle,
         engine=engine,
+        preserve_fields=preserve_fields,
         similarity_threshold=similarity_threshold,
         template_id_mode=template_id_mode,
     )

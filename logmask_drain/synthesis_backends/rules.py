@@ -81,6 +81,15 @@ def conservative_masks() -> list[MaskSpec]:
             priority=98,
         ),
         MaskSpec(
+            name="username_assignment",
+            type="USERNAME",
+            pattern=r"(?<!\S)user(?:name)?=([A-Za-z_][A-Za-z0-9_.-]*)(?=\s|$)",
+            value_group=1,
+            replacement="<VAR:USERNAME>",
+            priority=97,
+            flags=["IGNORECASE"],
+        ),
+        MaskSpec(
             name="path_assignment",
             type="PATH",
             pattern=r"\b(?:path|filepath|file)[=:]\s*([A-Za-z]:\\[^\s]+|/[^\s]+)",
