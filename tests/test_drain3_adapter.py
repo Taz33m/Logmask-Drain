@@ -125,3 +125,13 @@ def test_cli_parse_with_drain3_records_engine_metadata(monkeypatch, tmp_path):
     assert rows[0].parser.engine_version == "0.9.fake"
     assert rows[0].parser.tokenizer_version == "drain3_default_v1"
     assert rows[0].parser.template_id_mode == "hash"
+
+
+def test_drain3_batch_assignments_use_final_templates(monkeypatch):
+    install_fake_drain3(monkeypatch)
+    snapshots = iter(["job 123 started", "job <*> started"])
+    monkeypatch.setattr(FakeTemplateMiner, "add_log_message",
+                        lambda self, line: {"cluster_id": 1, "template_mined": next(snapshots)})
+    rows = drain_adapter.get_parser("drain3").parse_all(["job 123 started", "job 456 started"], template_id_mode="hash")
+    assert rows[0] == rows[1]
+    assert rows[0].template == "job <*> started"

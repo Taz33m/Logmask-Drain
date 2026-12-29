@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections import defaultdict
+from collections import Counter
 from collections.abc import Mapping
 from typing import Any
 
@@ -53,23 +53,36 @@ def parsing_accuracy_typed(predicted: list[str], truth: list[str]) -> float:
     return correct / len(truth)
 
 
-def grouping_accuracy_exact(predicted_clusters: list[str], truth_clusters: list[str]) -> float:
-    if len(predicted_clusters) != len(truth_clusters):
+def grouping_diagnostics(predicted: list[str], truth: list[str]) -> dict[str, int]:
+    """Count affected rows without enumerating pairs or disclosing line content."""
+    if len(predicted) != len(truth):
         raise ValueError("predicted and truth lengths differ")
-    if not truth_clusters:
-        return 0.0
+    cells = Counter(zip(predicted, truth))
+    predicted_sizes = Counter(predicted)
+    truth_sizes = Counter(truth)
+    exact = merged = split = both = groups = 0
+    for (cluster, event), count in cells.items():
+        # The intersection is the entire group on each side iff both sets agree.
+        mixes_events = predicted_sizes[cluster] > count
+        fragments_event = truth_sizes[event] > count
+        if mixes_events:
+            merged += count
+        if fragments_event:
+            split += count
+        if mixes_events and fragments_event:
+            both += count
+        if not mixes_events and not fragments_event:
+            exact += count
+            groups += 1
+    return {
+        "exact_rows": exact, "merged_rows": merged, "split_rows": split, "both_rows": both,
+        "exact_groups": groups, "predicted_groups": len(predicted_sizes), "true_groups": len(truth_sizes),
+    }
 
-    predicted_sets: dict[str, set[int]] = defaultdict(set)
-    truth_sets: dict[str, set[int]] = defaultdict(set)
-    for index, (predicted, truth) in enumerate(zip(predicted_clusters, truth_clusters)):
-        predicted_sets[predicted].add(index)
-        truth_sets[truth].add(index)
 
-    correct = 0
-    for index, (predicted, truth) in enumerate(zip(predicted_clusters, truth_clusters)):
-        if predicted_sets[predicted] == truth_sets[truth]:
-            correct += 1
-    return correct / len(truth_clusters)
+def grouping_accuracy_exact(predicted_clusters: list[str], truth_clusters: list[str]) -> float:
+    counts = grouping_diagnostics(predicted_clusters, truth_clusters)
+    return counts["exact_rows"] / len(truth_clusters) if truth_clusters else 0.0
 
 
 def _span_data(span: Any) -> Mapping[str, Any]:

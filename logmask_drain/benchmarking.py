@@ -15,7 +15,7 @@ from .drain_adapter import get_parser
 from .io import load_mask_bundle, runtime_mask_sha256, sha256_text
 from .mask_bundle import create_mask_bundle, utc_now_iso
 from .metrics import (
-    grouping_accuracy_exact,
+    grouping_diagnostics,
     parsing_accuracy_generic,
     parsing_accuracy_typed,
 )
@@ -57,6 +57,9 @@ class MatrixMethodSpec:
 
 
 METHOD_SPECS: dict[str, MatrixMethodSpec] = {
+    "anchored_raw": MatrixMethodSpec("anchored_raw", "anchored", "none", "raw"),
+    "builtin_anchored": MatrixMethodSpec("builtin_anchored", "anchored", "rules", "builtin"),
+    "bundle_anchored": MatrixMethodSpec("bundle_anchored", "anchored", "bundle", "bundle"),
     "simple_raw": MatrixMethodSpec("simple_raw", "simple_drain", "none", "raw"),
     "drain3_raw": MatrixMethodSpec("drain3_raw", "drain3", "none", "raw"),
     "builtin_simple": MatrixMethodSpec("builtin_simple", "simple_drain", "rules", "builtin"),
@@ -278,6 +281,7 @@ def _passed_result(
     live_synthesis: bool,
 ) -> BenchmarkMethodResult:
     singleton_count = _singleton_count(clusters)
+    grouping = grouping_diagnostics(clusters, truth_clusters)
     return BenchmarkMethodResult(
         method_id=spec.method_id,
         status="passed",
@@ -286,7 +290,8 @@ def _passed_result(
         mask_source=mask_source,
         runtime_mask_sha256=runtime_mask_sha256(bundle) if bundle is not None else None,
         live_synthesis=live_synthesis,
-        GA_exact=grouping_accuracy_exact(clusters, truth_clusters),
+        GA_exact=grouping["exact_rows"] / len(clusters) if clusters else 0.0,
+        grouping=grouping,
         PA_generic=parsing_accuracy_generic(templates, truth_templates),
         PA_typed=parsing_accuracy_typed(templates, typed_truth_templates) if typed_truth_templates is not None else None,
         template_count=len(set(clusters)),

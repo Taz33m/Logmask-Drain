@@ -65,8 +65,8 @@ def parse_lines_with_diagnostics(
         )
 
     fields = tuple(sorted(set(preserve_fields)))
-    if fields and engine != "simple_drain":
-        raise ValueError("--preserve-field requires simple_drain")
+    if fields and engine not in ("simple_drain", "anchored"):
+        raise ValueError("--preserve-field requires simple_drain or anchored")
     if any(not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_.-]*", f) for f in fields):
         raise ValueError("Invalid field name")
     parser = get_parser(engine, similarity_threshold=similarity_threshold)

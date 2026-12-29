@@ -252,6 +252,7 @@ class BenchmarkMethodResult(StrictModel):
     runtime_mask_sha256: str | None = None
     live_synthesis: bool = False
     GA_exact: float | None = None
+    grouping: dict[str, int] | None = None
     PA_generic: float | None = None
     PA_typed: float | None = None
     template_count: int | None = None

@@ -125,6 +125,44 @@ class SimpleDrain:
         return assignments
 
 
+class AnchoredDrain(SimpleDrain):
+    """Require positive literal evidence, even after a cluster generalizes."""
+
+    engine = "anchored"
+    engine_version = "1"
+
+    def __init__(self, *, similarity_threshold: float = 0.4):
+        if not 0 < similarity_threshold <= 1:
+            raise ValueError("anchored requires a similarity threshold in (0, 1]")
+        super().__init__(similarity_threshold=similarity_threshold)
+
+    @staticmethod
+    def _similarity(template_tokens: list[str], tokens: list[str]) -> float:
+        if len(template_tokens) != len(tokens):
+            return 0.0
+        if not tokens:
+            return 1.0
+        matches = 0
+        previous_word_changed = False
+        for pos, (left, right) in enumerate(zip(template_tokens, tokens)):
+            if left == right:
+                # Typed masks retain a known type. A free wildcard says nothing.
+                matches += left != "<*>"
+                previous_word_changed = False
+                continue
+            # A single name can vary. Keep conflicting message heads, uppercase
+            # actions and consecutive words apart. Do not interpret IDs as words.
+            if left.strip("\"'[]:.,;()").isalpha() and right.strip("\"'[]:.,;()").isalpha():
+                if pos == 0 or previous_word_changed or (
+                    left.isupper() and right.isupper() and min(len(left), len(right)) >= 3
+                ):
+                    return 0.0
+                previous_word_changed = True
+            else:
+                previous_word_changed = False
+        return matches / len(tokens)
+
+
 @dataclass(frozen=True)
 class _Drain3Components:
     template_miner: Any
@@ -184,35 +222,30 @@ class Drain3Adapter:
             raise ValueError("template_id_mode must be 'sequential' or 'hash'")
 
         miner = self._make_miner()
-        cluster_to_index: dict[Any, int] = {}
-        assignments: list[TemplateAssignment] = []
-
+        # Drain3 returns the current snapshot, which can still change. Emit the
+        # last template for every member, just as SimpleDrain does for a batch.
+        members = []
+        final = {}
         for line in lines:
             result = miner.add_log_message(line)
             template = normalize_template(str(result.get("template_mined") or line))
-            hash_value = template_hash(template)
+            cluster_key = result.get("cluster_id", template)
+            members.append(cluster_key)
+            final[cluster_key] = template
 
-            if template_id_mode == "hash":
-                template_id = hash_template_id(hash_value)
-            else:
-                cluster_key = result.get("cluster_id", template)
-                if cluster_key not in cluster_to_index:
-                    cluster_to_index[cluster_key] = len(cluster_to_index) + 1
-                template_id = format_template_id(cluster_to_index[cluster_key])
-
-            assignments.append(
-                TemplateAssignment(
-                    template_id=template_id,
-                    template_hash=hash_value,
-                    template=template,
-                )
-            )
-        return assignments
+        assignments = {}
+        for index, (key, template) in enumerate(final.items(), 1):
+            digest = template_hash(template)
+            name = hash_template_id(digest) if template_id_mode == "hash" else format_template_id(index)
+            assignments[key] = TemplateAssignment(template_id=name, template_hash=digest, template=template)
+        return [assignments[key] for key in members]
 
 
 def get_parser(engine: str = "simple_drain", *, similarity_threshold: float = 0.4) -> SimpleDrain | Drain3Adapter:
+    if engine == "anchored":
+        return AnchoredDrain(similarity_threshold=similarity_threshold)
     if engine == "drain3":
         return Drain3Adapter(similarity_threshold=similarity_threshold)
     if engine != "simple_drain":
-        raise ValueError("engine must be simple_drain or drain3")
+        raise ValueError("engine must be simple_drain, anchored or drain3")
     return SimpleDrain(similarity_threshold=similarity_threshold)
