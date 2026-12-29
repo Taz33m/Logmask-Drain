@@ -1,4 +1,4 @@
-"""Built-in conservative and aggressive rule masks."""
+"""Built-in rule masks for general logs and telemetry."""
 
 from __future__ import annotations
 
@@ -181,17 +181,9 @@ def conservative_masks() -> list[MaskSpec]:
     ]
 
 
-def telemetry_masks() -> list[MaskSpec]:
-    """Normalize variable-width measurements without masking standalone status codes."""
+def series_masks() -> list[MaskSpec]:
+    """Normalize numeric series without removing optional byte annotations."""
     return conservative_masks() + [
-        MaskSpec(
-            name="byte_count",
-            type="BYTES",
-            pattern=r"(?<![\w.])\d+ bytes?\b(?:[ \t]+\(\d+(?:\.\d+)?[ \t]+[KMGTPE]i?B\))?",
-            replacement="<VAR:BYTES>",
-            priority=99,
-            flags=["IGNORECASE"],
-        ),
         MaskSpec(
             name="numeric_series",
             type="SERIES",
@@ -207,6 +199,20 @@ def telemetry_masks() -> list[MaskSpec]:
             value_group=1,
             replacement="<VAR:SERIES>",
             priority=96,
+        ),
+    ]
+
+
+def telemetry_masks() -> list[MaskSpec]:
+    """Normalize variable-width measurements without masking standalone status codes."""
+    return series_masks() + [
+        MaskSpec(
+            name="byte_count",
+            type="BYTES",
+            pattern=r"(?<![\w.])\d+ bytes?\b(?:[ \t]+\(\d+(?:\.\d+)?[ \t]+[KMGTPE]i?B\))?",
+            replacement="<VAR:BYTES>",
+            priority=99,
+            flags=["IGNORECASE"],
         ),
     ]
 
@@ -264,8 +270,10 @@ def aggressive_masks() -> list[MaskSpec]:
 def get_rule_masks(rule_mode: str = "conservative") -> list[MaskSpec]:
     if rule_mode == "conservative":
         return conservative_masks()
+    if rule_mode == "series":
+        return series_masks()
     if rule_mode == "telemetry":
         return telemetry_masks()
     if rule_mode == "aggressive":
         return aggressive_masks()
-    raise ValueError("rule_mode must be 'conservative', 'telemetry' or 'aggressive'")
+    raise ValueError("rule_mode must be 'conservative', 'series', 'telemetry' or 'aggressive'")

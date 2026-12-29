@@ -228,7 +228,7 @@ def drift_report(old: list[ParsedLine], new: list[ParsedLine]) -> dict[str, Any]
     def settings(row: ParsedLine) -> tuple:
         meta = row.parser
         return (meta.engine, meta.engine_version, meta.tokenizer_version, meta.similarity_threshold,
-                meta.runtime_mask_sha256, tuple(sorted(meta.preserve_fields)))
+                meta.assignment_policy, meta.runtime_mask_sha256, tuple(sorted(meta.preserve_fields)))
 
     reasons = []
     if not old or not new:

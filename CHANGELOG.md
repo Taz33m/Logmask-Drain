@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Add the opt-in `anchored` clustering engine and matrix methods, numeric series and telemetry rules, and evenly spaced sampling. Keep SimpleDrain and conservative masks as defaults.
+- Report merged, fragmented and overlapping rows in benchmark JSON. [Reproduce the multi-system benchmarks](docs/LOGHUB_RESULTS.md).
+- Drain3 batch output now uses each cluster's final template for all its rows. Earlier versions recorded intermediate snapshots. Reparse both sides of a comparison after upgrading. The new assignment policy is recorded for drift checks.
+
 - SimpleDrain supports repeated `--preserve-field` options. Old JSONL remains readable. Protected parses add `parser.preserve_fields` to the output.
 - Drift reports identify added and removed templates, expose comparison warnings and support `--fail-on-new`.
 - Newly synthesized conservative bundles recognize plain `user=` and `username=` assignments. Existing saved bundles stay unchanged.

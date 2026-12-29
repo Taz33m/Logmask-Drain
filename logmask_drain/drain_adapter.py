@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from importlib import metadata
 from typing import Any
 
@@ -127,8 +127,6 @@ class SimpleDrain:
 
 
 _PUNCTUATION = "'[]:.,;()" + '"'
-
-
 _CODE = re.compile(r"[A-Z]{3,}[0-9]*")
 _CAMEL = re.compile(r"[a-zA-Z]+[a-z][A-Z][a-zA-Z]*")
 
@@ -252,7 +250,7 @@ class Drain3Adapter:
             digest = template_hash(template)
             name = hash_template_id(digest) if template_id_mode == "hash" else format_template_id(index)
             assignments[key] = TemplateAssignment(template_id=name, template_hash=digest, template=template)
-        return [assignments[key] for key in members]
+        return [replace(assignments[key]) for key in members]
 
 
 def get_parser(engine: str = "simple_drain", *, similarity_threshold: float = 0.4) -> SimpleDrain | Drain3Adapter:

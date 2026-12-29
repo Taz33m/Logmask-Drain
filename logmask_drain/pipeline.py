@@ -85,6 +85,7 @@ def parse_lines_with_diagnostics(
         assignments = parser.parse_all(texts, template_id_mode=template_id_mode)
     metadata = ParserMetadata(
         engine=parser.engine,
+        assignment_policy="batch_final" if engine == "drain3" else None,
         preserve_fields=list(fields),
         engine_version=parser.engine_version,
         similarity_threshold=similarity_threshold,

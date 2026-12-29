@@ -135,3 +135,16 @@ def test_drain3_batch_assignments_use_final_templates(monkeypatch):
     rows = drain_adapter.get_parser("drain3").parse_all(["job 123 started", "job 456 started"], template_id_mode="hash")
     assert rows[0] == rows[1]
     assert rows[0].template == "job <*> started"
+
+
+def test_drift_flags_drain3_pre_upgrade_assignments(monkeypatch):
+    from logmask_drain.mask_bundle import create_mask_bundle
+    from logmask_drain.pipeline import parse_lines
+    from logmask_drain.reporting import drift_report
+
+    install_fake_drain3(monkeypatch)
+    lines = ["task started"]
+    current = parse_lines(lines, create_mask_bundle([], lines, backend="rules"), engine="drain3")
+    previous = current[0].model_copy(deep=True)
+    previous.parser.assignment_policy = None
+    assert drift_report([previous], current)["comparison_warnings"] == ["parser_or_masks_changed"]

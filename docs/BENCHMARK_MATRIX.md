@@ -4,6 +4,8 @@ Logmask-Drain v0.7 adds a reproducibility benchmark layer for parser/template
 evaluation. It is designed to compare fixed parsing configurations without
 turning optional model calls into hidden benchmark dependencies.
 
+[Results from 16 LogHub systems and a larger follow-up](LOGHUB_RESULTS.md)
+
 ## Commands
 
 Plain log file plus labeled templates:
@@ -37,16 +39,19 @@ simple_raw,builtin_simple
 Raw parser baselines:
 
 - `simple_raw`
+- `anchored_raw`
 - `drain3_raw`
 
-Built-in conservative/aggressive masks:
+Built-in masks (`conservative`, `series`, `telemetry` or `aggressive`):
 
 - `builtin_simple`
+- `builtin_anchored`
 - `builtin_drain3`
 
 Saved user bundle:
 
 - `bundle_simple`
+- `bundle_anchored`
 - `bundle_drain3`
 
 Saved API LLM bundle:

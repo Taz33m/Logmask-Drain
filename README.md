@@ -16,6 +16,12 @@ Yesterday the orders service returned 200 and 404. Today it returns 200 and 500.
 
 On [1,017 OpenStack requests](docs/STATUS.md), default SimpleDrain grouped every 404 with successful responses. Adding `--preserve-field status` separated all 41 while keeping four templates. This benchmark measures whether response codes stay distinct.
 
+## When different events collapse together
+
+In a [99,221-row test across ten LogHub 2.0 systems](docs/LOGHUB_RESULTS.md), the optional anchored parser grouped **88,214 rows** exactly. The default grouped **46,622** with the same masks. Both used previously unseen message text from systems used in development. Exact grouping checks which messages belong together. The anchored parser matched the normalized template text only 33.3% of the time on average across systems.
+
+Add `--engine anchored` to **both** parse commands below to try it. Keep the status flag when response codes must stay distinct. [See the failure cases, including a dataset where the default wins](docs/LOGHUB_RESULTS.md).
+
 ## Compare your logs locally
 
 Python 3.11 or newer. The default rules run on CPU without a network connection, model or API key. Use two plain-text batches with a status field on every line.
@@ -231,6 +237,14 @@ logmask parse logs.txt \
   --out parsed.jsonl
 ```
 
+For counters or delimited numeric series that appear late in a batch, sample across a representative file. The series preset leaves optional byte annotations intact. Choose `telemetry` only if those annotations should collapse into the same event.
+
+```sh
+logmask sample logs.txt --mode spread --k 100 --out sample.txt
+logmask synthesize sample.txt --backend rules --rule-mode series --out series.json
+logmask parse logs.txt --engine anchored --masks series.json --strict-runtime --out events.jsonl
+```
+
 Drain3 is optional:
 
 ```bash
@@ -273,7 +287,7 @@ LogHub-style structured CSV benchmark:
 ```bash
 logmask benchmark-loghub-matrix \
   --structured HDFS_2k.log_structured.csv \
-  --methods simple_raw,builtin_simple,drain3_raw,builtin_drain3 \
+  --methods simple_raw,builtin_simple,builtin_anchored,drain3_raw,builtin_drain3 \
   --label-source "LogHub-2k structured CSV EventTemplate/EventId" \
   --out loghub-matrix.json
 ```

@@ -59,6 +59,12 @@ def sample_lines(
     if len(lines) <= k:
         return list(lines)
 
+    if mode == "spread":
+        # Deterministic, evenly spaced positions including both ends when k > 1.
+        if k == 1:
+            return [lines[len(lines) // 2]]
+        return [lines[i * (len(lines) - 1) // (k - 1)] for i in range(k)]
+
     indexed = list(enumerate(lines))
     if mode == "random":
         rng = random.Random(seed)
@@ -78,7 +84,7 @@ def sample_lines(
     if mode == "entropy_only":
         return [line for _, line, _, _ in scored[:k]]
     if mode != "entropy_greedy":
-        raise ValueError("mode must be random, longest, entropy_only, or entropy_greedy")
+        raise ValueError("mode must be spread, random, longest, entropy_only, or entropy_greedy")
 
     selected: list[tuple[int, str, str, float]] = []
     for candidate in scored:

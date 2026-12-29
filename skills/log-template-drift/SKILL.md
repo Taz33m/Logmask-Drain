@@ -20,4 +20,6 @@ logmask parse after.log --masks masks.json --strict-runtime --preserve-field sta
 logmask drift before.jsonl after.jsonl --fail-on-new --out drift.json
 ```
 
+If a template loses its event words to wildcards, check that the installed CLI supports `--engine anchored`. Compare both batches again in separate outputs with that option, holding masks and protected fields fixed. Report how the counts changed. Keep the original baseline and avoid interpreting an engine change as an application change.
+
 With a valid report, exit 1 flags new templates. Exit 2 can mean an unreliable comparison or a command error. Exit 0 can still hide a spike in known errors. Check counts separately if asked about volume. A new template alone cannot establish a root cause.
