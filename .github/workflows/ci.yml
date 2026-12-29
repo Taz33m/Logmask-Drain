@@ -81,7 +81,7 @@ jobs:
           python -m pip install .
           python -m demo.build
           mkdir public
-          cp demo/index.html demo/app.js demo/data.js public/
+          cp demo/index.html demo/styles.css demo/orbit.webp demo/app.js demo/data.js public/
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
         with: { path: public }
       - id: deployment

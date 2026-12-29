@@ -1,55 +1,97 @@
 <!doctype html>
 <html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Logmask-Drain / Compare two batches</title>
-<style>
-*{box-sizing:border-box}body{margin:auto;width:min(1112px,92%);color:#191b19;background:#fafaf6;font:16px/1.45 system-ui,sans-serif}
-header,footer,.bar,.meta,.switch{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-header,footer{padding:17px 0;font-size:14px}header{border-bottom:2px solid}header b{font-size:18px;letter-spacing:-.7px}
-.logo{display:inline-block;background:repeating-linear-gradient(90deg,#191b19 0 3px,transparent 3px 5px);height:16px;width:24px;margin-right:8px;vertical-align:-1px}
-a{color:inherit;text-underline-offset:4px}a:hover{color:#b3290a}
-h1{font-size:clamp(36px,5vw,68px);line-height:1.04;letter-spacing:-.066em;margin:38px 0 12px;font-weight:630}
-p{margin:8px 0 24px}button,select,code,.mono,.meta{font:14px/1.4 ui-monospace,Menlo,monospace}
-button,select{border:1px solid;background:none;color:inherit;border-radius:0;padding:9px 12px;cursor:pointer}
-button[aria-pressed=true]{background:#191b19;color:white;border-color:#191b19}
-button:focus-visible,select:focus-visible{outline:3px solid #007aa1;outline-offset:3px}
-.switch{gap:0}.switch button+button{border-left:none}.bar{border-block:1px solid;padding:13px 0}
-.compare{display:grid;grid-template-columns:1fr 1fr;gap:5%;padding:22px 0}
-.meta{font-size:13px;color:#50534c}h2{margin:0;font-size:21px;letter-spacing:-.6px}h2 span{font-weight:400}
-.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;margin:14px 0}
-.grid button{padding:0;border:none;font-size:12px;height:32px;background:#dbded5;color:#30352d}
-.grid .s404{background:#ffce58;color:#453110}.grid .s500{background:#cc3919;color:white}
-.grid button.chosen,.grid button:hover{outline:2px solid #191b19;outline-offset:1px}
-.counts{display:flex;gap:15px;flex-wrap:wrap;font:13px ui-monospace,monospace}
-i{display:inline-block;height:10px;width:10px;background:#dbded5;margin-right:6px}
-i.s404{background:#ffce58}i.s500{background:#cc3919}
-.result{padding:16px 0;border-block:1px solid;font-size:18px;letter-spacing:-.3px}
-.result b{margin-right:12px}
-.inspect{padding:22px 0}dl{margin:12px 0;display:grid;grid-template-columns:125px 1fr;gap:9px}
-dt{color:#575951;font-size:14px}dd{margin:0;overflow-wrap:anywhere;font:14px/1.5 ui-monospace,monospace}
-mark{padding:1px 2px;background:#ffe492}
-pre{background:#20221f;color:#fafaf6;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere}
-footer{border-top:1px solid;margin-top:32px}summary{cursor:pointer;font-weight:600}
-@media(max-width:740px){.compare{grid-template-columns:1fr;gap:22px}.grid{gap:4px}.grid button{height:30px;font-size:10px}.switch button,select{font-size:12px}dl{display:block}dd{margin:3px 0 12px}h2{font-size:18px}.meta{font-size:11px}header{font-size:12px}header b{font-size:16px}}
-</style>
-<header><b><span class="logo"></span>Logmask-Drain</b><a href="https://github.com/Taz33m/Logmask-Drain">Source &amp; install ↗</a></header>
-<main>
-<h1 id="title">Two templates. One new error.</h1>
-<p id="intro">Four requests changed from 404 to 500. Would your parser notice?</p>
-<div class="bar"><select aria-label="Batch scenario" id="scenario"><option value="replacement">404 → 500</option><option value="noise">Only IDs and users change</option><option value="spike">More 404 responses</option></select>
-<div class="switch"><button id="default" aria-pressed="false">Default</button><button id="protected" aria-pressed="true">Preserve status</button></div></div>
-<div class="compare">
-<section><div class="meta"><h2>Before</h2><span id="leftN"></span></div><div class="grid" id="left"></div><div class="counts" id="leftC"></div></section>
-<section><div class="meta"><h2>After</h2><span id="rightN"></span></div><div class="grid" id="right"></div><div class="counts" id="rightC"></div></section>
-</div>
-<div id="result" class="result" role="status"></div>
-<section class="inspect"><div class="meta"><h2 id="row"></h2>Select a request above to inspect it</div>
-<dl><dt>Input</dt><dd id="raw"></dd><dt>After masks</dt><dd id="masked"></dd><dt>Final template</dt><dd id="template"></dd></dl></section>
-<details><summary>Run the same comparison locally</summary>
-<p>Use a shared conservative mask bundle. Run these commands in a directory containing before.log and after.log. The parsed files contain original log lines.</p>
-<pre><code id="commands"></code></pre>
-<p>Exit 1 means a new template appeared. Exit 2 means the batches could not be reliably compared or the command failed. A frequency spike alone will not trigger this check.</p></details>
-</main>
-<footer><span>96 synthetic requests per comparison · Precomputed with the Python CLI pipeline</span><a href="https://github.com/Taz33m/Logmask-Drain/blob/main/docs/STATUS.md">OpenStack benchmark ↗</a></footer>
-<script src="data.js"></script><script src="app.js"></script></html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Compare two batches of HTTP logs. See which errors disappear into a wildcard, inspect the exact template, and reproduce the result with Logmask-Drain.">
+  <title>Logmask-Drain — HTTP log comparison</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#compare">Skip to comparison</a>
+  <header>
+    <a class="brand" href="./" aria-label="Logmask-Drain home">
+      <svg width="39" height="22" viewBox="0 0 39 22" aria-hidden="true" fill="currentColor">
+        <path d="M0 21 13 1h6L6 21zm10 0L23 1h6L16 21zm10 0L33 1h6L26 21z"/>
+      </svg>Logmask<span>Drain</span>
+    </a>
+    <nav aria-label="Resources">
+      <a href="#local" id="run">Run locally</a>
+      <a href="https://github.com/Taz33m/Logmask-Drain/blob/main/docs/LITERALS.md">Benchmarks</a>
+      <a class="source" href="https://github.com/Taz33m/Logmask-Drain">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="eyebrow">HTTP log comparison</div>
+      <h1 id="title">Two templates.<br>One new error.</h1>
+      <p id="intro">Four requests changed from 404 to 500. Would your parser notice?</p>
+    </div>
+    <noscript>Enable JavaScript to compare requests and inspect the parsed templates.</noscript>
+    <section id="compare" aria-label="Compare log batches">
+      <div class="controls">
+        <div class="cases" role="group" aria-label="Scenario">
+          <button data-scenario="replacement" aria-pressed="true">Status change</button>
+          <button data-scenario="noise" aria-pressed="false">New identifiers</button>
+          <button data-scenario="spike" aria-pressed="false">Error spike</button>
+        </div>
+        <div class="mode" role="group" aria-label="Parser mode">
+          <button id="default" aria-pressed="false">Default</button>
+          <button id="protected" aria-pressed="true">Preserve status</button>
+        </div>
+      </div>
+      <div class="compare">
+        <section>
+          <div class="meta"><h2>Before</h2><span id="leftN"></span></div>
+          <div class="grid" id="left" role="group" aria-label="Before requests"></div>
+          <div class="counts" id="leftC"></div>
+        </section>
+        <section>
+          <div class="meta"><h2>After</h2><span id="rightN"></span></div>
+          <div class="grid" id="right" role="group" aria-label="After requests"></div>
+          <div class="counts" id="rightC"></div>
+        </section>
+      </div>
+      <div class="summary">
+        <div id="result" role="status"></div>
+        <a href="#inspect">Inspect request <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+    <section id="inspect" aria-label="Request inspector">
+      <div class="meta">
+        <h2 id="row"></h2>
+        <div class="pager">
+          <button id="other"></button>
+          <button id="prev" aria-label="Previous request">←</button>
+          <button id="next" aria-label="Next request">→</button>
+        </div>
+      </div>
+      <dl aria-live="polite">
+        <dt>Input</dt><dd id="raw"></dd>
+        <dt>After masks</dt><dd id="masked"></dd>
+        <dt>Final template</dt><dd id="template"></dd>
+      </dl>
+    </section>
+    <details id="local">
+      <summary>Run locally</summary>
+      <p><a href="https://github.com/Taz33m/Logmask-Drain#compare-your-logs-locally">Install Logmask-Drain</a>, then save both batches in the same directory. These commands follow your selected parser mode. Parsed files include the original log lines.</p>
+      <div class="files">
+        <a id="beforeFile" download="before.log">before.log ↓</a>
+        <a id="afterFile" download="after.log">after.log ↓</a>
+        <button id="copy">Copy commands</button>
+      </div>
+      <pre><code id="commands"></code></pre>
+      <p>Exit 1 means a new template appeared. Exit 2 means the command failed or the comparison was unreliable. A frequency spike alone won’t trigger this check.</p>
+    </details>
+  </main>
+  <footer>
+    <span>96 synthetic requests · Parsed with Logmask-Drain</span>
+    <a href="https://github.com/Taz33m/Logmask-Drain/blob/main/docs/STATUS.md">OpenStack study ↗</a>
+    <a href="https://github.com/Taz33m/Logmask-Drain/blob/main/docs/LITERALS.md">Benchmark results ↗</a>
+    <a href="https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/">Night lights · NASA Earth Observatory ↗</a>
+  </footer>
+</body>
+</html>
