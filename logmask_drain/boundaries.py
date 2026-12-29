@@ -32,6 +32,17 @@ def boundary(value: str, *, varying: bool) -> str | None:
             return tag[1] + "[<*>]" + tag[2]
         if filename := _DATED_FILE.fullmatch(value):
             return "[<*>]-<*>" + filename[1]
+    # A mask can cover only the dotted suffix of an IPv4-mapped IPv6
+    # address. The remaining prefix belongs to the same address slot.
+    if value[:7].lower() == "::ffff:":
+        if value[7:] == "<VAR:IP>":
+            return "<*>"
+        try:
+            mapped = ip_address(value)
+        except ValueError:
+            return None
+        if mapped.version == 6 and mapped.ipv4_mapped is not None:
+            return "<*>"
     if "." in value:
         serial = _SERIAL.fullmatch(value)
         # A fixed file name such as app.1 may matter. A run of leader dots

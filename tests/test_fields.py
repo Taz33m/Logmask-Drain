@@ -84,3 +84,24 @@ def test_default_keeps_series_literal_and_strict_clustering_is_consistent():
     assert render(["temp=1|2|3"], "simple_drain") == ["temp=1|2|3"]
     items = get_parser("structured", similarity_threshold=1).parse_all(lines)
     assert len({item.template_id for item in items}) == 1
+
+
+@pytest.mark.parametrize("value,slot", [
+    ("::ffff:<VAR:IP>", "<*>"),
+    ("::FFFF:192.0.2.7", "<*>"),
+    ("::ffff:c000:0207", "<*>"),
+    ("::ffff:999.0.2.7", "::ffff:999.0.2.7"),
+    ("::ffff:unknown", "::ffff:unknown"),
+    ("::ffff:<VAR:ID>", "::ffff:<VAR:ID>"),
+    ("2001:db8::1234", "2001:db8::1234"),
+])
+def test_mapped_address_is_one_slot_in_unrelated_messages(value, slot):
+    assert render(["worker received from " + value]) == ["worker received from " + slot]
+
+
+def test_fixed_mapped_peer_does_not_require_a_second_account_or_host():
+    line = "Accepted publickey for agent from ::ffff:192.0.2.7 port 2048 ssh2"
+    bundle = create_mask_bundle(conservative_masks(), [line], backend="rules")
+    row = parse_lines([line], bundle, engine="structured")[0]
+    assert row.template == "Accepted publickey for <*> from <*> port <*> ssh2"
+    assert row.masked.endswith("::ffff:<VAR:IP> port 2048 ssh2")
