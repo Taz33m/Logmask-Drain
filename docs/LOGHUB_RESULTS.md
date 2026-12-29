@@ -4,6 +4,8 @@ On Hadoop, one seven-token template made entirely of wildcards swallowed 844 of 
 
 `--engine anchored` requires matching literal tokens or matching typed masks. A free wildcard contributes zero. The engine also rejects conflicting leading words, pairs of changed words, field labels and distinct codes such as HTTPS and SOCKS5. Existing `--preserve-field` constraints still apply. A single changed value such as `status=500` can otherwise disappear. Keep the [status check](STATUS.md) for that requirement.
 
+[Follow-up on template extraction](EXTRACTION.md) · The structured engine keeps anchored groups intact and recovers syntax inside wildcard tokens.
+
 ## Larger test after freezing the parser
 
 [LogPAI's LogHub 2.0](https://zenodo.org/records/8275861) · [Aggregate results](../benchmarks/extended-results.json) · [Archive digests](../benchmarks/extended-sha256.json)

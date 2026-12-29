@@ -24,7 +24,7 @@ This measures one operator-defined invariant. It does not score LogHub event lab
 
 ## Choose the field deliberately
 
-SimpleDrain compares candidates only when protected tokens match in spelling, value and position after masking. Use `--preserve-field status` for flat tokens such as `status=200`, `status:200` or `status: 200`. Repeat the flag to keep a second field distinct. Names are case sensitive. Values may contain ASCII letters, digits, underscore, dot, plus or hyphen. A changed layout can split a template even for the same value.
+SimpleDrain, anchored and structured compare candidates only when protected tokens match in spelling, value and position after masking. Use `--preserve-field status` for flat tokens such as `status=200`, `status:200` or `status: 200`. Repeat the flag to keep a second field distinct. Names are case sensitive. Values may contain ASCII letters, digits, underscore, dot, plus or hyphen. A changed layout can split a template even for the same value.
 
 Use a homogeneous batch with exactly one occurrence per field on each line. Tokenization uses whitespace and has no awareness of quoting or nested data. Extract structured fields first for JSON, quoted free text or mixed formats. Missing, repeated, already masked or unsupported values stop the parse. A rejected parse leaves an existing output file untouched. Check the exit status before reusing any output.
 

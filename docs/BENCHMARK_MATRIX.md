@@ -40,18 +40,21 @@ Raw parser baselines:
 
 - `simple_raw`
 - `anchored_raw`
+- `structured_raw`
 - `drain3_raw`
 
 Built-in masks (`conservative`, `series`, `telemetry` or `aggressive`):
 
 - `builtin_simple`
 - `builtin_anchored`
+- `builtin_structured`
 - `builtin_drain3`
 
 Saved user bundle:
 
 - `bundle_simple`
 - `bundle_anchored`
+- `bundle_structured`
 - `bundle_drain3`
 
 Saved API LLM bundle:

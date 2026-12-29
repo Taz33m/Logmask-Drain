@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 from benchmarks.extended import read_rows
-from benchmarks.extraction import compare
+from benchmarks.extraction import balanced_accuracy, compare
 from benchmarks.loghub import MANIFEST, source
 from logmask_drain.drain_adapter import get_parser
 from logmask_drain.mask_bundle import create_mask_bundle
@@ -33,11 +33,18 @@ def evaluate(rows):
     before = get_parser("anchored").parse_all(texts)
     after = get_parser("structured").parse_all(texts)
     result["extraction"] = compare(before, after, truth, labels)
-    for name, parsed in [("anchored", before), ("structured", after)]:
+    for name, parsed in (
+        ("anchored", before), ("structured", after),
+        ("simple_drain", get_parser("simple_drain").parse_all(texts)),
+        ("drain3", get_parser("drain3").parse_all(texts)),
+    ):
+        templates = [row.template for row in parsed]
         counts = grouping_diagnostics([r.template_hash for r in parsed], labels)
         result[name] = {
             **counts, "GA": counts["exact_rows"] / len(lines),
-            "PA": parsing_accuracy_generic([r.template for r in parsed], truth),
+            "PA": parsing_accuracy_generic(templates, truth),
+            "PA_event": balanced_accuracy(templates, truth, labels),
+            "PA_message": balanced_accuracy(templates, truth, lines),
         }
     return result
 

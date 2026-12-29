@@ -18,9 +18,18 @@ On [1,017 OpenStack requests](docs/STATUS.md), default SimpleDrain grouped every
 
 ## When different events collapse together
 
-In a [99,221-row test across ten LogHub 2.0 systems](docs/LOGHUB_RESULTS.md), the optional anchored parser grouped **88,214 rows** exactly. The default grouped **46,622** with the same masks. Both used previously unseen message text from systems used in development. Exact grouping checks which messages belong together. The anchored parser matched the normalized template text only 33.3% of the time on average across systems.
+In a [99,221-row test across ten LogHub 2.0 systems](docs/LOGHUB_RESULTS.md), the optional anchored parser grouped **88,214 rows** exactly. The default grouped **46,622** with the same masks. Both used previously unseen message text from systems used in development. Exact grouping checks which messages belong together. The next question is what the group should be called.
 
-Add `--engine anchored` to **both** parse commands below to try it. Keep the status flag when response codes must stay distinct. [See the failure cases, including a dataset where the default wins](docs/LOGHUB_RESULTS.md).
+For example, `collect cpu=31,mem=50` and `collect cpu=83,mem=61` group together either way.
+
+| Engine | Extracted template |
+| --- | --- |
+| `anchored` | `collect <*>` |
+| `structured` | `collect cpu=<*>,mem=<*>` |
+
+On [128,154 additional LogHub rows](docs/EXTRACTION.md), `structured` raised mean normalized template match from **35.26% to 63.93%** across 13 systems. Every group kept the same members. Spark still matched only 5.62% and ZooKeeper regressed.
+
+To try either engine, add `--engine structured` or `--engine anchored` to **both** parse commands below. Keep the status flag when response codes must stay distinct. Changing engines can change template hashes.
 
 ## Compare your logs locally
 
@@ -287,7 +296,7 @@ LogHub-style structured CSV benchmark:
 ```bash
 logmask benchmark-loghub-matrix \
   --structured HDFS_2k.log_structured.csv \
-  --methods simple_raw,builtin_simple,builtin_anchored,drain3_raw,builtin_drain3 \
+  --methods simple_raw,builtin_simple,builtin_anchored,builtin_structured,drain3_raw,builtin_drain3 \
   --label-source "LogHub-2k structured CSV EventTemplate/EventId" \
   --out loghub-matrix.json
 ```

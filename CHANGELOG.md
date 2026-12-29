@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add opt-in `--engine structured` and corresponding raw, built-in and bundle matrix methods. This engine refines anchored templates without changing group membership within a batch. Reparse both sides of a drift comparison when switching. [Results and limitations](docs/EXTRACTION.md).
+
 - Add the opt-in `anchored` clustering engine and matrix methods, numeric series and telemetry rules, and evenly spaced sampling. Keep SimpleDrain and conservative masks as defaults.
 - Report merged, fragmented and overlapping rows in benchmark JSON. [Reproduce the multi-system benchmarks](docs/LOGHUB_RESULTS.md).
 - Drain3 batch output now uses each cluster's final template for all its rows. Earlier versions recorded intermediate snapshots. Reparse both sides of a comparison after upgrading. The new assignment policy is recorded for drift checks.

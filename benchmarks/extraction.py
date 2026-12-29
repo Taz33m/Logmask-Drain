@@ -29,3 +29,15 @@ def compare(before, after, truth, labels):
             totals["wrong_in_exact_groups"] += 1
         totals["changed_rows"] += a != b
     return totals
+
+
+def balanced_accuracy(predicted, truth, keys):
+    """Give each distinct key (event ID or message text) the same total weight."""
+    sizes = Counter(keys)
+    matches = Counter()
+    for template, target, key in zip(predicted, truth, keys, strict=True):
+        if normalize_generic_template(template) == normalize_generic_template(target):
+            matches[key] += 1
+    if not sizes:
+        return 0.0
+    return sum(matches[key] / count for key, count in sizes.items()) / len(sizes)
