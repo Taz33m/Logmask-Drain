@@ -7,6 +7,7 @@ from dataclasses import dataclass, field, replace
 from importlib import metadata
 from typing import Any
 
+from .extraction import refine
 from .template_id import format_template_id, hash_template_id, normalize_template, template_hash
 
 
@@ -175,6 +176,28 @@ class AnchoredDrain(SimpleDrain):
         return matches / len(tokens)
 
 
+class StructuredDrain(AnchoredDrain):
+    """Batch-only refinement. Cluster first, then recover variable boundaries."""
+
+    engine = "structured"
+    engine_version = "1"
+
+    def parse_all(
+        self, lines: list[str], *, template_id_mode: str = "sequential",
+        partitions: list[tuple] | None = None,
+    ) -> list[TemplateAssignment]:
+        assignments = super().parse_all(lines, template_id_mode=template_id_mode, partitions=partitions)
+        rendered = refine(lines, [item.template for item in assignments], partitions)
+        for item in assignments:
+            template = rendered[item.template]
+            if template != item.template:
+                item.template = template
+                item.template_hash = template_hash(template)
+                if template_id_mode == "hash":
+                    item.template_id = hash_template_id(item.template_hash)
+        return assignments
+
+
 @dataclass(frozen=True)
 class _Drain3Components:
     template_miner: Any
@@ -254,10 +277,12 @@ class Drain3Adapter:
 
 
 def get_parser(engine: str = "simple_drain", *, similarity_threshold: float = 0.4) -> SimpleDrain | Drain3Adapter:
+    if engine == "structured":
+        return StructuredDrain(similarity_threshold=similarity_threshold)
     if engine == "anchored":
         return AnchoredDrain(similarity_threshold=similarity_threshold)
     if engine == "drain3":
         return Drain3Adapter(similarity_threshold=similarity_threshold)
     if engine != "simple_drain":
-        raise ValueError("engine must be simple_drain, anchored or drain3")
+        raise ValueError("engine must be simple_drain, anchored, structured or drain3")
     return SimpleDrain(similarity_threshold=similarity_threshold)

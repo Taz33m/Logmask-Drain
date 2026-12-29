@@ -506,7 +506,7 @@ def parse(
     logs: Path = typer.Argument(..., help="Plain-text log file."),
     masks: Path = typer.Option(..., "--masks", help="Mask bundle JSON."),
     out: Path = typer.Option(..., "--out", help="Parsed JSONL output."),
-    engine: str = typer.Option("simple_drain", "--engine", help="simple_drain, anchored, or drain3"),
+    engine: str = typer.Option("simple_drain", "--engine", help="simple_drain, anchored, structured, or drain3"),
     similarity_threshold: float = typer.Option(0.4, "--similarity-threshold"),
     template_id_mode: str = typer.Option(
         "sequential",

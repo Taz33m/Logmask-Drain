@@ -58,8 +58,11 @@ class MatrixMethodSpec:
 
 METHOD_SPECS: dict[str, MatrixMethodSpec] = {
     "anchored_raw": MatrixMethodSpec("anchored_raw", "anchored", "none", "raw"),
+    "structured_raw": MatrixMethodSpec("structured_raw", "structured", "none", "raw"),
     "builtin_anchored": MatrixMethodSpec("builtin_anchored", "anchored", "rules", "builtin"),
+    "builtin_structured": MatrixMethodSpec("builtin_structured", "structured", "rules", "builtin"),
     "bundle_anchored": MatrixMethodSpec("bundle_anchored", "anchored", "bundle", "bundle"),
+    "bundle_structured": MatrixMethodSpec("bundle_structured", "structured", "bundle", "bundle"),
     "simple_raw": MatrixMethodSpec("simple_raw", "simple_drain", "none", "raw"),
     "drain3_raw": MatrixMethodSpec("drain3_raw", "drain3", "none", "raw"),
     "builtin_simple": MatrixMethodSpec("builtin_simple", "simple_drain", "rules", "builtin"),
